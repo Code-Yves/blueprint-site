@@ -28,7 +28,6 @@ IMG_OUT = OUT / "assets" / "img"
 ORIGIN = "https://blueprintottawa.com"
 EMAIL = "yves@blueprintbuilds.com"
 MAILTO = f"mailto:{EMAIL}"
-GA_ID = "UA-26098310-1"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-11-11"
 # Old Squarespace paths. Folder target is relative to /name/index.html.
@@ -622,14 +621,7 @@ def head(
 <meta name="theme-color" content="#F5F0E6">
 {icon_links(depth)}
 {preload}
-<link rel="stylesheet" href="{asset(depth, "assets/styles.css")}">
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-  gtag('config', '{GA_ID}');
-</script>{ld}
+<link rel="stylesheet" href="{asset(depth, "assets/styles.css")}">{ld}
 </head>"""
 
 
@@ -747,10 +739,10 @@ def render_reviews() -> str:
 
 
 def render_home(images: dict) -> str:
-    title = "Ottawa custom homes | Blueprint Construction"
+    title = "Blueprint Construction | Ottawa Construction Management"
     description = (
-        "Custom homes, multi-unit buildings, and commercial work in Ottawa, "
-        "from design and permits through to occupancy."
+        "Over 20 years managing residential, multi-unit and commercial construction in Ottawa. "
+        "In-house expertise to clear permits, engineering and City approvals."
     )
     depth = 0
     body = f"""{chrome(depth, "home")}
@@ -1375,8 +1367,10 @@ def check_output() -> None:
             continue
         if "name=\"description\"" not in text:
             raise SystemExit(f"missing description: {path}")
-        if "og:title" not in text or GA_ID not in text:
-            raise SystemExit(f"missing og or analytics: {path}")
+        if "og:title" not in text:
+            raise SystemExit(f"missing og:title: {path}")
+        if "UA-26098310" in text or "googletagmanager" in text or "gtag(" in text:
+            raise SystemExit(f"dead analytics tag in {path}")
         title = text.split("<title>", 1)[1].split("</title>", 1)[0]
         desc = text.split('name="description" content="', 1)[1].split('"', 1)[0]
         if len(title) > 60:
@@ -1392,7 +1386,7 @@ def check_output() -> None:
         if 'alt=""' in text:
             raise SystemExit(f"empty alt in {path}")
     home = (OUT / "index.html").read_text()
-    if "<title>Ottawa custom homes | Blueprint Construction</title>" not in home:
+    if "<title>Blueprint Construction | Ottawa Construction Management</title>" not in home:
         raise SystemExit("home title mismatch")
     verify = '<meta name="google-site-verification" content="Xv-lHPkfTRGaFG7mP4c1S8lE4lHom6mED25lzqU74e4" />'
     if verify not in home:
