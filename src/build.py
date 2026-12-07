@@ -497,9 +497,11 @@ def org_jsonld() -> str:
             "@type": "OfferCatalog",
             "name": "Construction services",
             "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom homes"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Construction management"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Residential construction"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Multi-unit buildings"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial construction"}},
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Permits and approvals"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Project recovery"}},
             ],
         },
@@ -751,7 +753,7 @@ def render_home(images: dict) -> str:
     <div class="wrap">
       <p class="hero-kicker">Building since 2005</p>
       <h1>Built on transparency. Driven by integrity.</h1>
-      <p class="hero-lead measure">Custom homes, multi-unit, and commercial work, from design and permits through to occupancy.</p>
+      <p class="hero-lead measure">Residential, multi-unit and commercial construction management, from design and approvals to completion.</p>
       <div class="btn-row">
         <a class="btn" href="gallery/">See my work</a>
         <a class="btn btn-ghost" href="{MAILTO}">Email Yves</a>
@@ -767,7 +769,7 @@ def render_home(images: dict) -> str:
       <div class="prose">
         <p class="eyebrow">About</p>
         <h2 class="section-title">Hi, I’m Yves&nbsp;Eggleston</h2>
-        <p>Whether it’s a custom home, a multi-unit building, or a commercial space, I can help you take your project from the design and permit stages all the way to occupancy.</p>
+        <p>Whether it’s a home, a multi-unit building or a commercial space, I manage the whole project, including permits, engineering, City approvals and the trades.</p>
         <p>My journey in construction began in <strong>2005</strong>. I only take on a limited number of projects at a time and by staying small, I can focus on your project. I’m on-site in person to keep an eye on every detail, ensuring that the work happening behind the walls is just as solid as the work you see on the outside.</p>
         <p>I work in the open. I share receipts, discounts, and quotes with you directly. Costs are billed at cost, with no hidden markups.</p>
         <p>I’ve lived in Ottawa my whole life. I’m a proud husband and a father of two, and I treat every project with the same care I’d put into my own home.</p>
