@@ -935,3 +935,13 @@ a.mail,
 @media (max-width: 899px) {
   .cta-band .cta-art { width: 100%; max-width: 320px; margin: var(--space-4) 0 0 auto; }
 }
+
+/* Contact page: the closing ask sits at the bottom, under the story. */
+/* The hero now ends on the h1, so drop its trailing margin to keep the space above and below even. */
+.contact-hero { padding-bottom: var(--space-6); }
+.contact-hero h1 { margin-bottom: 0; }
+.contact-close { margin-top: var(--space-4); }
+.contact-close p:last-of-type { margin-bottom: var(--space-3); }
+@media (max-width: 860px) {
+  .contact-hero { padding-bottom: var(--space-5); }
+}
