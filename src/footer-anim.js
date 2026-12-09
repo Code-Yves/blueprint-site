@@ -12,28 +12,54 @@
   aim();
   addEventListener("resize", aim);
 
-  // Reduced motion, or no support: the finished building stays as drawn.
+  // Reduced motion, or no support: the finished drawing stays as drawn.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window) || !art.firstElementChild.animate) return;
 
-  var anims = [].map.call(art.querySelectorAll("polygon"), function (p) {
-    var s = p.getAttribute("data-s").split(" ").map(Number);
-    var a = p.animate(
-      [
-        { transform: "translate(" + s[0] + "px," + s[1] + "px) rotate(" + s[2] + "deg) scale(" + s[3] + ")", opacity: 0.55 },
-        { transform: "none", opacity: 1 }
-      ],
-      { duration: s[5] * 1000, delay: s[4] * 1000, easing: "cubic-bezier(.2,.85,.3,1.04)", fill: "both" }
-    );
-    a.pause();
-    return a;
-  });
+  var polys = [].map.call(art.querySelectorAll("polygon"), function (p) { return p; });
+  var played = false;
+  var armed = null;
+  var io = null;
 
-  // Play once, the first time the footer art scrolls into view.
-  var io = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    io.disconnect();
-    anims.forEach(function (a) { a.play(); });
-  }, { threshold: 0.45 });
-  io.observe(art);
+  // True when any part of the footer band is on screen.
+  function bandOnScreen() {
+    var r = band.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  }
+
+  function build(delay) {
+    return polys.map(function (p) {
+      var s = p.getAttribute("data-s").split(" ").map(Number);
+      var a = p.animate(
+        [
+          { transform: "translate(" + s[0] + "px," + s[1] + "px) rotate(" + s[2] + "deg) scale(" + s[3] + ")", opacity: 0.55 },
+          { transform: "none", opacity: 1 }
+        ],
+        { duration: s[5] * 1000, delay: s[4] * 1000 + delay, easing: "cubic-bezier(.2,.85,.3,1.04)", fill: "both" }
+      );
+      a.pause();
+      return a;
+    });
+  }
+
+  function play() {
+    if (played) return;
+    played = true;
+    if (io) io.disconnect();
+    if (!armed) return; // Nothing armed means the finished drawing is already showing.
+    armed.forEach(function (a) { a.play(); });
+  }
+
+  // If the footer band is already on screen when the script runs, show the finished drawing.
+  // Starting the scatter now would make a drawing that is already visible jump apart.
+  if (bandOnScreen()) { played = true; return; }
+
+  // Otherwise arm the scattered start frame now, while the art is still below the fold,
+  // so the first thing the visitor sees is the scattered planes flying in.
+  armed = build(0);
+
+  io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) play();
+  }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
+  io.observe(band);
 })();
