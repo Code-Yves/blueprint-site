@@ -644,8 +644,12 @@ def footer_art(name: str) -> str:
     return f'\n    <div class="cta-art" aria-hidden="true">{svg}</div>'
 
 
-def cta(art: str) -> str:
-    return f"""<section class="cta-band">
+def footer_anim_tag(depth: int) -> str:
+    return f'<script src="{asset(depth, "assets/footer-anim.js")}" defer></script>\n'
+
+
+def cta(art: str, band_class: str = "") -> str:
+    return f"""<section class="cta-band{band_class}">
   <div class="wrap">
     <h2>Every successful project starts with an honest&nbsp;conversation.</h2>
     <p>Let’s see if I’m the right fit.</p>
@@ -806,7 +810,7 @@ def render_home(images: dict) -> str:
 
   {render_reviews()}
 
-  {cta("house")}
+  {cta("folded", " cta-fold")}
 </main>"""
     return head(
         depth=depth,
@@ -814,7 +818,7 @@ def render_home(images: dict) -> str:
         description=description,
         canonical_path="/",
         og_image=images["beechwood-living"],
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f"\n<body>\n{body}\n{footer_anim_tag(depth)}</body>\n</html>\n"
 
 
 def project_photo_ids(project: dict) -> list[str]:
@@ -1499,6 +1503,7 @@ def main() -> None:
     shutil.copyfile(SRC / "styles.css", OUT / "assets" / "styles.css")
     shutil.copyfile(SRC / "lightbox.js", OUT / "assets" / "lightbox.js")
     shutil.copyfile(SRC / "slideshow.js", OUT / "assets" / "slideshow.js")
+    shutil.copyfile(SRC / "footer-anim.js", OUT / "assets" / "footer-anim.js")
     shutil.copyfile(SRC / "logo.png", OUT / "assets" / "logo.png")
     font_out = OUT / "assets" / "fonts"
     font_out.mkdir(parents=True, exist_ok=True)
