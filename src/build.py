@@ -670,9 +670,10 @@ def render_slideshow(images: dict, depth: int) -> str:
         ("heritage-ncc", "gallery/#heritage-ncc"),
         ("rooftop-lounge", "gallery/rooftop-new-edinburgh/"),
         ("orleans-exterior", "gallery/commercial-orleans/"),
-        ("rideau-living", "gallery/rideau-gardens/"),
         ("beacon", "gallery/#beacon"),
-        ("interior-kitchen", "gallery/residential-interior/"),
+        ("dalhousie", "gallery/#dalhousie"),
+        ("new-ed-multi", "gallery/#new-ed-multi"),
+        ("vanier", "gallery/#vanier"),
     ]
     payload = []
     for image_id, href in specs:
