@@ -665,6 +665,7 @@ def close_band(art: str) -> str:
 
 def render_slideshow(images: dict, depth: int) -> str:
     specs = [
+        ("vanier", "gallery/#vanier"),
         ("beechwood-living", "gallery/semi-detach-beechwood/"),
         ("beechwood-exterior", "gallery/semi-detach-beechwood/"),
         ("heritage-ncc", "gallery/#heritage-ncc"),
@@ -673,7 +674,6 @@ def render_slideshow(images: dict, depth: int) -> str:
         ("beacon", "gallery/#beacon"),
         ("dalhousie", "gallery/#dalhousie"),
         ("new-ed-multi", "gallery/#new-ed-multi"),
-        ("vanier", "gallery/#vanier"),
     ]
     payload = []
     for image_id, href in specs:
