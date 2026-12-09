@@ -638,31 +638,30 @@ def signoff() -> str:
 FOOTER_ART_DIR = SRC / "footer-art"
 
 
-def footer_art(name: str) -> str:
+def footer_art(name: str, depth: int) -> str:
     # One decorative drawing per page type. Hidden from assistive tech, no raster images.
     svg = (FOOTER_ART_DIR / f"{name}.svg").read_text().strip()
-    return f'\n    <div class="cta-art" aria-hidden="true">{svg}</div>'
+    return (
+        f'\n    <div class="cta-art" aria-hidden="true">{svg}</div>'
+        f'\n    <script src="{asset(depth, "assets/footer-anim.js")}" defer></script>'
+    )
 
 
-def footer_anim_tag(depth: int) -> str:
-    return f'<script src="{asset(depth, "assets/footer-anim.js")}" defer></script>\n'
-
-
-def cta(art: str, band_class: str = "") -> str:
-    return f"""<section class="cta-band{band_class}">
+def cta(art: str, depth: int) -> str:
+    return f"""<section class="cta-band cta-fold">
   <div class="wrap">
     <h2>Every successful project starts with an honest&nbsp;conversation.</h2>
     <p>Let’s see if I’m the right fit.</p>
     <a class="btn" href="{MAILTO}">Start a conversation</a>
-    {signoff()}{footer_art(art)}
+    {signoff()}{footer_art(art, depth)}
   </div>
 </section>"""
 
 
-def close_band(art: str) -> str:
-    return f"""<section class="cta-band cta-close" aria-label="About Blueprint">
+def close_band(art: str, depth: int) -> str:
+    return f"""<section class="cta-band cta-close cta-fold" aria-label="About Blueprint">
   <div class="wrap">
-    {signoff()}{footer_art(art)}
+    {signoff()}{footer_art(art, depth)}
   </div>
 </section>"""
 
@@ -810,7 +809,7 @@ def render_home(images: dict) -> str:
 
   {render_reviews()}
 
-  {cta("folded", " cta-fold")}
+  {cta("folded", depth)}
 </main>"""
     return head(
         depth=depth,
@@ -818,7 +817,7 @@ def render_home(images: dict) -> str:
         description=description,
         canonical_path="/",
         og_image=images["beechwood-living"],
-    ) + f"\n<body>\n{body}\n{footer_anim_tag(depth)}</body>\n</html>\n"
+    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
 def project_photo_ids(project: dict) -> list[str]:
@@ -871,7 +870,7 @@ def render_gallery(images: dict) -> str:
       </div>
     </div>
   </section>
-  {cta("rooflines")}
+  {cta("rooflines", depth)}
 </main>"""
     return head(
         depth=depth,
@@ -971,7 +970,7 @@ def render_project(project: dict, images: dict) -> str:
     </div>
   </section>
 </main>
-{close_band(PROJECT_ART[project["slug"]])}"""
+{close_band(PROJECT_ART[project["slug"]], depth)}"""
     return head(
         depth=depth,
         title=title,
@@ -1015,7 +1014,7 @@ def render_contact(images: dict) -> str:
     </div>
   </section>
 </main>
-{close_band("elevation")}"""
+{close_band("elevation", depth)}"""
     return head(
         depth=depth,
         title=title,
@@ -1122,11 +1121,11 @@ def render_project_recovery(images: dict) -> str:
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band cta-fold">
     <div class="wrap">
       <h2>Stalled build? Talk to me before the next move.</h2>
       <a class="btn" href="{mailto_project}">Email me about your project</a>
-      {signoff()}{footer_art("framing")}
+      {signoff()}{footer_art("framing", depth)}
     </div>
   </section>
 </main>"""
@@ -1198,7 +1197,7 @@ def render_not_found() -> str:
     </div>
   </section>
 </main>
-{close_band("plan")}
+{close_band("plan", 0)}
 </body>
 </html>
 """
