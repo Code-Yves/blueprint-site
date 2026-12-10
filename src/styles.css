@@ -1043,3 +1043,30 @@ a.mail,
   .about .portrait { width: 160px; }
   .about .portrait img { width: 100%; }
 }
+
+/* Footer sign-off: the email sits inline after the last separator, in the same font as the rest of the line.
+   The line had a 48ch cap from .cta-band p, which pushed the email onto its own line. */
+.cta-band .cta-signoff { max-width: none; }
+.cta-signoff .signoff-mail { white-space: nowrap; }
+/* Below 700px the full line no longer fits. The email drops to its own line and the separator before it is
+   hidden, so no separator dangles at the end of a line or starts the email line. */
+@media (max-width: 699px) {
+  .cta-signoff .signoff-mail { display: block; }
+  .cta-signoff .signoff-sep { display: none; }
+}
+.cta-signoff a {
+  display: inline;
+  min-height: 0;
+  font-weight: inherit;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(245, 240, 230, 0.7);
+  text-underline-offset: 3px;
+  /* Larger tap area without changing the line height. */
+  padding: 12px 0;
+}
+.cta-signoff a:hover,
+.cta-signoff a:focus-visible { color: #fff; text-decoration-color: #fff; }
+.cta-signoff a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

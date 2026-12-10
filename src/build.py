@@ -630,8 +630,8 @@ def head(
 def signoff() -> str:
     return (
         f'<p class="cta-signoff">Blueprint Construction Services&nbsp;· '
-        f'Building since 2005&nbsp;· '
-        f'<a href="{MAILTO}">{EMAIL}</a></p>'
+        f'Building since 2005<span class="signoff-mail"><span class="signoff-sep">&nbsp;· </span>'
+        f'<a href="{MAILTO}">{EMAIL}</a></span></p>'
     )
 
 
