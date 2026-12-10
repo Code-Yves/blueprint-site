@@ -773,7 +773,6 @@ def render_home(images: dict) -> str:
         <p>My journey in construction began in <strong>2005</strong>. I only take on a limited number of projects at a time and by staying small, I can focus on your project. I’m on-site in person to keep an eye on every detail, making sure what’s behind the walls is just as solid as what you see on the outside.</p>
         <p>Everything is out in the open. I share receipts, discounts, and quotes with you directly. Costs are billed at cost, with no hidden markups.</p>
         <p>I’ve lived in Ottawa my whole life. I’m a proud husband and a father of two, and I treat every project with the same care I’d put into my own home.</p>
-        <a class="btn bio-cta" href="contact/">Contact me</a>
       </div>
     </div>
   </section>
