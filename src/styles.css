@@ -966,3 +966,11 @@ a.mail,
 }
 /* The assembling building. Without script or with reduced motion it simply sits there finished. */
 .fold-anim polygon { transform-box: fill-box; transform-origin: center; }
+
+/* Homepage: Contact me button directly under Yves's portrait. */
+.about .portrait-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+@media (max-width: 699px) {
+  .about .portrait-col { width: 200px; }
+}
+/* The lead's 24px bottom margin spaced it from the hero buttons. With the buttons gone it is the last element, so drop it and the hero keeps its 48px bottom padding. */
+.hero .hero-lead:last-child { margin-bottom: 0; }

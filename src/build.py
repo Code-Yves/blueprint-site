@@ -758,10 +758,6 @@ def render_home(images: dict) -> str:
       <p class="hero-kicker">Building since 2005</p>
       <h1>Built on transparency. Driven by integrity.</h1>
       <p class="hero-lead measure">Residential, multi-unit and commercial construction management, from design and approvals to completion.</p>
-      <div class="btn-row">
-        <a class="btn" href="gallery/">See my work</a>
-        <a class="btn btn-ghost" href="{MAILTO}">Email Yves</a>
-      </div>
     </div>
   </section>
 
@@ -769,13 +765,16 @@ def render_home(images: dict) -> str:
 
   <section class="section">
     <div class="wrap about">
-      <figure class="portrait">{picture(images["yves"], depth, "(max-width: 699px) 200px, 280px")}</figure>
+      <div class="portrait-col">
+        <figure class="portrait">{picture(images["yves"], depth, "(max-width: 699px) 200px, 280px")}</figure>
+        <a class="btn portrait-cta" href="contact/">Contact me</a>
+      </div>
       <div class="prose">
         <p class="eyebrow">About</p>
         <h2 class="section-title">Hi, I’m Yves&nbsp;Eggleston</h2>
         <p>Whether it’s a home, a multi-unit building or a commercial space, I manage the whole project, including permits, engineering, City approvals and the trades.</p>
-        <p>My journey in construction began in <strong>2005</strong>. I only take on a limited number of projects at a time and by staying small, I can focus on your project. I’m on-site in person to keep an eye on every detail, ensuring that the work happening behind the walls is just as solid as the work you see on the outside.</p>
-        <p>I work in the open. I share receipts, discounts, and quotes with you directly. Costs are billed at cost, with no hidden markups.</p>
+        <p>My journey in construction began in <strong>2005</strong>. I only take on a limited number of projects at a time and by staying small, I can focus on your project. I’m on-site in person to keep an eye on every detail, making sure what’s behind the walls is just as solid as what you see on the outside.</p>
+        <p>Everything is out in the open. I share receipts, discounts, and quotes with you directly. Costs are billed at cost, with no hidden markups.</p>
         <p>I’ve lived in Ottawa my whole life. I’m a proud husband and a father of two, and I treat every project with the same care I’d put into my own home.</p>
       </div>
     </div>
@@ -786,8 +785,8 @@ def render_home(images: dict) -> str:
       <p class="eyebrow">A reputation built on staying put</p>
       <h2 class="section-title">Twenty years of consistency.</h2>
       <div class="prose">
-        <p>I have been building in Ottawa since 2005. I finish what I start. When an issue comes up, I work to resolve it directly with owners. I have had the same email address for over 20 years.</p>
-        <p>Not every project goes exactly to plan. I stay with the work. Most of my work has come by word of mouth. No lawn signs, no social media. My work speaks for itself.</p>
+        <p>I have been building in Ottawa since 2005. I finish what I start. When an issue comes up, I sort it out directly with owners. I have had the same email address for over 20 years.</p>
+        <p>Not every project goes exactly to plan. I stay until it’s done. Most of my jobs have come by word of mouth. No lawn signs, no social media. The finished homes speak for themselves.</p>
       </div>
     </div>
   </section>
@@ -802,7 +801,7 @@ def render_home(images: dict) -> str:
         <li><h3>A working budget</h3><p>Trade quotes near the end of design, then a final budget.</p></li>
         <li><h3>Build &amp; timeline</h3><p>Day-to-day site run: trades, inspections, suppliers, a timeline you can plan around.</p></li>
         <li><h3>After-care</h3><p>Small issues show up after handover. I&nbsp;stay available.</p></li>
-        <li><h3>Financing</h3><p>I have worked with private lenders on past Blueprint jobs.</p></li>
+        <li><h3>Financing</h3><p>Some past Blueprint jobs were funded by private lenders.</p></li>
       </ol>
     </div>
   </section>
@@ -1410,8 +1409,8 @@ def check_output() -> None:
         raise SystemExit("json-ld includes a phone or street address")
     for phrase in (
         "I finish what I start.",
-        "No lawn signs, no social media. My work speaks for itself.",
-        "I work to resolve it directly with owners.",
+        "No lawn signs, no social media. The finished homes speak for themselves.",
+        "I sort it out directly with owners.",
         "Costs are billed at cost, with no hidden markups.",
         "Building since 2005",
     ):
