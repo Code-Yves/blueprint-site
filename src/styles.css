@@ -1070,3 +1070,51 @@ a.mail,
 .cta-signoff a:hover,
 .cta-signoff a:focus-visible { color: #fff; text-decoration-color: #fff; }
 .cta-signoff a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Contact details mockup A: Phone and Email as labelled pairs, side by side on wide columns, stacked when narrow. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/source-sans-3-500.woff2") format("woff2");
+}
+.contact-close { container-type: inline-size; }
+.contact-close .cd-a {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.contact-close .cd-a li { display: flex; }
+.prose .contact-close .cd-a-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.contact-close .cd-a-link .cd-label { margin: 0 0 var(--space-1); line-height: 1.4; }
+.contact-close .cd-a-link .cd-value {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .15s ease;
+}
+.contact-close .cd-a-link:hover .cd-value,
+.contact-close .cd-a-link:focus-visible .cd-value { text-decoration-color: var(--teal); }
+@container (min-width: 448px) {
+  .contact-close .cd-a {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: var(--space-6);
+  }
+}

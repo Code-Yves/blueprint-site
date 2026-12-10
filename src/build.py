@@ -1012,9 +1012,10 @@ def render_contact(images: dict) -> str:
         <p>I make it a point to get back to you quickly, even on evenings and weekends, because a fast answer today prevents a costly mistake tomorrow. Being a trusted partner means more than doing the work. It means being available to talk about it.</p>
         <div class="contact-close">
           <p>Let’s see if I’m the right fit. Call or write.</p>
-          <p><a href="tel:+16132622442">613.262.2442</a></p>
-          <p><a href="{MAILTO}">{EMAIL}</a></p>
-          <a class="btn" href="{MAILTO}">Email Yves</a>
+          <ul class="cd-a">
+            <li><a class="cd-a-link" href="tel:+16132622442"><span class="eyebrow cd-label">Phone</span><span class="cd-value">613.262.2442</span></a></li>
+            <li><a class="cd-a-link" href="{MAILTO}"><span class="eyebrow cd-label">Email</span><span class="cd-value">{EMAIL}</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
