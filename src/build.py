@@ -1074,7 +1074,6 @@ def render_project_recovery(images: dict) -> str:
       <p class="hero-kicker">Project Recovery</p>
       <h1>Your project, back on track.</h1>
       <p class="hero-lead measure">Has your build stalled, or has your builder left? I look at where it stands and tell you plainly what it will take to finish.</p>
-      <div class="btn-row"><a class="btn" href="{mailto_project}">Email me about your project</a></div>
     </div>
   </section>
 
@@ -1091,6 +1090,7 @@ def render_project_recovery(images: dict) -> str:
         <li>A lender stepping back</li>
         <li>A builder who has left</li>
         <li>Warranty repairs still outstanding</li>
+        <li>A schedule that keeps slipping</li>
       </ul>
       <div class="trust">
         <figure class="trust-photo">{portrait}</figure>
