@@ -765,10 +765,7 @@ def render_home(images: dict) -> str:
 
   <section class="section">
     <div class="wrap about">
-      <div class="portrait-col">
-        <figure class="portrait">{picture(images["yves"], depth, "(max-width: 699px) 200px, 280px")}</figure>
-        <a class="btn portrait-cta" href="contact/">Contact me</a>
-      </div>
+      <figure class="portrait">{picture(images["yves"], depth, "(max-width: 699px) 200px, 280px")}</figure>
       <div class="prose">
         <p class="eyebrow">About</p>
         <h2 class="section-title">Hi, I’m Yves&nbsp;Eggleston</h2>
@@ -776,14 +773,17 @@ def render_home(images: dict) -> str:
         <p>My journey in construction began in <strong>2005</strong>. I only take on a limited number of projects at a time and by staying small, I can focus on your project. I’m on-site in person to keep an eye on every detail, making sure what’s behind the walls is just as solid as what you see on the outside.</p>
         <p>Everything is out in the open. I share receipts, discounts, and quotes with you directly. Costs are billed at cost, with no hidden markups.</p>
         <p>I’ve lived in Ottawa my whole life. I’m a proud husband and a father of two, and I treat every project with the same care I’d put into my own home.</p>
+        <a class="btn bio-cta" href="contact/">Contact me</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">A reputation built on staying put</p>
-      <h2 class="section-title">Twenty years of consistency.</h2>
+    <div class="wrap about consistency">
+      <div class="consistency-head">
+        <p class="eyebrow">A reputation built on staying put</p>
+        <h2 class="section-title">Twenty years<br class="hb">of consistency.</h2>
+      </div>
       <div class="prose">
         <p>I have been building in Ottawa since 2005. I finish what I start. When an issue comes up, I sort it out directly with owners. I have had the same email address for over 20 years.</p>
         <p>Not every project goes exactly to plan. I stay until it’s done. Most of my jobs have come by word of mouth. No lawn signs, no social media. The finished homes speak for themselves.</p>

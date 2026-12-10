@@ -973,3 +973,23 @@ a.mail,
 }
 /* The lead's 24px bottom margin spaced it from the hero buttons. With the buttons gone it is the last element, so drop it and the hero keeps its 48px bottom padding. */
 .hero .hero-lead:last-child { margin-bottom: 0; }
+
+/* Homepage mockup: Contact me button after the bio text, aligned with the bio's left edge.
+   16px here + the last paragraph's 16px bottom margin = 32px above the button. */
+.prose .bio-cta { margin-top: var(--space-2); }
+/* "Twenty years of consistency" uses the About two-column grid (280px left column, 48px gap), variant A:
+   eyebrow and heading in the left (photo) column, paragraphs in the right column, aligned with the bio text. */
+@media (min-width: 700px) {
+  .about.consistency { grid-template-columns: 280px minmax(0, 1fr); }
+}
+/* Below 700px everything stacks in one column. Keep the original 16px from heading to paragraphs. */
+@media (max-width: 699px) {
+  .about.consistency { row-gap: 0; }
+}
+/* Controlled break in "Twenty years / of consistency." Keeps the heading on two balanced lines in the
+   280px left column. From 700px the heading may extend up to 36px into the 48px column gap, because
+   "of consistency." is about 309px wide at 40px. The grid itself is unchanged, so the paragraphs stay
+   aligned with the bio text. */
+@media (min-width: 700px) {
+  .consistency .consistency-head .section-title { width: calc(100% + 36px); }
+}
