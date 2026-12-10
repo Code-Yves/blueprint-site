@@ -1033,3 +1033,13 @@ a.mail,
 @media (min-width: 700px) and (max-width: 860px) {
   .about .contact-photo { width: 440px; margin-left: auto; margin-right: auto; }
 }
+
+/* Homepage About: Yves's portrait at 80% of its old size (280px -> 224px, 200px -> 160px on phones).
+   The 280px grid column stays, so the bio text and the Consistency section below keep their alignment.
+   The smaller photo stays on the left edge of its column, lined up with the Consistency heading below. */
+.about .portrait { width: 224px; }
+.about .portrait img { width: 100%; height: auto; }
+@media (max-width: 699px) {
+  .about .portrait { width: 160px; }
+  .about .portrait img { width: 100%; }
+}
