@@ -871,7 +871,6 @@ a.mail,
 }
 
 /* Project Recovery */
-.hero-note { margin: var(--space-2) 0 0; font-size: 16px; color: var(--muted); }
 @media (min-width: 700px) {
   .plain-list.two-col { max-width: none; columns: 2; column-gap: var(--space-4); }
   .plain-list.two-col li { break-inside: avoid; }

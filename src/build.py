@@ -1068,7 +1068,6 @@ def render_project_recovery(images: dict) -> str:
       <h1>Your project, back on track.</h1>
       <p class="hero-lead measure">Has your build stalled, or has your builder left? I look at where it stands and tell you plainly what it will take to finish.</p>
       <div class="btn-row"><a class="btn" href="{mailto_project}">Email me about your project</a></div>
-      <p class="hero-note">Building in Ottawa since 2005</p>
     </div>
   </section>
 
