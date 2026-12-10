@@ -796,12 +796,12 @@ def render_home(images: dict) -> str:
       <h2 class="section-title">How I work</h2>
       <p class="section-intro measure">An adaptable process. Step in for a roadblock, or manage the whole job.</p>
       <ol>
-        <li><h3>Feasibility</h3><p>Site, numbers, and what you actually want, before drawings that don’t fit the budget.</p></li>
-        <li><h3>Design &amp; permits</h3><p>I steer drawings, engineering, and permits, and I flag what the paper plans miss.</p></li>
-        <li><h3>A working budget</h3><p>Trade quotes near the end of design, then a final budget.</p></li>
-        <li><h3>Build &amp; timeline</h3><p>Day-to-day site run: trades, inspections, suppliers, a timeline you can plan around.</p></li>
-        <li><h3>After-care</h3><p>Small issues show up after handover. I&nbsp;stay available.</p></li>
-        <li><h3>Financing</h3><p>Some past Blueprint jobs were funded by private lenders.</p></li>
+        <li><h3>Feasibility</h3><p>An honest first look at your site, budget and goals. It could be a new build, a large repair or a project that needs to get back on track.</p></li>
+        <li><h3>Design &amp; permits</h3><p>I coordinate the designer and engineers so the drawings fit your budget and can actually be built. I take care of permits with the City and catch problems on paper, while they’re still easy to fix.</p></li>
+        <li><h3>A working budget</h3><p>As the design wraps up, I gather real quotes from the trades. Then I put together a final budget you can rely on before anything gets built.</p></li>
+        <li><h3>Build &amp; timeline</h3><p>I run the site day to day, from trades and inspections to suppliers, and keep a timeline you can plan around.</p></li>
+        <li><h3>After-care</h3><p>Small things come up after handover. That’s normal, and I’m still a phone call away to sort them out.</p></li>
+        <li><h3>Financing</h3><p>Private lending can be a tough world to navigate. I know how it works, and I’m on your side to help you negotiate fair terms and avoid surprises.</p></li>
       </ol>
     </div>
   </section>
