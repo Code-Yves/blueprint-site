@@ -981,6 +981,15 @@ def render_project(project: dict, images: dict) -> str:
 
 def render_contact(images: dict) -> str:
     depth = 1
+    steel_pic = picture(images["steel"], depth, "(max-width: 860px) 100vw, 520px")
+    # Angled photo: the building seen through a 30-degree parallelogram, over a faint isometric grid.
+    photo_col = (
+        '      <div class="wide-photo contact-photo"><div class="contact-grid" aria-hidden="true"></div>'
+        f"{steel_pic}"
+        '<svg class="contact-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+        '<polygon points="0,23.09 100,0 100,76.91 0,100" fill="none" stroke="#1E3A8A" stroke-opacity=".8" vector-effect="non-scaling-stroke"/></svg>'
+        "</div>\n"
+    )
     title = "Contact an Ottawa builder | Blueprint"
     description = (
         f"Write to Yves Eggleston at Blueprint Construction in Ottawa. "
@@ -996,8 +1005,7 @@ def render_contact(images: dict) -> str:
   </section>
   <section class="section flush-top">
     <div class="wrap about">
-      <div class="wide-photo">{picture(images["steel"], depth, "(max-width: 860px) 100vw, 520px")}</div>
-      <div class="prose">
+{photo_col}      <div class="prose">
         <h2 class="section-title">Why communication is everything</h2>
         <p>I’ve seen it happen too often in this industry: poor communication is where projects fall apart.</p>
         <p>When a contractor goes quiet, it creates a domino effect. Trades get the wrong instructions, suppliers miss delivery windows, and avoidable errors start piling up. I refuse to work that way. I limit the number of projects I take on so that I can be your point of contact. Because I’m not spread thin between a dozen sites, I have the time to oversee every trade, double-check every supplier order, and catch the small details before they become big delays.</p>
