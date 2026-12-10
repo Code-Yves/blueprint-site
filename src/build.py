@@ -782,7 +782,7 @@ def render_home(images: dict) -> str:
     <div class="wrap about consistency">
       <div class="consistency-head">
         <p class="eyebrow">A reputation built on staying put</p>
-        <h2 class="section-title">Twenty years of consistency.</h2>
+        <h2 class="section-title">Twenty years<br class="hb">of consistency.</h2>
       </div>
       <div class="prose">
         <p>I have been building in Ottawa since 2005. I finish what I start. When an issue comes up, I sort it out directly with owners. I have had the same email address for over 20 years.</p>
