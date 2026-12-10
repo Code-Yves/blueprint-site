@@ -165,12 +165,12 @@ IMAGES = {
     },
     "interior-kitchen": {
         "file": "08_virtual-tour-290211-08.jpg",
-        "title": "Residential kitchen with a stone island",
-        "alt": "White residential kitchen with a stone waterfall island, double wall ovens, and slim pendant lights.",
+        "title": "Condo kitchen with a stone island",
+        "alt": "White condo kitchen with a stone waterfall island, double wall ovens, and slim pendant lights.",
     },
     "interior-living": {
         "file": "09_virtual-tour-290211-02.jpg",
-        "title": "Residential living room with a fireplace",
+        "title": "Condo living room with a fireplace",
         "alt": "Unfurnished living room with pale wood floors, a stone fireplace wall, and sliding doors to a balcony.",
     },
     "living-room": {
@@ -368,13 +368,13 @@ PROJECTS = [
     {
         "id": "residential-interior",
         "slug": "residential-interior",
-        "heading": "Residential interior",
-        "meta": "Residential · Ottawa",
-        "note": "A white kitchen and an open living room from the same home.",
+        "heading": "Luxury condo building",
+        "meta": "Condo · Ottawa",
+        "note": "A white kitchen and an open living room from one of the suites.",
         "cover": "interior-kitchen",
-        "kicker": "Residential · Ottawa",
-        "lede": "A finished residential interior: a white kitchen with a stone island, and an open living room with a fireplace and doors to a balcony.",
-        "description": "Residential interior by Blueprint Construction: a white kitchen with a stone island and an open living room with a fireplace.",
+        "kicker": "Condo · Ottawa",
+        "lede": "A luxury condo building in Ottawa: a white kitchen with a stone island, and an open living room with a fireplace and doors to a balcony.",
+        "description": "Luxury condo building by Blueprint Construction: a white kitchen with a stone island and an open living room with a fireplace.",
         "images": [("interior-kitchen", "wide"), ("interior-living", "wide")],
     },
     {
@@ -917,10 +917,10 @@ PROJECT_PAGES = {
         ],
     },
     "residential-interior": {
-        "title": "Ottawa residential interior | Blueprint",
-        "description": "A finished residential interior in Ottawa, with a white kitchen, a stone island, and a living room with a fireplace.",
+        "title": "Ottawa luxury condo building | Blueprint",
+        "description": "A luxury condo building in Ottawa, with a white kitchen, a stone island, and a living room with a fireplace.",
         "story": [
-            "This is a finished residential interior in Ottawa.",
+            "These photos are from a luxury condo building in Ottawa.",
             "The kitchen is white, with a stone island, double wall ovens, and slim pendant lights.",
             "The living room has pale wood floors, a stone fireplace wall, and sliding doors to a balcony.",
         ],
