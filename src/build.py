@@ -26,7 +26,7 @@ OUT = ROOT / "site"
 IMG_OUT = OUT / "assets" / "img"
 
 ORIGIN = "https://blueprintottawa.com"
-EMAIL = "yves@blueprintbuilds.com"
+EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-11-11"
@@ -1304,7 +1304,7 @@ def check_output() -> None:
             for mark in ("-", "–", "—"):
                 if mark in visible:
                     raise SystemExit(f"visible dash in project recovery copy: {mark}")
-            if "yves@blueprintbuilds.com" not in visible:
+            if EMAIL not in visible:
                 raise SystemExit("project recovery contact block is incomplete")
             if "Call Yves" in visible or "tel:" in text:
                 raise SystemExit("project recovery still asks for a phone call")
