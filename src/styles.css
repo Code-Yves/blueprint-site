@@ -1222,6 +1222,11 @@ a.mail,
   .tile-hero { grid-column: 1 / -1; grid-row: span 3; }
   .tile-wide { grid-column: 1 / -1; grid-row: span 2; }
   .tile-tall { grid-column: auto; grid-row: span 2; }
+  .tile-orig { grid-column: 1 / -1; grid-row: span 2; }
+  .tile-orig.tile-hero { grid-row: span 3; }
+  .tile-orig .tile-cap { padding: 0 var(--space-2) var(--space-2); }
+  .tile-orig .tile-sep { display: inline; }
+  .tile-orig .tile-loc { display: inline; font-size: inherit; color: #fff; }
   .tile-cap { padding: 0 var(--space-1) var(--space-1); }
   .tile-sep { display: none; }
   .tile-loc { display: block; font-size: 13px; color: #e6e1d7; }
