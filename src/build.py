@@ -183,6 +183,101 @@ IMAGES = {
         "title": "Building under construction in green sheathing",
         "alt": "Two-storey building under construction, wrapped in green sheathing, beside a steel industrial bay.",
     },
+    "basement-lounge": {
+        "file": "33_Basement_lounge.jpg",
+        "title": "Basement lounge",
+        "alt": "Basement lounge with navy walls, a lit gold ceiling inset, two tan leather sofas, a black hexagon-tile coffee table, and a row of framed portraits.",
+    },
+    "framed-floor": {
+        "file": "34_Framed_floor_with_I-joists.jpg",
+        "title": "Open framed floor with I-joists",
+        "alt": "Open framed floor under construction, with I-joist ceiling framing, steel posts, and a row of window openings along the far wall.",
+    },
+    "cedar-cladding": {
+        "file": "35_Cedar_and_metal_cladding.jpg",
+        "title": "Cedar and metal cladding",
+        "alt": "Looking up the corner of a multi-storey building under construction, with cedar cladding, grey metal siding, weather wrap, and red scaffold rails against a blue sky.",
+    },
+    "wrapped-building-sunset": {
+        "file": "36_Building_in_wrap_at_sunset.jpg",
+        "title": "Building in wrap at sunset",
+        "alt": "Multi-storey building wrapped for weather during construction, with a lift at the upper floors and a blue hoarding at street level, at sunset in winter.",
+    },
+    "green-wrap": {
+        "file": "37_Green_wrapped_two-storey.jpg",
+        "title": "Green-wrapped two-storey building",
+        "alt": "Two-storey building framed and wrapped in bright green weather barrier at golden hour, with traffic cones along the site edge.",
+    },
+    "brick-stone-snow": {
+        "file": "38_Brick_and_stone_four-storey_in_snow.jpg",
+        "title": "Brick and stone four-storey in snow",
+        "alt": "Four-storey brick and stone building with lit windows at dusk, beside a snowbank on a quiet Ottawa street.",
+    },
+    "twin-brick": {
+        "file": "39_Twin_brick_three-storey_pair.jpg",
+        "title": "Twin brick three-storey buildings",
+        "alt": "Pair of matching three-storey brick buildings with lit windows at dusk, seen from across the street.",
+    },
+    "vessel-sink-bath": {
+        "file": "40_Bathroom_with_vessel_sink.jpg",
+        "title": "Bathroom with vessel sink",
+        "alt": "Bathroom with a white vessel sink on a granite counter, a dark vanity, brown wall tile, and pendant lights.",
+    },
+    "sunroom": {
+        "file": "41_Sunroom_with_cedar_screen.jpg",
+        "title": "Sunroom with cedar screen",
+        "alt": "Sunroom with a leather sling chair in strong sunlight, wood floors, large windows, and a cedar slat privacy screen.",
+    },
+    "gold-bath": {
+        "file": "42_Black_and_gold_bathroom.jpg",
+        "title": "Black and gold bathroom",
+        "alt": "Bathroom with a black double vanity, two white vessel sinks, gold fixtures, tall vertical light bars, and a freestanding tub.",
+    },
+    "maple-stairs": {
+        "file": "43_Floating_maple_stairs.jpg",
+        "title": "Floating maple stairs",
+        "alt": "Light maple staircase with open risers and metal balusters, with a bright hallway and kitchen beyond.",
+    },
+    "modern-dusk": {
+        "file": "44_Modern_three-storey_at_dusk.jpg",
+        "title": "Modern three-storey at dusk",
+        "alt": "Modern three-storey home at dusk with glass balconies, lit windows, and a paved parking court.",
+    },
+    "footing-pour": {
+        "file": "45_Footing_pour_with_pump_truck.jpg",
+        "title": "Footing pour with a pump truck",
+        "alt": "Concrete footing pour on a wooded site, with a pump truck and boom reaching over the formed footings on bare ground under a clear blue sky.",
+    },
+    "footing-forms": {
+        "file": "46_Footing_forms_and_pump_boom.jpg",
+        "title": "Footing forms with rebar",
+        "alt": "Wood footing forms with rebar laid out on a gravel pad on an overcast day, with a concrete pump boom rising behind them.",
+    },
+    "bungalow-wrap": {
+        "file": "47_Bungalow_wrapped_under_open_trusses.jpg",
+        "title": "Bungalow wrapped under open trusses",
+        "alt": "Bungalow under construction with stone veneer on the lower wall, printed weather wrap above, a stucco section, and open roof trusses at the eaves.",
+    },
+    "old-house-stripped": {
+        "file": "48_Old_house_stripped_back.jpg",
+        "title": "Old house stripped back for renovation",
+        "alt": "Old two-storey house stripped back to its frame during a renovation, with a new plywood subfloor in the foreground.",
+    },
+    "basement-waterproofing": {
+        "file": "49_Basement_waterproofing.jpg",
+        "title": "Basement during waterproofing",
+        "alt": "Basement during waterproofing, with black dimple membrane on the walls, a gravel floor, exposed floor framing, and steel posts.",
+    },
+    "exterior-retrofit": {
+        "file": "50_Exterior_retrofit_with_foam_panels.jpg",
+        "title": "Exterior retrofit with foam panels",
+        "alt": "Exterior retrofit on a bungalow, with green foam insulation panels fastened to the walls, new windows, ladders, and a work platform.",
+    },
+    "brick-commercial": {
+        "file": "51_Brick_commercial_building.jpg",
+        "title": "Brick commercial building",
+        "alt": "Finished two-storey brick commercial building with large black-framed storefront windows and shop signs, with snow on the ground.",
+    },
     "yves": {
         "file": "26_Yves_Eggleston.jpg",
         "title": "Yves Eggleston",
@@ -218,6 +313,25 @@ STEMS = {
     "interior-living": "residential-living-fireplace",
     "living-room": "furnished-living-room",
     "steel": "building-under-construction",
+    "basement-lounge": "basement-lounge",
+    "framed-floor": "framed-floor",
+    "cedar-cladding": "cedar-cladding",
+    "wrapped-building-sunset": "wrapped-building-sunset",
+    "green-wrap": "green-wrap",
+    "brick-stone-snow": "brick-stone-snow",
+    "twin-brick": "twin-brick",
+    "vessel-sink-bath": "vessel-sink-bath",
+    "sunroom": "sunroom",
+    "gold-bath": "gold-bath",
+    "maple-stairs": "maple-stairs",
+    "modern-dusk": "modern-dusk",
+    "footing-pour": "footing-pour",
+    "footing-forms": "footing-forms",
+    "bungalow-wrap": "bungalow-wrap",
+    "old-house-stripped": "old-house-stripped",
+    "basement-waterproofing": "basement-waterproofing",
+    "exterior-retrofit": "exterior-retrofit",
+    "brick-commercial": "brick-commercial",
     "yves": "yves-eggleston-portrait",
 }
 
@@ -824,6 +938,55 @@ def project_photo_ids(project: dict) -> list[str]:
     return [project["cover"]]
 
 
+# Gallery mosaic, in grid order. The key is a project id or, for photos
+# without a project page, an image id. Names marked (d) are descriptive only.
+# (key, shape, caption name, image focus)
+MOSAIC = [
+    ("beechwood", "hero", "Beechwood semis", "50% 50%"),
+    ("cedar-cladding", "tall", "Cedar and metal cladding", "50% 50%"),
+    ("beacon", "one", "Beacon Lite commercial", "45% 50%"),
+    ("gold-bath", "one", "Black and gold bathroom", "50% 50%"),
+    ("modern-dusk", "wide", "Modern three-storey at dusk", "50% 60%"),
+    ("sunroom", "one", "Sunroom with cedar screen", "40% 50%"),
+    ("footing-forms", "one", "Footing forms with rebar", "50% 50%"),
+    ("heritage-ncc", "one", "NCC heritage restoration", "50% 50%"),
+    ("basement-lounge", "one", "Basement lounge", "50% 50%"),
+    ("brick-stone-snow", "wide", "Brick and stone four-storey", "50% 55%"),
+    ("maple-stairs", "tall", "Floating maple stairs", "28% 50%"),
+    ("bungalow-wrap", "one", "Bungalow wrapped under open trusses", "40% 50%"),
+    ("new-edinburgh-roof", "one", "New Edinburgh rooftop terrace", "50% 50%"),
+    ("exterior-retrofit", "tall", "Exterior retrofit with foam panels", "38% 50%"),
+    ("twin-brick", "wide", "Twin brick three-storey", "50% 55%"),
+    ("footing-pour", "one", "Footing pour with pump truck", "40% 50%"),
+    ("castle-multi", "tall", "Castle Heights multi-unit", "62% 50%"),
+    ("vessel-sink-bath", "one", "Bathroom with vessel sink", "50% 50%"),
+    ("castle-semi", "one", "Castle Heights semi-detached", "50% 50%"),
+    ("green-wrap", "one", "Green-wrapped two-storey", "45% 50%"),
+    ("brick-commercial", "wide", "Brick commercial building", "50% 62%"),
+    ("westboro", "one", "Westboro semi-detached", "50% 50%"),
+    ("basement-waterproofing", "one", "Basement during waterproofing", "50% 50%"),
+    ("old-house-stripped", "tall", "Old house stripped back", "74% 40%"),
+    ("orleans", "one", "Orléans commercial", "50% 50%"),
+    ("residential-interior", "one", "Luxury condo building", "50% 50%"),
+    ("wrapped-building-sunset", "one", "Building in wrap at sunset", "50% 50%"),
+    ("rideau", "one", "Rideau Gardens addition", "50% 50%"),
+    ("dalhousie", "one", "Dalhousie heritage restoration", "50% 50%"),
+    ("new-ed-multi", "one", "New Edinburgh multi-unit", "50% 50%"),
+    ("framed-floor", "one", "Framed floor with I-joists", "50% 50%"),
+    ("hintonburg", "tall", "Hintonburg 10-unit low-rise", "42% 50%"),
+    ("vanier", "one", "Vanier North semi-detached", "50% 50%"),
+    ("navan", "one", "Navan custom home", "50% 50%"),
+    ("living-room", "one", "Residential living room", "50% 50%"),
+]
+
+
+def mosaic_image_id(key: str) -> str:
+    for project in PROJECTS:
+        if project["id"] == key:
+            return project["cover"]
+    return key
+
+
 def render_gallery(images: dict) -> str:
     depth = 1
     title = "Ottawa project photos | Blueprint Construction"
@@ -831,43 +994,48 @@ def render_gallery(images: dict) -> str:
         "Photos of Ottawa builds by Blueprint Construction. Custom homes, semis, "
         "multi-unit buildings, heritage work, and commercial projects."
     )
-    cards = []
-    first_photo = True
-    sizes = "(max-width: 700px) 100vw, (max-width: 1100px) 46vw, 32vw"
-    for project in PROJECTS:
-        figures = []
-        for image_id in project_photo_ids(project):
-            figures.append(zoomable(images[image_id], depth, sizes, eager=first_photo))
-            first_photo = False
-        cards.append(
-            f'<article class="work-card" id="{project["id"]}">'
-            f"<h2>{heading_html(project['heading'])}</h2>"
-            f'<p class="meta">{esc(project["meta"])}</p>'
-            f'<p class="note">{esc(project["note"])}</p>'
-            f'<div class="photo-set">{"".join(figures)}</div>'
-            "</article>"
+    by_id = {project["id"]: project for project in PROJECTS}
+    keys = [item[0] for item in MOSAIC]
+    if len(set(keys)) != len(keys) or not set(by_id) <= set(keys):
+        raise SystemExit("MOSAIC must list every project once and no key twice")
+    wide_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 67vw, 50vw"
+    one_sizes = "(max-width: 699px) 50vw, (max-width: 1099px) 34vw, 25vw"
+    tiles = []
+    for index, (project_id, shape, name, focus) in enumerate(MOSAIC):
+        project = by_id.get(project_id)
+        image = images[project["cover"] if project else project_id]
+        sizes = wide_sizes if shape in ("hero", "wide") else one_sizes
+        photo = picture(image, depth, sizes, eager=(index == 0))
+        caption = (
+            '<span class="tile-cap">'
+            f'<span class="tile-name">{esc(name).replace("10-unit", "<span class=nb>10-unit</span>")}</span>'
+            '<span class="tile-sep"> · </span>'
+            '<span class="tile-loc">Ottawa, ON</span>'
+            "</span>"
         )
-    pair = "".join(cards[:2])
-    rest = "".join(cards[2:])
+        if project and project["slug"]:
+            href = f'{url_for(depth, "gallery")}{project["slug"]}/'
+            inner = f'<a class="tile-link" href="{href}">{photo}{caption}</a>'
+        else:
+            full = esc(asset(depth, image["variants"]["jpg"][-1][1]))
+            inner = f'<button type="button" class="zoom tile-link" data-full="{full}">{photo}{caption}</button>'
+        tiles.append(
+            f'<li class="tile tile-{shape}" id="{project["id"] if project else project_id}" style="--focus: {focus}">{inner}</li>'
+        )
     body = f"""{chrome(depth, "projects")}
 <main id="content">
-  <section class="hero projects-hero">
-    <div class="wrap">
-      <p class="hero-kicker">Building since 2005</p>
-      <h1>Projects</h1>
-      <p class="hero-lead">A quiet portfolio of Ottawa builds: residential, heritage and commercial, shaped by staying small and showing up on site.</p>
-    </div>
-  </section>
-  <section class="section flush-top">
-    <div class="wrap">
-      <div class="project-pair">
-        {pair}
+  <div class="mosaic-band">
+    <section class="hero projects-hero">
+      <div class="wrap">
+        <p class="hero-kicker">Building since 2005</p>
+        <h1>Projects</h1>
+        <p class="hero-lead">A quiet portfolio of Ottawa builds: residential, heritage and commercial, shaped by staying small and showing up on site.</p>
       </div>
-      <div class="project-list">
-        {rest}
-      </div>
-    </div>
-  </section>
+    </section>
+    <ul class="mosaic" role="list" aria-label="Projects">
+      {"".join(tiles)}
+    </ul>
+  </div>
   {cta("rooflines", depth)}
 </main>"""
     return head(
@@ -1223,7 +1391,7 @@ def sitemap(images: dict) -> str:
 
     pages = [
         ("/", ["beechwood-living", "heritage-ncc", "beacon", "yves"]),
-        ("/gallery/", [image_id for project in PROJECTS for image_id in project_photo_ids(project)]),
+        ("/gallery/", [mosaic_image_id(key) for key, *_rest in MOSAIC]),
     ]
     for project in PROJECTS:
         if not project["slug"]:
