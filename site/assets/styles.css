@@ -1112,11 +1112,10 @@ a.mail,
   }
 }
 
-/* Gallery mosaic (dark band). Borderless tiles, 4px gutters, one caption per photo. */
+/* Gallery mosaic (dark band). Masonry columns, each photo at its own aspect ratio, 4px gutters. */
 .mosaic-band {
   --band: #0d0e10;
   --gutter: 4px;
-  --row: 280px;
   background: var(--band);
   color: #f2eee6;
   padding-bottom: var(--space-6);
@@ -1130,27 +1129,24 @@ a.mail,
   margin: 0 auto;
   padding: 0 var(--gutter);
   max-width: 1680px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: var(--row);
-  grid-auto-flow: row dense;
-  gap: var(--gutter);
+  columns: 4;
+  column-gap: var(--gutter);
 }
 .tile {
   position: relative;
   overflow: hidden;
   background: #17181b;
   scroll-margin-top: 96px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 var(--gutter);
 }
-.tile-hero { grid-column: span 2; grid-row: span 2; }
-.tile-wide { grid-column: span 2; }
-.tile-tall { grid-row: span 2; }
+.tile-feature { column-span: all; }
 .tile-link {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: block;
   width: 100%;
-  height: 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1165,12 +1161,11 @@ a.mail,
 }
 .tile .zoom,
 .tile .zoom img { cursor: pointer; }
-.tile-link picture { display: block; width: 100%; height: 100%; }
+.tile-link picture { display: block; width: 100%; }
 .tile-link img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--focus, 50% 50%);
+  height: auto;
   transition: transform 0.6s ease, filter 0.3s ease;
   filter: brightness(0.94);
 }
@@ -1192,13 +1187,13 @@ a.mail,
   bottom: 0;
   z-index: 2;
   padding: 0 var(--space-2) var(--space-2);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: #fff;
   text-wrap: balance;
 }
-.tile-name { font-weight: 600; }
+.tile-name { font-weight: 400; }
 .tile-name .nb { white-space: nowrap; }
 .tile-link:hover img { transform: scale(1.04); filter: brightness(1.06); }
 .tile-link:hover .tile-name { text-decoration: underline; text-underline-offset: 3px; }
@@ -1211,29 +1206,25 @@ a.mail,
   pointer-events: none;
   box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px var(--teal);
 }
-.tile-hero .tile-cap { font-size: 16px; padding: 0 var(--space-3) var(--space-3); }
+.tile-feature .tile-cap { font-size: 14px; padding: 0 var(--space-3) var(--space-3); }
 
 @media (max-width: 1099px) {
-  .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); --row: 232px; }
+  .mosaic { columns: 3; }
 }
 @media (max-width: 699px) {
-  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); --row: 112px; }
-  .tile { grid-row: span 2; }
-  .tile-hero { grid-column: 1 / -1; grid-row: span 3; }
-  .tile-wide { grid-column: 1 / -1; grid-row: span 2; }
-  .tile-tall { grid-column: auto; grid-row: span 2; }
-  .tile-orig { grid-column: 1 / -1; grid-row: span 2; }
-  .tile-orig.tile-hero { grid-row: span 3; }
-  .tile-orig .tile-cap { padding: 0 var(--space-2) var(--space-2); }
-  .tile-orig .tile-sep { display: inline; }
-  .tile-orig .tile-loc { display: inline; font-size: inherit; color: #fff; }
-  .tile-cap { padding: 0 var(--space-1) var(--space-1); }
+  .mosaic { columns: 2; }
+  .tile-cap { padding: 0 var(--space-1) var(--space-1); font-size: 12px; }
   .tile-sep { display: none; }
-  .tile-loc { display: block; font-size: 13px; color: #e6e1d7; }
-  .tile-hero .tile-cap,
-  .tile-wide .tile-cap { padding: 0 var(--space-2) var(--space-2); }
-  .tile-hero .tile-sep, .tile-wide .tile-sep { display: inline; }
-  .tile-hero .tile-loc, .tile-wide .tile-loc { display: inline; font-size: inherit; color: #fff; }
+  .tile-loc { display: block; color: #e6e1d7; }
+  .tile-feature .tile-cap { padding: 0 var(--space-2) var(--space-2); font-size: 13px; }
+  .tile-feature .tile-sep { display: inline; }
+  .tile-feature .tile-loc { display: inline; color: #fff; }
+}
+@media (max-width: 419px) {
+  .mosaic { columns: 1; }
+  .tile-cap { padding: 0 var(--space-2) var(--space-2); font-size: 13px; }
+  .tile-sep { display: inline; }
+  .tile-loc { display: inline; color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tile-link img { transition: none; }
