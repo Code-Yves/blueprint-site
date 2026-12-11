@@ -263,11 +263,6 @@ IMAGES = {
         "title": "Basement during waterproofing",
         "alt": "Basement during waterproofing, with black dimple membrane on the walls, a gravel floor, exposed floor framing, and steel posts.",
     },
-    "exterior-retrofit": {
-        "file": "50_Exterior_retrofit_with_foam_panels.jpg",
-        "title": "Exterior retrofit with foam panels",
-        "alt": "Exterior retrofit on a bungalow, with green foam insulation panels fastened to the walls, new windows, ladders, and a work platform.",
-    },
     "brick-commercial": {
         "file": "51_Brick_commercial_building.jpg",
         "title": "Brick commercial building",
@@ -433,11 +428,6 @@ IMAGES = {
         "title": "basement-waterproofing",
         "alt": "",
     },
-    "g-exterior-retrofit": {
-        "file": "gallery-tone-exterior-retrofit.jpg",
-        "title": "exterior-retrofit",
-        "alt": "",
-    },
     "g-brick-commercial": {
         "file": "gallery-tone-brick-commercial.jpg",
         "title": "brick-commercial",
@@ -494,7 +484,6 @@ STEMS = {
     "bungalow-wrap": "bungalow-wrap",
     "old-house-stripped": "old-house-stripped",
     "basement-waterproofing": "basement-waterproofing",
-    "exterior-retrofit": "exterior-retrofit",
     "brick-commercial": "brick-commercial",
     "g-hintonburg": "gallery-hintonburg",
     "g-westboro": "gallery-westboro",
@@ -528,7 +517,6 @@ STEMS = {
     "g-bungalow-wrap": "gallery-bungalow-wrap",
     "g-old-house-stripped": "gallery-old-house-stripped",
     "g-basement-waterproofing": "gallery-basement-waterproofing",
-    "g-exterior-retrofit": "gallery-exterior-retrofit",
     "g-brick-commercial": "gallery-brick-commercial",
     "yves": "yves-eggleston-portrait",
 }
@@ -1141,39 +1129,38 @@ def project_photo_ids(project: dict) -> list[str]:
 # (key, shape, caption, image focus)
 MOSAIC = [
     ("beechwood", "hero", "Beechwood semis · Ottawa, ON", "50% 50%"),
-    ("modern-dusk", "one", "Small Condo Building · Beechwood, Ottawa", "50% 50%"),
-    ("maple-stairs", "one", "Open Staircase, Semi-Detached with Basement Apartments · Ottawa", "50% 50%"),
-    ("orleans", "hero", "Orléans commercial · Ottawa, ON", "50% 50%"),
-    ("wrapped-building-sunset", "one", "Triplex Under Construction · Ottawa, 2014", "50% 50%"),
-    ("castle-multi", "wide", "Castle Heights multi-unit · Ottawa, ON", "60% 50%"),
-    ("old-house-stripped", "one", "Restoration and Addition · Westboro, Ottawa", "60% 45%"),
-    ("westboro", "tall", "Westboro semi-detached · Ottawa, ON", "50% 50%"),
-    ("new-ed-multi", "wide", "New Edinburgh multi-unit · Ottawa, ON", "50% 50%"),
-    ("new-edinburgh-roof", "tall", "New Edinburgh rooftop terrace · Ottawa, ON", "50% 50%"),
-    ("cedar-cladding", "one", "Triplex · Ottawa, 2014", "50% 50%"),
-    ("green-wrap", "one", "Commercial Building · Ottawa Industrial Park", "45% 50%"),
-    ("rideau", "wide", "Rideau Gardens addition · Ottawa, ON", "50% 50%"),
-    ("exterior-retrofit", "one", "Home Addition · Rideau River, Ottawa", "45% 50%"),
-    ("vanier", "wide", "Vanier North semi-detached · Ottawa, ON", "50% 50%"),
-    ("bungalow-wrap", "one", "Masonry, Custom Home · Navan", "50% 50%"),
-    ("hintonburg", "tall", "Hintonburg 10-unit low-rise · Ottawa, ON", "42% 50%"),
-    ("vessel-sink-bath", "one", "Bathroom, Centretown Addition · Ottawa, 2012", "50% 50%"),
-    ("sunroom", "one", "Rooftop Access, Triplex · Ottawa", "45% 50%"),
-    ("residential-interior", "wide", "Luxury condo building · Ottawa, ON", "50% 50%"),
-    ("beacon", "hero", "Beacon Lite commercial · Ottawa, ON", "50% 50%"),
-    ("brick-stone-snow", "one", "Multi-Unit Building · Ottawa, 2016", "50% 55%"),
-    ("framed-floor", "one", "10,000 sq ft Commercial Fit-Out · St-Joseph Blvd, Orleans", "50% 50%"),
-    ("dalhousie", "wide", "Dalhousie heritage restoration · Ottawa, ON", "50% 50%"),
-    ("heritage-ncc", "hero", "NCC heritage restoration · Ottawa, ON", "50% 50%"),
-    ("footing-pour", "one", "Foundation Pour, Custom Home · Ottawa East", "40% 50%"),
-    ("castle-semi", "tall", "Castle Heights semi-detached · Ottawa, ON", "50% 50%"),
-    ("living-room", "wide", "Residential living room · Ottawa, ON", "50% 50%"),
     ("navan", "hero", "Navan custom home · Ottawa, ON", "50% 50%"),
-    ("brick-commercial", "one", "Building Restoration · Rideau St, Ottawa", "50% 55%"),
-    ("basement-waterproofing", "one", "Basement Underpinning and Lowering · Century Home, Ottawa", "50% 50%"),
-    ("basement-lounge", "one", "Basement Cigar Lounge · Orleans", "50% 50%"),
-    ("twin-brick", "one", "Multi-Family Building · Tremblay Rd, Ottawa", "50% 55%"),
+    ("vanier", "wide", "Vanier North semi-detached · Ottawa, ON", "50% 50%"),
+    ("orleans", "hero", "Orléans commercial · Ottawa, ON", "50% 50%"),
+    ("brick-stone-snow", "one", "Multi-Unit Building · Ottawa, 2016", "50% 55%"),
+    ("sunroom", "one", "Rooftop Access, Triplex · Ottawa", "45% 50%"),
     ("gold-bath", "one", "Primary Ensuite, Custom Home · Navan", "50% 50%"),
+    ("basement-lounge", "one", "Basement Cigar Lounge · Orleans", "50% 50%"),
+    ("vessel-sink-bath", "one", "Bathroom, Centretown Addition · Ottawa, 2012", "50% 50%"),
+    ("dalhousie", "wide", "Dalhousie heritage restoration · Ottawa, ON", "50% 50%"),
+    ("rideau", "wide", "Rideau Gardens addition · Ottawa, ON", "50% 50%"),
+    ("hintonburg", "tall", "Hintonburg 10-unit low-rise · Ottawa, ON", "42% 50%"),
+    ("living-room", "wide", "Residential living room · Ottawa, ON", "50% 50%"),
+    ("castle-multi", "wide", "Castle Heights multi-unit · Ottawa, ON", "60% 50%"),
+    ("green-wrap", "one", "Commercial Building · Ottawa Industrial Park", "45% 50%"),
+    ("bungalow-wrap", "one", "Masonry, Custom Home · Navan", "50% 50%"),
+    ("cedar-cladding", "one", "Triplex · Ottawa, 2014", "50% 50%"),
+    ("castle-semi", "tall", "Castle Heights semi-detached · Ottawa, ON", "50% 50%"),
+    ("westboro", "tall", "Westboro semi-detached · Ottawa, ON", "50% 50%"),
+    ("beacon", "hero", "Beacon Lite commercial · Ottawa, ON", "50% 50%"),
+    ("modern-dusk", "one", "Small Condo Building · Beechwood, Ottawa", "50% 50%"),
+    ("footing-pour", "one", "Foundation Pour, Custom Home · Ottawa East", "40% 50%"),
+    ("residential-interior", "wide", "Luxury condo building · Ottawa, ON", "50% 50%"),
+    ("maple-stairs", "one", "Open Staircase, Semi-Detached with Basement Apartments · Ottawa", "50% 50%"),
+    ("new-edinburgh-roof", "tall", "New Edinburgh rooftop terrace · Ottawa, ON", "50% 50%"),
+    ("new-ed-multi", "wide", "New Edinburgh multi-unit · Ottawa, ON", "50% 50%"),
+    ("wrapped-building-sunset", "one", "Triplex Under Construction · Ottawa, 2014", "50% 50%"),
+    ("heritage-ncc", "hero", "NCC heritage restoration · Ottawa, ON", "50% 50%"),
+    ("old-house-stripped", "one", "Restoration and Addition in Century Home · Glebe, Ottawa", "60% 45%"),
+    ("framed-floor", "one", "10,000 sq ft Commercial Fit-Out · St-Joseph Blvd, Orleans", "50% 50%"),
+    ("basement-waterproofing", "one", "Basement Underpinning and Lowering · Century Home, Ottawa", "50% 50%"),
+    ("twin-brick", "one", "Multi-Family Building · Tremblay Rd, Ottawa", "50% 55%"),
+    ("brick-commercial", "one", "Building Restoration · Rideau St, Ottawa", "50% 55%"),
 ]
 
 GALLERY_ALT = {
@@ -1207,9 +1194,8 @@ GALLERY_ALT = {
     "modern-dusk": "Small condo building on Beechwood in Ottawa by Blueprint Construction",
     "footing-pour": "Foundation pour for a custom home in Ottawa East by Blueprint Construction",
     "bungalow-wrap": "Masonry close-up on a custom home in Navan by Blueprint Construction",
-    "old-house-stripped": "Restoration and addition in Westboro, Ottawa by Blueprint Construction",
+    "old-house-stripped": "Restoration and addition to a century home in the Glebe by Blueprint Construction",
     "basement-waterproofing": "Basement underpinning and lowering in a century home in Ottawa by Blueprint Construction",
-    "exterior-retrofit": "Home addition near the Rideau River in Ottawa by Blueprint Construction",
     "brick-commercial": "Building restoration on Rideau St in Ottawa by Blueprint Construction",
 }
 
@@ -1229,22 +1215,16 @@ def render_gallery(images: dict) -> str:
     keys = [item[0] for item in MOSAIC]
     if len(set(keys)) != len(keys) or not set(by_id) <= set(keys):
         raise SystemExit("MOSAIC must list every project once and no key twice")
-    big_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 67vw, 50vw"
-    tall_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 34vw, 25vw"
-    one_sizes = "(max-width: 699px) 50vw, (max-width: 1099px) 34vw, 25vw"
+    feature_sizes = "100vw"
+    column_sizes = "(max-width: 419px) 100vw, (max-width: 699px) 50vw, (max-width: 1099px) 34vw, 25vw"
     tiles = []
     for index, (project_id, shape, caption_text, focus) in enumerate(MOSAIC):
         project = by_id.get(project_id)
         orig = project is not None
         image = dict(images[mosaic_image_id(project_id)])
         image["alt"] = GALLERY_ALT[project_id]
-        if shape in ("hero", "wide"):
-            sizes = big_sizes
-        elif orig:
-            sizes = tall_sizes
-        else:
-            sizes = one_sizes
-        photo = picture(image, depth, sizes, eager=(index == 0))
+        feature = index == 0
+        photo = picture(image, depth, feature_sizes if feature else column_sizes, eager=feature)
         name, loc = caption_text.split(" · ", 1)
         caption = (
             '<span class="tile-cap">'
@@ -1259,10 +1239,8 @@ def render_gallery(images: dict) -> str:
         else:
             full = esc(asset(depth, image["variants"]["jpg"][-1][1]))
             inner = f'<button type="button" class="zoom tile-link" data-full="{full}">{photo}{caption}</button>'
-        cls = f"tile tile-{shape}" + (" tile-orig" if orig else "")
-        tiles.append(
-            f'<li class="{cls}" id="{project["id"] if project else project_id}" style="--focus: {focus}">{inner}</li>'
-        )
+        cls = "tile" + (" tile-feature" if feature else "") + (" tile-orig" if orig else "")
+        tiles.append(f'<li class="{cls}" id="{project["id"] if project else project_id}">{inner}</li>')
     body = f"""{chrome(depth, "projects")}
 <main id="content">
   <div class="mosaic-band">
