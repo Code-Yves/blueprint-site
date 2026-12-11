@@ -248,11 +248,6 @@ IMAGES = {
         "title": "Footing pour with a pump truck",
         "alt": "Concrete footing pour on a wooded site, with a pump truck and boom reaching over the formed footings on bare ground under a clear blue sky.",
     },
-    "footing-forms": {
-        "file": "46_Footing_forms_and_pump_boom.jpg",
-        "title": "Footing forms with rebar",
-        "alt": "Wood footing forms with rebar laid out on a gravel pad on an overcast day, with a concrete pump boom rising behind them.",
-    },
     "bungalow-wrap": {
         "file": "47_Bungalow_wrapped_under_open_trusses.jpg",
         "title": "Bungalow wrapped under open trusses",
@@ -277,6 +272,176 @@ IMAGES = {
         "file": "51_Brick_commercial_building.jpg",
         "title": "Brick commercial building",
         "alt": "Finished two-storey brick commercial building with large black-framed storefront windows and shop signs, with snow on the ground.",
+    },
+    "g-hintonburg": {
+        "file": "gallery-tone-hintonburg.jpg",
+        "title": "hintonburg",
+        "alt": "",
+    },
+    "g-westboro": {
+        "file": "gallery-tone-westboro.jpg",
+        "title": "westboro",
+        "alt": "",
+    },
+    "g-new-edinburgh-roof": {
+        "file": "gallery-tone-new-edinburgh-roof.jpg",
+        "title": "new-edinburgh-roof",
+        "alt": "",
+    },
+    "g-heritage-ncc": {
+        "file": "gallery-tone-heritage-ncc.jpg",
+        "title": "heritage-ncc",
+        "alt": "",
+    },
+    "g-beechwood": {
+        "file": "gallery-tone-beechwood.jpg",
+        "title": "beechwood",
+        "alt": "",
+    },
+    "g-beacon": {
+        "file": "gallery-tone-beacon.jpg",
+        "title": "beacon",
+        "alt": "",
+    },
+    "g-navan": {
+        "file": "gallery-tone-navan.jpg",
+        "title": "navan",
+        "alt": "",
+    },
+    "g-castle-semi": {
+        "file": "gallery-tone-castle-semi.jpg",
+        "title": "castle-semi",
+        "alt": "",
+    },
+    "g-dalhousie": {
+        "file": "gallery-tone-dalhousie.jpg",
+        "title": "dalhousie",
+        "alt": "",
+    },
+    "g-orleans": {
+        "file": "gallery-tone-orleans.jpg",
+        "title": "orleans",
+        "alt": "",
+    },
+    "g-new-ed-multi": {
+        "file": "gallery-tone-new-ed-multi.jpg",
+        "title": "new-ed-multi",
+        "alt": "",
+    },
+    "g-castle-multi": {
+        "file": "gallery-tone-castle-multi.jpg",
+        "title": "castle-multi",
+        "alt": "",
+    },
+    "g-vanier": {
+        "file": "gallery-tone-vanier.jpg",
+        "title": "vanier",
+        "alt": "",
+    },
+    "g-rideau": {
+        "file": "gallery-tone-rideau.jpg",
+        "title": "rideau",
+        "alt": "",
+    },
+    "g-residential-interior": {
+        "file": "gallery-tone-residential-interior.jpg",
+        "title": "residential-interior",
+        "alt": "",
+    },
+    "g-living-room": {
+        "file": "gallery-tone-living-room.jpg",
+        "title": "living-room",
+        "alt": "",
+    },
+    "g-basement-lounge": {
+        "file": "gallery-tone-basement-lounge.jpg",
+        "title": "basement-lounge",
+        "alt": "",
+    },
+    "g-framed-floor": {
+        "file": "gallery-tone-framed-floor.jpg",
+        "title": "framed-floor",
+        "alt": "",
+    },
+    "g-cedar-cladding": {
+        "file": "gallery-tone-cedar-cladding.jpg",
+        "title": "cedar-cladding",
+        "alt": "",
+    },
+    "g-wrapped-building-sunset": {
+        "file": "gallery-tone-wrapped-building-sunset.jpg",
+        "title": "wrapped-building-sunset",
+        "alt": "",
+    },
+    "g-green-wrap": {
+        "file": "gallery-tone-green-wrap.jpg",
+        "title": "green-wrap",
+        "alt": "",
+    },
+    "g-brick-stone-snow": {
+        "file": "gallery-tone-brick-stone-snow.jpg",
+        "title": "brick-stone-snow",
+        "alt": "",
+    },
+    "g-twin-brick": {
+        "file": "gallery-tone-twin-brick.jpg",
+        "title": "twin-brick",
+        "alt": "",
+    },
+    "g-vessel-sink-bath": {
+        "file": "gallery-tone-vessel-sink-bath.jpg",
+        "title": "vessel-sink-bath",
+        "alt": "",
+    },
+    "g-sunroom": {
+        "file": "gallery-tone-sunroom.jpg",
+        "title": "sunroom",
+        "alt": "",
+    },
+    "g-gold-bath": {
+        "file": "gallery-tone-gold-bath.jpg",
+        "title": "gold-bath",
+        "alt": "",
+    },
+    "g-maple-stairs": {
+        "file": "gallery-tone-maple-stairs.jpg",
+        "title": "maple-stairs",
+        "alt": "",
+    },
+    "g-modern-dusk": {
+        "file": "gallery-tone-modern-dusk.jpg",
+        "title": "modern-dusk",
+        "alt": "",
+    },
+    "g-footing-pour": {
+        "file": "gallery-tone-footing-pour.jpg",
+        "title": "footing-pour",
+        "alt": "",
+    },
+    "g-bungalow-wrap": {
+        "file": "gallery-tone-bungalow-wrap.jpg",
+        "title": "bungalow-wrap",
+        "alt": "",
+    },
+    "g-old-house-stripped": {
+        "file": "gallery-tone-old-house-stripped.jpg",
+        "title": "old-house-stripped",
+        "alt": "",
+    },
+    "g-basement-waterproofing": {
+        "file": "gallery-tone-basement-waterproofing.jpg",
+        "title": "basement-waterproofing",
+        "alt": "",
+    },
+    "g-exterior-retrofit": {
+        "file": "gallery-tone-exterior-retrofit.jpg",
+        "title": "exterior-retrofit",
+        "alt": "",
+    },
+    "g-brick-commercial": {
+        "file": "gallery-tone-brick-commercial.jpg",
+        "title": "brick-commercial",
+        "alt": "",
     },
     "yves": {
         "file": "26_Yves_Eggleston.jpg",
@@ -326,12 +491,45 @@ STEMS = {
     "maple-stairs": "maple-stairs",
     "modern-dusk": "modern-dusk",
     "footing-pour": "footing-pour",
-    "footing-forms": "footing-forms",
     "bungalow-wrap": "bungalow-wrap",
     "old-house-stripped": "old-house-stripped",
     "basement-waterproofing": "basement-waterproofing",
     "exterior-retrofit": "exterior-retrofit",
     "brick-commercial": "brick-commercial",
+    "g-hintonburg": "gallery-hintonburg",
+    "g-westboro": "gallery-westboro",
+    "g-new-edinburgh-roof": "gallery-new-edinburgh-roof",
+    "g-heritage-ncc": "gallery-heritage-ncc",
+    "g-beechwood": "gallery-beechwood",
+    "g-beacon": "gallery-beacon",
+    "g-navan": "gallery-navan",
+    "g-castle-semi": "gallery-castle-semi",
+    "g-dalhousie": "gallery-dalhousie",
+    "g-orleans": "gallery-orleans",
+    "g-new-ed-multi": "gallery-new-ed-multi",
+    "g-castle-multi": "gallery-castle-multi",
+    "g-vanier": "gallery-vanier",
+    "g-rideau": "gallery-rideau",
+    "g-residential-interior": "gallery-residential-interior",
+    "g-living-room": "gallery-living-room",
+    "g-basement-lounge": "gallery-basement-lounge",
+    "g-framed-floor": "gallery-framed-floor",
+    "g-cedar-cladding": "gallery-cedar-cladding",
+    "g-wrapped-building-sunset": "gallery-wrapped-building-sunset",
+    "g-green-wrap": "gallery-green-wrap",
+    "g-brick-stone-snow": "gallery-brick-stone-snow",
+    "g-twin-brick": "gallery-twin-brick",
+    "g-vessel-sink-bath": "gallery-vessel-sink-bath",
+    "g-sunroom": "gallery-sunroom",
+    "g-gold-bath": "gallery-gold-bath",
+    "g-maple-stairs": "gallery-maple-stairs",
+    "g-modern-dusk": "gallery-modern-dusk",
+    "g-footing-pour": "gallery-footing-pour",
+    "g-bungalow-wrap": "gallery-bungalow-wrap",
+    "g-old-house-stripped": "gallery-old-house-stripped",
+    "g-basement-waterproofing": "gallery-basement-waterproofing",
+    "g-exterior-retrofit": "gallery-exterior-retrofit",
+    "g-brick-commercial": "gallery-brick-commercial",
     "yves": "yves-eggleston-portrait",
 }
 
@@ -939,52 +1137,85 @@ def project_photo_ids(project: dict) -> list[str]:
 
 
 # Gallery mosaic, in grid order. The key is a project id or, for photos
-# without a project page, an image id. Names marked (d) are descriptive only.
-# (key, shape, caption name, image focus)
+# without a project page, an image id. Captions are shown exactly as written.
+# (key, shape, caption, image focus)
 MOSAIC = [
-    ("beechwood", "hero", "Beechwood semis", "50% 50%"),
-    ("cedar-cladding", "tall", "Cedar and metal cladding", "50% 50%"),
-    ("beacon", "one", "Beacon Lite commercial", "45% 50%"),
-    ("gold-bath", "one", "Black and gold bathroom", "50% 50%"),
-    ("modern-dusk", "wide", "Modern three-storey at dusk", "50% 60%"),
-    ("sunroom", "one", "Sunroom with cedar screen", "40% 50%"),
-    ("footing-forms", "one", "Footing forms with rebar", "50% 50%"),
-    ("heritage-ncc", "one", "NCC heritage restoration", "50% 50%"),
-    ("basement-lounge", "one", "Basement lounge", "50% 50%"),
-    ("brick-stone-snow", "wide", "Brick and stone four-storey", "50% 55%"),
-    ("maple-stairs", "tall", "Floating maple stairs", "28% 50%"),
-    ("bungalow-wrap", "one", "Bungalow wrapped under open trusses", "40% 50%"),
-    ("new-edinburgh-roof", "one", "New Edinburgh rooftop terrace", "50% 50%"),
-    ("exterior-retrofit", "tall", "Exterior retrofit with foam panels", "38% 50%"),
-    ("twin-brick", "wide", "Twin brick three-storey", "50% 55%"),
-    ("footing-pour", "one", "Footing pour with pump truck", "40% 50%"),
-    ("castle-multi", "tall", "Castle Heights multi-unit", "62% 50%"),
-    ("vessel-sink-bath", "one", "Bathroom with vessel sink", "50% 50%"),
-    ("castle-semi", "one", "Castle Heights semi-detached", "50% 50%"),
-    ("green-wrap", "one", "Green-wrapped two-storey", "45% 50%"),
-    ("brick-commercial", "wide", "Brick commercial building", "50% 62%"),
-    ("westboro", "one", "Westboro semi-detached", "50% 50%"),
-    ("basement-waterproofing", "one", "Basement during waterproofing", "50% 50%"),
-    ("old-house-stripped", "tall", "Old house stripped back", "74% 40%"),
-    ("orleans", "one", "Orléans commercial", "50% 50%"),
-    ("residential-interior", "one", "Luxury condo building", "50% 50%"),
-    ("wrapped-building-sunset", "one", "Building in wrap at sunset", "50% 50%"),
-    ("rideau", "one", "Rideau Gardens addition", "50% 50%"),
-    ("dalhousie", "one", "Dalhousie heritage restoration", "50% 50%"),
-    ("new-ed-multi", "one", "New Edinburgh multi-unit", "50% 50%"),
-    ("framed-floor", "one", "Framed floor with I-joists", "50% 50%"),
-    ("hintonburg", "tall", "Hintonburg 10-unit low-rise", "42% 50%"),
-    ("vanier", "one", "Vanier North semi-detached", "50% 50%"),
-    ("navan", "one", "Navan custom home", "50% 50%"),
-    ("living-room", "one", "Residential living room", "50% 50%"),
+    ("beechwood", "hero", "Beechwood semis · Ottawa, ON", "50% 50%"),
+    ("modern-dusk", "one", "Small Condo Building · Beechwood, Ottawa", "50% 50%"),
+    ("maple-stairs", "one", "Open Staircase, Semi-Detached with Basement Apartments · Ottawa", "50% 50%"),
+    ("orleans", "hero", "Orléans commercial · Ottawa, ON", "50% 50%"),
+    ("wrapped-building-sunset", "one", "Triplex Under Construction · Ottawa, 2014", "50% 50%"),
+    ("castle-multi", "wide", "Castle Heights multi-unit · Ottawa, ON", "60% 50%"),
+    ("old-house-stripped", "one", "Restoration and Addition · Westboro, Ottawa", "60% 45%"),
+    ("westboro", "tall", "Westboro semi-detached · Ottawa, ON", "50% 50%"),
+    ("new-ed-multi", "wide", "New Edinburgh multi-unit · Ottawa, ON", "50% 50%"),
+    ("new-edinburgh-roof", "tall", "New Edinburgh rooftop terrace · Ottawa, ON", "50% 50%"),
+    ("cedar-cladding", "one", "Triplex · Ottawa, 2014", "50% 50%"),
+    ("green-wrap", "one", "Commercial Building · Ottawa Industrial Park", "45% 50%"),
+    ("rideau", "wide", "Rideau Gardens addition · Ottawa, ON", "50% 50%"),
+    ("exterior-retrofit", "one", "Home Addition · Rideau River, Ottawa", "45% 50%"),
+    ("vanier", "wide", "Vanier North semi-detached · Ottawa, ON", "50% 50%"),
+    ("bungalow-wrap", "one", "Masonry, Custom Home · Navan", "50% 50%"),
+    ("hintonburg", "tall", "Hintonburg 10-unit low-rise · Ottawa, ON", "42% 50%"),
+    ("vessel-sink-bath", "one", "Bathroom, Centretown Addition · Ottawa, 2012", "50% 50%"),
+    ("sunroom", "one", "Rooftop Access, Triplex · Ottawa", "45% 50%"),
+    ("residential-interior", "wide", "Luxury condo building · Ottawa, ON", "50% 50%"),
+    ("beacon", "hero", "Beacon Lite commercial · Ottawa, ON", "50% 50%"),
+    ("brick-stone-snow", "one", "Multi-Unit Building · Ottawa, 2016", "50% 55%"),
+    ("framed-floor", "one", "10,000 sq ft Commercial Fit-Out · St-Joseph Blvd, Orleans", "50% 50%"),
+    ("dalhousie", "wide", "Dalhousie heritage restoration · Ottawa, ON", "50% 50%"),
+    ("heritage-ncc", "hero", "NCC heritage restoration · Ottawa, ON", "50% 50%"),
+    ("footing-pour", "one", "Foundation Pour, Custom Home · Ottawa East", "40% 50%"),
+    ("castle-semi", "tall", "Castle Heights semi-detached · Ottawa, ON", "50% 50%"),
+    ("living-room", "wide", "Residential living room · Ottawa, ON", "50% 50%"),
+    ("navan", "hero", "Navan custom home · Ottawa, ON", "50% 50%"),
+    ("brick-commercial", "one", "Building Restoration · Rideau St, Ottawa", "50% 55%"),
+    ("basement-waterproofing", "one", "Basement Underpinning and Lowering · Century Home, Ottawa", "50% 50%"),
+    ("basement-lounge", "one", "Basement Cigar Lounge · Orleans", "50% 50%"),
+    ("twin-brick", "one", "Multi-Family Building · Tremblay Rd, Ottawa", "50% 55%"),
+    ("gold-bath", "one", "Primary Ensuite, Custom Home · Navan", "50% 50%"),
 ]
+
+GALLERY_ALT = {
+    "beechwood": "Semi-detached homes on Beechwood in Ottawa at twilight by Blueprint Construction",
+    "hintonburg": "Rendering of a 10-unit low-rise in Hintonburg, Ottawa by Blueprint Construction",
+    "westboro": "Rendering of a semi-detached home in Westboro, Ottawa by Blueprint Construction",
+    "new-edinburgh-roof": "Rooftop terrace lounge in New Edinburgh, Ottawa by Blueprint Construction",
+    "heritage-ncc": "Heritage stone house restored for the NCC in Ottawa by Blueprint Construction",
+    "beacon": "Beacon Lite commercial building at night in Ottawa by Blueprint Construction",
+    "navan": "Custom home in Navan, Ottawa by Blueprint Construction",
+    "castle-semi": "Semi-detached home in Castle Heights, Ottawa by Blueprint Construction",
+    "dalhousie": "Heritage building restoration in Dalhousie, Ottawa by Blueprint Construction",
+    "orleans": "Commercial plaza in Orléans, Ottawa by Blueprint Construction",
+    "new-ed-multi": "Multi-unit building in New Edinburgh, Ottawa by Blueprint Construction",
+    "castle-multi": "Multi-unit building in Castle Heights, Ottawa by Blueprint Construction",
+    "vanier": "Semi-detached homes in Vanier North, Ottawa at night by Blueprint Construction",
+    "rideau": "Living space in a Rideau Gardens addition in Ottawa by Blueprint Construction",
+    "residential-interior": "White kitchen in a luxury condo building in Ottawa by Blueprint Construction",
+    "living-room": "Furnished living room with a fireplace in Ottawa by Blueprint Construction",
+    "basement-lounge": "Basement cigar lounge renovation in Orleans by Blueprint Construction",
+    "framed-floor": "10,000 sq ft commercial fit-out on St-Joseph Blvd in Orleans by Blueprint Construction",
+    "cedar-cladding": "Triplex in Ottawa built in 2014 by Blueprint Construction",
+    "wrapped-building-sunset": "Triplex under construction in Ottawa in 2014 by Blueprint Construction",
+    "green-wrap": "Commercial building in an Ottawa industrial park by Blueprint Construction",
+    "brick-stone-snow": "Multi-unit building in Ottawa built in 2016 by Blueprint Construction",
+    "twin-brick": "Multi-family building on Tremblay Rd in Ottawa by Blueprint Construction",
+    "vessel-sink-bath": "Bathroom in a Centretown addition in Ottawa from 2012 by Blueprint Construction",
+    "sunroom": "Rooftop access on a triplex in Ottawa by Blueprint Construction",
+    "gold-bath": "Primary ensuite in a custom home in Navan by Blueprint Construction",
+    "maple-stairs": "Open staircase in a semi-detached home with basement apartments in Ottawa by Blueprint Construction",
+    "modern-dusk": "Small condo building on Beechwood in Ottawa by Blueprint Construction",
+    "footing-pour": "Foundation pour for a custom home in Ottawa East by Blueprint Construction",
+    "bungalow-wrap": "Masonry close-up on a custom home in Navan by Blueprint Construction",
+    "old-house-stripped": "Restoration and addition in Westboro, Ottawa by Blueprint Construction",
+    "basement-waterproofing": "Basement underpinning and lowering in a century home in Ottawa by Blueprint Construction",
+    "exterior-retrofit": "Home addition near the Rideau River in Ottawa by Blueprint Construction",
+    "brick-commercial": "Building restoration on Rideau St in Ottawa by Blueprint Construction",
+}
 
 
 def mosaic_image_id(key: str) -> str:
-    for project in PROJECTS:
-        if project["id"] == key:
-            return project["cover"]
-    return key
+    return f"g-{key}"
 
 
 def render_gallery(images: dict) -> str:
@@ -998,19 +1229,28 @@ def render_gallery(images: dict) -> str:
     keys = [item[0] for item in MOSAIC]
     if len(set(keys)) != len(keys) or not set(by_id) <= set(keys):
         raise SystemExit("MOSAIC must list every project once and no key twice")
-    wide_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 67vw, 50vw"
+    big_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 67vw, 50vw"
+    tall_sizes = "(max-width: 699px) 100vw, (max-width: 1099px) 34vw, 25vw"
     one_sizes = "(max-width: 699px) 50vw, (max-width: 1099px) 34vw, 25vw"
     tiles = []
-    for index, (project_id, shape, name, focus) in enumerate(MOSAIC):
+    for index, (project_id, shape, caption_text, focus) in enumerate(MOSAIC):
         project = by_id.get(project_id)
-        image = images[project["cover"] if project else project_id]
-        sizes = wide_sizes if shape in ("hero", "wide") else one_sizes
+        orig = project is not None
+        image = dict(images[mosaic_image_id(project_id)])
+        image["alt"] = GALLERY_ALT[project_id]
+        if shape in ("hero", "wide"):
+            sizes = big_sizes
+        elif orig:
+            sizes = tall_sizes
+        else:
+            sizes = one_sizes
         photo = picture(image, depth, sizes, eager=(index == 0))
+        name, loc = caption_text.split(" · ", 1)
         caption = (
             '<span class="tile-cap">'
             f'<span class="tile-name">{esc(name).replace("10-unit", "<span class=nb>10-unit</span>")}</span>'
             '<span class="tile-sep"> · </span>'
-            '<span class="tile-loc">Ottawa, ON</span>'
+            f'<span class="tile-loc">{esc(loc)}</span>'
             "</span>"
         )
         if project and project["slug"]:
@@ -1019,8 +1259,9 @@ def render_gallery(images: dict) -> str:
         else:
             full = esc(asset(depth, image["variants"]["jpg"][-1][1]))
             inner = f'<button type="button" class="zoom tile-link" data-full="{full}">{photo}{caption}</button>'
+        cls = f"tile tile-{shape}" + (" tile-orig" if orig else "")
         tiles.append(
-            f'<li class="tile tile-{shape}" id="{project["id"] if project else project_id}" style="--focus: {focus}">{inner}</li>'
+            f'<li class="{cls}" id="{project["id"] if project else project_id}" style="--focus: {focus}">{inner}</li>'
         )
     body = f"""{chrome(depth, "projects")}
 <main id="content">
