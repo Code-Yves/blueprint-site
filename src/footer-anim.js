@@ -27,8 +27,9 @@
     return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   }
 
-  // The timings stored on each plane were written for a 2.5 second run. Stretch them to 4 seconds.
-  var TIME_SCALE = 4 / 2.5;
+  // The timings stored on each plane were written for a 2.5 second run. Stretch them to about 8.5 seconds
+  // so the building settles in calmly. It was 4 seconds before Dec 16, 2026.
+  var TIME_SCALE = 8.5 / 2.5;
 
   function build(delay) {
     return polys.map(function (p) {
@@ -38,7 +39,7 @@
           { transform: "translate(" + s[0] + "px," + s[1] + "px) rotate(" + s[2] + "deg) scale(" + s[3] + ")", opacity: 0.55 },
           { transform: "none", opacity: 1 }
         ],
-        { duration: s[5] * 1000 * TIME_SCALE, delay: s[4] * 1000 * TIME_SCALE + delay, easing: "cubic-bezier(.2,.85,.3,1.04)", fill: "both" }
+        { duration: s[5] * 1000 * TIME_SCALE, delay: s[4] * 1000 * TIME_SCALE + delay, easing: "cubic-bezier(.25,.7,.25,1)", fill: "both" }
       );
       a.pause();
       return a;

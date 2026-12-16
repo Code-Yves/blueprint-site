@@ -1230,3 +1230,103 @@ a.mail,
   .tile-link img { transition: none; }
   .tile-link:hover img { transform: none; }
 }
+
+/* Dec 16, 2026: line breaks. Headings balance their lines and running text avoids a lone last word, sitewide. */
+h1, h2, h3, .section-title, .hero h1 { text-wrap: balance; }
+p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
+/* "How I work" intro fits on one line on desktop instead of leaving "whole job." alone. */
+.process .section-intro.measure { max-width: 62ch; text-wrap: balance; }
+
+/* Services page */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5) var(--space-5);
+}
+.service {
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--teal);
+}
+.service h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 var(--space-1);
+}
+.service p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 60ch; }
+.service .service-link { margin-top: var(--space-1); }
+.service-link a,
+.service-more a { font-weight: 600; }
+.service-link a { display: inline-flex; align-items: center; min-height: 44px; }
+.service-more { margin: var(--space-5) 0 0; font-size: 18px; color: var(--muted); max-width: 62ch; }
+@media (min-width: 700px) {
+  .service-grid { grid-template-columns: 1fr 1fr; }
+}
+.faq { border-top: 1px solid var(--rule); }
+.faq-list { max-width: 760px; margin-top: var(--space-4); }
+.faq-item { padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); }
+.faq-item:first-child { border-top: 1px solid var(--rule); }
+.faq-item h3 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 var(--space-1);
+}
+.faq-item p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 62ch; }
+@media (max-width: 699px) {
+  .service h2 { font-size: 22px; }
+  .service p, .faq-item p, .service-more { font-size: 16px; }
+  .faq-item h3 { font-size: 18px; }
+}
+
+/* Five menu items on phones (Services added Dec 16, 2026). Labels stay 16px and 44px tall, with tighter side padding. */
+@media (max-width: 660px) {
+  .nav { padding: 0 4px; }
+  .nav a { padding: 0 4px; }
+}
+@media (max-width: 374px) {
+  .nav { padding: 0 2px; }
+  .nav a { padding: 0 2px; }
+}
+@media (max-width: 349px) {
+  .nav { padding: 0; }
+  .nav a { padding: 0 1px; font-size: 15px; }
+}
+
+/* Project Recovery: "How I can help" as a two column index (Option B, Dec 16, 2026). */
+.help-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.help-side { position: sticky; top: 112px; }
+.help-side p { color: var(--muted); font-size: 18px; margin: 0 0 var(--space-2); max-width: 26ch; }
+.help-jumps { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.help-jumps a {
+  display: flex; align-items: center; min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600; text-decoration: none; color: var(--ink);
+}
+.help-jumps a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.help-jumps a::after { content: "\2193"; margin-left: auto; color: var(--teal); }
+.help-block { scroll-margin-top: 112px; }
+.help-block + .help-block { margin-top: var(--space-5); }
+.help-block > h3 {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 700;
+  margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--teal);
+}
+.help-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.help-row h4 { margin: 0; font: 700 18px/1.4 "Libre Baskerville", Georgia, serif; }
+.help-row p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 62ch; }
+.help-core .help-row h4 { font-size: 21px; }
+.help-core .help-row p { font-size: 17px; }
+.help-main .limits { max-width: none; }
+@media (max-width: 899px) {
+  .help-layout { grid-template-columns: 1fr; gap: var(--space-4); }
+  .help-side { position: static; }
+  .help-side p { max-width: 52ch; }
+  .help-jumps { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
+}
+@media (max-width: 699px) {
+  .help-row { grid-template-columns: 1fr; gap: 4px; }
+  .help-core .help-row h4 { font-size: 19px; }
+  .help-jumps { grid-template-columns: 1fr; }
+}
