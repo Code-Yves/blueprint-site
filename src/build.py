@@ -1069,7 +1069,7 @@ def render_reviews() -> str:
 
 
 def render_home(images: dict) -> str:
-    title = "Blueprint Construction Services | Ottawa Project Management & Construction"
+    title = "Blueprint Construction Services | Ottawa Project Management"
     description = (
         "I plan and manage residential, multi-unit and commercial projects in Ottawa, "
         "from feasibility and permits to the build and stalled projects."
@@ -1612,19 +1612,19 @@ SERVICES = [
 FAQ = [
     (
         "Who is Blueprint Construction Services?",
-        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been building in Ottawa since 2005. I plan and manage construction projects of all kinds, residential, multi-unit and commercial, and I keep the number of jobs small so I can be on site.",
+        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been doing construction work in Ottawa since 2005. I help clients plan, coordinate and manage residential, multi-unit and commercial projects, and I keep my workload small so I can stay hands-on.",
     ),
     (
-        "Where in Ottawa do you build?",
-        "Across Ottawa and the surrounding area. I have built in the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, and out in Orléans and Navan.",
+        "Where in Ottawa do you work?",
+        "Across Ottawa and the surrounding area. I have worked on projects in the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, as well as out in Orléans and Navan.",
     ),
     (
-        "What kinds of projects do you take on?",
-        "All kinds, from planning and permits to the finished build. That includes homes, additions and renovations, semi-detached and multi-unit buildings, commercial builds and fit-outs, basement underpinning and heritage restoration. I can manage the whole job or step in for one part, like feasibility, permits or a stalled build.",
+        "What services do you offer?",
+        "More than just running a build. I can step in early for feasibility, site reviews, designer and engineer coordination, City permits and real trade pricing before construction starts. Once a project is underway, I manage trades, schedules, inspections and budgets for residential builds, additions, renovations, heritage restorations, multi-unit infill, commercial fit-outs and structural or basement work. I also take on stalled or troubled jobs through Project Recovery, and help owners navigate private construction financing.",
     ),
     (
-        "How long have you been building?",
-        "Since 2005. Most of my work has come by word of mouth, and I have had the same email address for over 20 years.",
+        "How long have you been in construction?",
+        "I have been doing construction work in Ottawa since 2005. Most of my work has come by word of mouth, and I have had the same email address for over 20 years.",
     ),
     (
         "How do you handle pricing and budgets?",
@@ -1677,7 +1677,7 @@ def render_services(images: dict) -> str:
     <div class="wrap">
       <p class="hero-kicker">Services</p>
       <h1>How I help in Ottawa.</h1>
-      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds across Ottawa, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been building since 2005 and take on a small number of projects at a time.</p>
+      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds across Ottawa, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been doing construction work in Ottawa since 2005 and take on a small number of projects at a time.</p>
     </div>
   </section>
   <section class="section flush-top">
@@ -1712,7 +1712,7 @@ def render_services(images: dict) -> str:
 
 LLMS_TXT = """# Blueprint Construction Services
 
-> Blueprint Construction Services is a general contractor in Ottawa, Ontario, Canada, run by owner Yves Eggleston. I have been building in Ottawa since 2005. I plan and manage construction projects of all kinds, including residential builds and additions, multi-unit and commercial projects, from feasibility and permits to the trades and handover. I also help recover stalled builds.
+> Blueprint Construction Services is a general contractor in Ottawa, Ontario, Canada, run by owner Yves Eggleston. I have been doing construction work in Ottawa since 2005. I plan and manage construction projects of all kinds, including residential builds and additions, multi-unit and commercial projects, from feasibility and permits to the trades and handover. I also help recover stalled builds.
 
 Key facts
 
@@ -1989,9 +1989,7 @@ def check_output() -> None:
             raise SystemExit(f"dead analytics tag in {path}")
         title = text.split("<title>", 1)[1].split("</title>", 1)[0]
         desc = text.split('name="description" content="', 1)[1].split('"', 1)[0]
-        # The homepage title is longer by choice. Google may cut it after "Contractor".
-        limit = 80 if path == OUT / "index.html" else 60
-        if len(title) > limit:
+        if len(title) > 60:
             raise SystemExit(f"title over 60 chars ({len(title)}): {title}")
         if len(desc) > 155:
             raise SystemExit(f"description over 155 chars ({len(desc)}): {desc}")
@@ -2004,7 +2002,7 @@ def check_output() -> None:
         if 'alt=""' in text:
             raise SystemExit(f"empty alt in {path}")
     home = (OUT / "index.html").read_text()
-    if "<title>Blueprint Construction Services | Ottawa Project Management &amp; Construction</title>" not in home:
+    if "<title>Blueprint Construction Services | Ottawa Project Management</title>" not in home:
         raise SystemExit("home title mismatch")
     verify = '<meta name="google-site-verification" content="Xv-lHPkfTRGaFG7mP4c1S8lE4lHom6mED25lzqU74e4" />'
     if verify not in home:
