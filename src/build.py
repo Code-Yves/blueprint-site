@@ -785,8 +785,9 @@ def org_payload() -> dict:
         "@id": f"{ORIGIN}/#business",
         "name": "Blueprint Construction Services",
         "description": (
-            "Ottawa general contractor building custom homes, additions, multi-unit and commercial "
-            "projects since 2005. Owner Yves Eggleston manages each job from permits to handover."
+            "Ottawa construction project management and general contracting since 2005. Owner Yves "
+            "Eggleston plans and manages residential, multi-unit and commercial projects from "
+            "feasibility and permits to handover, and helps recover stalled builds."
         ),
         "url": ORIGIN,
         "logo": f"{ORIGIN}/assets/logo.png",
@@ -812,15 +813,14 @@ def org_payload() -> dict:
             "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": name}}
                 for name in (
-                    "Custom homes",
-                    "Home additions",
-                    "Multi-unit buildings",
-                    "Commercial construction",
+                    "Construction project management",
+                    "Planning, feasibility and permits",
+                    "Residential builds and additions",
+                    "Multi-unit and infill buildings",
+                    "Commercial construction and fit-outs",
                     "Basements and underpinning",
                     "Heritage restoration",
-                    "Construction management",
-                    "Permits and approvals",
-                    "Project recovery",
+                    "Project recovery for stalled builds",
                 )
             ],
         },
@@ -1069,10 +1069,10 @@ def render_reviews() -> str:
 
 
 def render_home(images: dict) -> str:
-    title = "Blueprint Construction Services | Ottawa General Contractor & Custom Homes"
+    title = "Blueprint Construction Services | Ottawa Project Management & Construction"
     description = (
-        "Over 20 years managing residential, multi-unit and commercial construction in Ottawa. "
-        "In-house expertise to clear permits, engineering and City approvals."
+        "I plan and manage residential, multi-unit and commercial projects in Ottawa, "
+        "from feasibility and permits to the build and stalled projects."
     )
     depth = 0
     body = f"""{chrome(depth, "home")}
@@ -1229,7 +1229,7 @@ def render_gallery(images: dict) -> str:
     depth = 1
     title = "Gallery of Ottawa builds | Blueprint Construction"
     description = (
-        "Gallery of Ottawa builds by Blueprint Construction. Custom homes, semis, "
+        "Gallery of Ottawa builds by Blueprint Construction. Homes, semis, "
         "multi-unit buildings, heritage work, and commercial projects."
     )
     by_id = {project["id"]: project for project in PROJECTS}
@@ -1269,7 +1269,7 @@ def render_gallery(images: dict) -> str:
       <div class="wrap">
         <p class="hero-kicker">Building since 2005</p>
         <h1>Gallery</h1>
-        <p class="hero-lead">A quiet portfolio of Ottawa builds: residential, heritage and commercial, shaped by staying small and showing up on site.</p>
+        <p class="hero-lead">Homes, multi-unit buildings, heritage restorations and commercial projects I have built across Ottawa since 2005.</p>
       </div>
     </section>
     <ul class="mosaic" role="list" aria-label="Gallery">
@@ -1399,7 +1399,7 @@ def render_contact(images: dict) -> str:
     title = "Contact an Ottawa builder | Blueprint"
     description = (
         f"Write to Yves Eggleston at Blueprint Construction in Ottawa. "
-        f"Email {EMAIL} about a custom home, multi-unit building, or commercial work."
+        f"Email {EMAIL} about planning, managing or building a project in Ottawa."
     )
     body = f"""{chrome(depth, "contact")}
 <main id="content">
@@ -1441,8 +1441,8 @@ def render_project_recovery(images: dict) -> str:
     depth = 1
     title = "Project recovery in Ottawa | Blueprint"
     description = (
-        "I help banks, investors, realtors, lawyers, and owners in Ottawa "
-        "see where a stalled build stands and what can come next."
+        "I help banks, investors, realtors, lawyers and owners in Ottawa pick up "
+        "a stalled build and work through what it takes to finish it."
     )
     cards = [
         ("A mediator when things break down", "I sit down with you and the trade, look at the agreement and the work, and find a fix that gets the job moving again. Where there is a warranty, I help with that work too."),
@@ -1463,14 +1463,31 @@ def render_project_recovery(images: dict) -> str:
         ("For banks and other lenders", "Do you hold a stalled construction loan? I review the work in place and the cost still left, so you can decide your next step. This review is not an appraisal, a regulated certification or legal advice."),
     ]
 
-    def card_html(items: list) -> str:
-        return "\n".join(
-            f"""        <article class="track-card">
-          <h3>{esc(h)}</h3>
-          <p>{esc(t)}</p>
-        </article>"""
+    by_name = dict(more)
+    groups = [
+        ("The main ways", "the-main-ways", cards, True),
+        ("Finishing the work", "finishing-the-work", [(n, by_name[n]) for n in ("A written cost to complete", "Replacing a builder or trade", "Last steps to occupancy", "Damage on site")], False),
+        ("Permits and warranty", "permits-and-warranty", [(n, by_name[n]) for n in ("Permit status", "New home warranty")], False),
+        ("Money and legal", "money-and-legal", [(n, by_name[n]) for n in ("Liens and holdbacks", "Adjudication", "Power of sale", "For banks and other lenders")], False),
+    ]
+    assert sum(len(g[2]) for g in groups) == len(cards) + len(more)
+
+    def block_html(title: str, anchor: str, items: list, core: bool) -> str:
+        rows = "\n".join(
+            f"""          <div class="help-row">
+            <h4>{esc(h)}</h4>
+            <p>{esc(t)}</p>
+          </div>"""
             for h, t in items
         )
+        cls = "help-block help-core" if core else "help-block"
+        return f"""        <div class="{cls}" id="{anchor}">
+          <h3>{esc(title)}</h3>
+{rows}
+        </div>"""
+
+    blocks_html = "\n".join(block_html(*g) for g in groups)
+    jumps = "\n".join(f'            <li><a href="#{g[1]}">{esc(g[0])}</a></li>' for g in groups)
 
     portrait = picture(images["yves"], depth, "(max-width: 699px) 120px, 160px")
     mailto_project = f"{MAILTO}?subject=My%20project"
@@ -1480,7 +1497,7 @@ def render_project_recovery(images: dict) -> str:
     <div class="wrap">
       <p class="hero-kicker">Project Recovery</p>
       <h1>Your project, back on track.</h1>
-      <p class="hero-lead measure">Has your build stalled, or has your builder left? I look at where it stands and tell you plainly what it will take to finish.</p>
+      <p class="hero-lead measure">When a build stalls or a builder walks away, I pick up the pieces. I work through the problems with you and help see the job through to the finish.</p>
     </div>
   </section>
 
@@ -1512,23 +1529,20 @@ def render_project_recovery(images: dict) -> str:
   </section>
 
   <section class="section flush-top">
-    <div class="wrap">
-      <h2 class="section-title">How I can help</h2>
-      <div class="track-grid primary">
-{card_html(cards)}
+    <div class="wrap help-layout">
+      <div class="help-side">
+        <h2 class="section-title">How I can help</h2>
+        <p>Four main ways, then help for the situations people bring to me most.</p>
+        <ul class="help-jumps">
+{jumps}
+        </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="section flush-top">
-    <div class="wrap">
-      <h2 class="section-title">More ways I can help</h2>
-      <div class="track-grid more">
-{card_html(more)}
-      </div>
+      <div class="help-main">
+{blocks_html}
       <div class="limits">
         <h3>What I do not do</h3>
         <p>I am not a lawyer, an appraiser or a licensed adjuster, and I do not give legal advice or legal opinions. I cannot promise funding, approvals, dates, warranty repairs, claim payments, a fair outcome or that everyone will agree. I will always tell you plainly what I can and cannot do.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -1552,53 +1566,53 @@ def render_project_recovery(images: dict) -> str:
 
 SERVICES = [
     (
-        "custom-homes",
-        "Custom homes",
-        "I build custom homes on your lot, in the city or out in the country. I coordinate the designer and engineers, take care of the permits and run the site day to day, so you have one person to call from the first drawing to move in.",
-        "gallery/#navan",
-        "See the Navan custom home",
-    ),
-    (
-        "additions",
-        "Home additions",
-        "An addition has to tie into a house that is already there, and that is where most of the surprises are. I plan the connection with the engineer, look after the City permit and try to keep the rest of your home livable while the work goes on.",
+        "planning",
+        "Planning, feasibility and permits",
+        "Before anything is built, I take an honest first look at the site or property, your budget and your goals. I coordinate the designers and engineers, take care of the City permits and gather real quotes from the trades, so you know what the project involves before you commit.",
         "gallery/rideau-gardens/",
         "See the Rideau Gardens addition",
     ),
     (
-        "multi-unit",
-        "Multi-unit builds",
-        "I build semi-detached homes, triplexes and small multi-unit buildings, mostly infill on tight city lots. These jobs take careful planning with the City, the engineers and the trades, and I manage all of it.",
+        "management",
+        "Project management, start to finish",
+        "I run the build day to day, whatever kind of project it is. I coordinate the trades, suppliers, inspections and schedule, and keep the budget in view. I share receipts, discounts and quotes with you, and costs are billed at cost with no hidden markups.",
         "gallery/semi-detach-beechwood/",
         "See the Beechwood semis",
     ),
     (
+        "residential",
+        "Residential builds and additions",
+        "I build and manage homes, additions and renovations, including heritage restorations of older buildings. An addition has to tie into a house that is already there, so I plan that connection with the engineer and try to keep the rest of your home livable while the work goes on.",
+        "gallery/#heritage-ncc",
+        "See the NCC heritage restoration",
+    ),
+    (
+        "multi-unit",
+        "Multi-unit and infill builds",
+        "I build semi-detached homes, triplexes and small multi-unit buildings, mostly infill on tight city lots. These jobs take careful planning with the City, the engineers and the trades, and I manage all of it.",
+        "gallery/#new-ed-multi",
+        "See the New Edinburgh multi-unit",
+    ),
+    (
         "commercial",
-        "Commercial construction",
+        "Commercial and fit-outs",
         "I build and fit out commercial spaces, from a plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd. I keep owners and tenants in the loop and plan the work around what the business needs.",
         "gallery/commercial-orleans/",
         "See the Orléans commercial plaza",
     ),
     (
-        "basements",
-        "Basements and underpinning",
-        "I underpin and lower basements in older homes to gain ceiling height, and finish basements into living space or separate apartments. The structural work comes first, with an engineer’s design and a City permit.",
+        "structural",
+        "Structural, basements and problem jobs",
+        "I underpin and lower basements in older homes to gain ceiling height, and take on major repairs and structural work. If a build has stalled mid-project or needs a fresh set of hands, I can step in, work out what went wrong and help get it finished.",
         "gallery/#basement-waterproofing",
         "See a basement lowering",
-    ),
-    (
-        "heritage",
-        "Heritage work",
-        "I restore older and heritage buildings, including a stone house for the National Capital Commission and buildings on Rideau St and in Dalhousie. I try to keep what makes each building special while bringing what is behind the walls up to today’s standards.",
-        "gallery/#heritage-ncc",
-        "See the NCC heritage restoration",
     ),
 ]
 
 FAQ = [
     (
         "Who is Blueprint Construction Services?",
-        "Blueprint Construction Services is my construction company. I’m Yves Eggleston, and I have been building in Ottawa since 2005. I manage residential, multi-unit and commercial projects myself, and I keep the number of jobs small so I can be on site.",
+        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been building in Ottawa since 2005. I plan and manage construction projects of all kinds, residential, multi-unit and commercial, and I keep the number of jobs small so I can be on site.",
     ),
     (
         "Where in Ottawa do you build?",
@@ -1606,7 +1620,7 @@ FAQ = [
     ),
     (
         "What kinds of projects do you take on?",
-        "Custom homes, additions, semi-detached and multi-unit buildings, commercial builds and fit-outs, basement underpinning and heritage restoration. I can manage the whole job or step in for one part, like permits or a stalled build.",
+        "All kinds, from planning and permits to the finished build. That includes homes, additions and renovations, semi-detached and multi-unit buildings, commercial builds and fit-outs, basement underpinning and heritage restoration. I can manage the whole job or step in for one part, like feasibility, permits or a stalled build.",
     ),
     (
         "How long have you been building?",
@@ -1618,17 +1632,17 @@ FAQ = [
     ),
     (
         "Do you take over stalled projects?",
-        "Yes. If a build has stalled or a builder has left, I look at where it stands, sort out what is left and help you get it finished. My Project Recovery page has the details.",
+        "Yes. If a build has stalled or a builder has left, I pick up the pieces, sort out what is left and help you get it finished. My Project Recovery page has the details.",
     ),
 ]
 
 
 def render_services(images: dict) -> str:
     depth = 1
-    title = "Services | Ottawa General Contractor | Blueprint"
+    title = "Services | Ottawa Project Management | Blueprint"
     description = (
-        "Custom homes, additions, multi-unit, commercial, basements, underpinning and heritage "
-        "work in Ottawa, built and managed by Yves Eggleston since 2005."
+        "Construction project management in Ottawa for any kind of build, from planning, "
+        "feasibility and permits to running the site and stalled projects."
     )
     blocks = "\n".join(
         f"""        <article class="service" id="{key}">
@@ -1662,8 +1676,8 @@ def render_services(images: dict) -> str:
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Services</p>
-      <h1>What I build in Ottawa.</h1>
-      <p class="hero-lead measure">I’m a general contractor in Ottawa, building since 2005. I take on a small number of projects at a time and manage each one myself, from permits and engineering to the trades and handover.</p>
+      <h1>How I help in Ottawa.</h1>
+      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds across Ottawa, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been building since 2005 and take on a small number of projects at a time.</p>
     </div>
   </section>
   <section class="section flush-top">
@@ -1691,14 +1705,14 @@ def render_services(images: dict) -> str:
         title=title,
         description=description,
         canonical_path="/services/",
-        og_image=images["navan"],
+        og_image=images["beechwood-exterior"],
         jsonld=jsonld,
     ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
 LLMS_TXT = """# Blueprint Construction Services
 
-> Blueprint Construction Services is a general contractor in Ottawa, Ontario, Canada, run by owner Yves Eggleston. I have been building in Ottawa since 2005. I build custom homes, additions, multi-unit and commercial projects, and I manage each job from permits and engineering to the trades and handover.
+> Blueprint Construction Services is a general contractor in Ottawa, Ontario, Canada, run by owner Yves Eggleston. I have been building in Ottawa since 2005. I plan and manage construction projects of all kinds, including residential builds and additions, multi-unit and commercial projects, from feasibility and permits to the trades and handover. I also help recover stalled builds.
 
 Key facts
 
@@ -1710,13 +1724,13 @@ Key facts
 - Email: Yves@BlueprintBuilds.com
 - Website: https://blueprintottawa.com
 - Google reviews: 5.0 stars from 19 reviews, https://share.google/w80ayDMNAZxsPVIyC
-- Services: custom homes, home additions, semi-detached and multi-unit buildings, commercial construction and fit-outs, basement underpinning and lowering, heritage restoration, permits and approvals, construction management, project recovery for stalled builds
+- Services: construction project management, planning, feasibility and permits, residential builds, additions and renovations, semi-detached and multi-unit buildings, commercial construction and fit-outs, basement underpinning and lowering, heritage restoration, project recovery for stalled builds
 - How I work: I take on a small number of projects at a time and stay on site. I gather real quotes from the trades before anything gets built, and costs are billed at cost with no hidden markups.
 
 ## Pages
 
 - [Home](https://blueprintottawa.com/): who I am and how I work
-- [Services](https://blueprintottawa.com/services/): what I build, with answers to common questions
+- [Services](https://blueprintottawa.com/services/): how I help plan, manage and finish projects, with answers to common questions
 - [Gallery](https://blueprintottawa.com/gallery/): photos of Ottawa projects, with locations and years
 - [Project Recovery](https://blueprintottawa.com/project-recovery/): help for stalled builds and builders who have left
 - [Contact](https://blueprintottawa.com/contact/): phone and email
@@ -1905,7 +1919,7 @@ def check_output() -> None:
             for phrase in (
                 "Your project, back on track.",
                 "I work with banks, investors, realtors, lawyers, and owners managing their own builds in Ottawa.",
-                "Has your build stalled, or has your builder left? I look at where it stands and tell you plainly what it will take to finish.",
+                "When a build stalls or a builder walks away, I pick up the pieces. I work through the problems with you and help see the job through to the finish.",
                 "What I do not do",
             ):
                 if phrase not in visible:
@@ -1990,7 +2004,7 @@ def check_output() -> None:
         if 'alt=""' in text:
             raise SystemExit(f"empty alt in {path}")
     home = (OUT / "index.html").read_text()
-    if "<title>Blueprint Construction Services | Ottawa General Contractor &amp; Custom Homes</title>" not in home:
+    if "<title>Blueprint Construction Services | Ottawa Project Management &amp; Construction</title>" not in home:
         raise SystemExit("home title mismatch")
     verify = '<meta name="google-site-verification" content="Xv-lHPkfTRGaFG7mP4c1S8lE4lHom6mED25lzqU74e4" />'
     if verify not in home:

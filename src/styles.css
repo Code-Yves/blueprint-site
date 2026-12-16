@@ -1293,3 +1293,40 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .nav { padding: 0; }
   .nav a { padding: 0 1px; font-size: 15px; }
 }
+
+/* Project Recovery: "How I can help" as a two column index (Option B, Dec 16, 2026). */
+.help-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.help-side { position: sticky; top: 112px; }
+.help-side p { color: var(--muted); font-size: 18px; margin: 0 0 var(--space-2); max-width: 26ch; }
+.help-jumps { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.help-jumps a {
+  display: flex; align-items: center; min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600; text-decoration: none; color: var(--ink);
+}
+.help-jumps a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.help-jumps a::after { content: "\2193"; margin-left: auto; color: var(--teal); }
+.help-block { scroll-margin-top: 112px; }
+.help-block + .help-block { margin-top: var(--space-5); }
+.help-block > h3 {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 700;
+  margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--teal);
+}
+.help-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.help-row h4 { margin: 0; font: 700 18px/1.4 "Libre Baskerville", Georgia, serif; }
+.help-row p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 62ch; }
+.help-core .help-row h4 { font-size: 21px; }
+.help-core .help-row p { font-size: 17px; }
+.help-main .limits { max-width: none; }
+@media (max-width: 899px) {
+  .help-layout { grid-template-columns: 1fr; gap: var(--space-4); }
+  .help-side { position: static; }
+  .help-side p { max-width: 52ch; }
+  .help-jumps { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
+}
+@media (max-width: 699px) {
+  .help-row { grid-template-columns: 1fr; gap: 4px; }
+  .help-core .help-row h4 { font-size: 19px; }
+  .help-jumps { grid-template-columns: 1fr; }
+}
