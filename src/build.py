@@ -30,7 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
-LASTMOD_BY_PATH = {"/project-recovery/": "2026-12-20"}
+LASTMOD_BY_PATH = {"/": "2026-12-20", "/services/": "2026-12-20", "/project-recovery/": "2026-12-20", "/investment-builds/": "2026-12-20"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -1124,7 +1124,7 @@ def render_home(images: dict) -> str:
         <li><h3>A working budget</h3><p>As the design wraps up, I gather real quotes from the trades. Then I put together a final budget you can rely on before anything gets built.</p></li>
         <li><h3>Build &amp; timeline</h3><p>I run the site day to day, from trades and inspections to suppliers, and keep a timeline you can plan around.</p></li>
         <li><h3>After-care</h3><p>Small things come up after handover. That’s normal, and I’m still a phone call away to sort them out.</p></li>
-        <li><h3>Financing</h3><p>Private lending can be a tough world to navigate. I know how it works, and I’m on your side to help you negotiate fair terms and avoid surprises.</p></li>
+        <li><h3>Financing</h3><p>Private lending can be a tough world to navigate. I know how it works, and I’m on your side to help you negotiate fair terms and avoid surprises.</p><p class="step-link"><a href="investment-builds/">Investment builds and private financing</a></p></li>
       </ol>
     </div>
   </section>
@@ -1654,6 +1654,7 @@ SERVICES = [
         "I build semi-detached homes, triplexes and small multi-unit buildings, mostly infill on tight city lots. These jobs take careful planning with the City, the engineers and the trades, and I manage all of it.",
         "gallery/#new-ed-multi",
         "See the New Edinburgh multi-unit",
+        ("investment-builds/", "Investment builds and private financing"),
     ),
     (
         "commercial",
@@ -1699,6 +1700,138 @@ FAQ = [
 ]
 
 
+INVESTMENT_STEPS = [
+    ("Feasibility and site review", "Before you commit to a lot or a set of drawings, I take an honest look at the property, your budget, and your goals so you know whether the numbers make sense."),
+    ("Design, zoning, and City of Ottawa permits", "I coordinate the designer and engineers so the plans fit your budget and can actually be built, then handle the City of Ottawa building permits and approvals while problems are still cheap to fix on paper."),
+    ("Real trade quotes and a working budget", "As the drawings wrap up, I gather real quotes from Ottawa trades and build a working budget you can rely on before a shovel goes in the ground."),
+    ("Short term private construction financing", "Private construction lending can be a tough world to navigate. Using your real trade backed budget, I help facilitate short term private construction financing and help you review terms so there are no surprises at draw time."),
+    ("Open book build and day to day site management", "I run the site in person, coordinate trades, suppliers, schedules, and City inspections, and share receipts and discounts directly with you at cost."),
+    ("Handover and after care", "Small things come up after completion. That is normal, and I am still a phone call away to sort them out."),
+]
+
+INVESTMENT_FOR = [
+    "Successful entrepreneurs and investors putting capital into an Ottawa infill, semi detached, triplex, or small multi unit property who do not have time to chase designers, City permits, and trades",
+    "Owners who want true open book, cost plus construction management with receipts and trade quotes shared directly and zero hidden markups",
+    "Builders and investors who need help facilitating short term private construction financing alongside hands on site management",
+    "Homeowners building a custom home or major addition who want direct, owner led oversight from start to finish",
+]
+
+INVESTMENT_FAQ = [
+    (
+        "Who in Ottawa manages the whole process from feasibility and permits to construction?",
+        "Blueprint Construction Services handles feasibility, designer and engineer coordination, zoning and City of Ottawa permits, trade pricing, and day to day construction management under one roof. You deal directly with Yves Eggleston as your single point of contact from start to finish.",
+    ),
+    (
+        "How does open book, cost plus construction management work?",
+        "Instead of burying markups inside a lump sum quote, I gather real quotes from the trades, share every quote, receipt, and trade discount with you directly, and bill project costs at cost with no hidden markups. You see exactly where every dollar goes.",
+    ),
+    (
+        "Can you help with both construction management and short term private construction financing?",
+        "Yes. I prepare the trade backed construction budget lenders want to see, help facilitate short term private construction financing, and stay on as your construction project manager through draws, inspections, and completion.",
+    ),
+    (
+        "What types of investment properties do you build in Ottawa?",
+        "I manage infill builds, semi detached homes, triplexes, small multi unit residential buildings, custom homes, and commercial fit outs across Ottawa, including tight urban infill lots.",
+    ),
+]
+
+
+def render_investment(images: dict) -> str:
+    depth = 1
+    title = "Infill, Multi Unit Builds & Private Financing | Blueprint"
+    description = (
+        "All in one Ottawa construction management for infill and multi unit investment builds: "
+        "feasibility, zoning, permits, open book trades, private financing."
+    )
+    steps = "\n".join(
+        f"        <li><h3>{esc(h)}</h3><p>{esc(t)}</p></li>" for h, t in INVESTMENT_STEPS
+    )
+    who = "\n".join(f"            <li>{esc(t)}</li>" for t in INVESTMENT_FOR)
+    faq_items = "\n".join(
+        f"""        <div class="faq-item">
+          <h3>{esc(q)}</h3>
+          <p>{esc(a)}</p>
+        </div>"""
+        for q, a in INVESTMENT_FAQ
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in INVESTMENT_FAQ
+        ],
+    }
+    jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
+    body = f"""{chrome(depth, "")}
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Investment Builds</p>
+      <h1 class="recovery-h1">All in one construction management and short term financing for Ottawa investment builds.</h1>
+      <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property in Ottawa, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups.</p>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">Who is this service built for?</h2>
+      <p class="section-intro wide">I work with entrepreneurs, real estate investors, and homeowners across Ottawa, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans, and Navan, who want one trustworthy person overseeing the whole build.</p>
+      <div class="who-cols">
+        <div>
+          <h3 class="who-label">Who this is for</h3>
+          <ul class="plain-list">
+{who}
+          </ul>
+        </div>
+        <div class="limits who-not">
+          <h3>Who this is not for</h3>
+          <p>Large high volume tract developments or projects looking for a fixed price lump sum general contractor who bundles hidden markups into one number.</p>
+          <p>Mortgage brokerage services or guaranteed loan approvals. I am not a licensed mortgage broker, and I cannot promise funding or terms. I help prepare real, trade backed construction budgets and facilitate introductions to short term private financing options so you can negotiate fair terms with clear numbers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">How the all in one process works, from feasibility to handover</h2>
+      <ol class="takeover-steps">
+{steps}
+      </ol>
+      <p class="service-more">Has a build stalled along the way? See <a href="{url_for(depth, "project-recovery")}">Project Recovery</a>. You can also see how I work on the <a href="{url_for(depth, "services")}">Services</a> page.</p>
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="investment-faq-title">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="investment-faq-title" class="section-title">Common questions about Ottawa investment builds, open book pricing, and private financing</h2>
+      <div class="faq-list">
+{faq_items}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band cta-fold">
+    <div class="wrap">
+      <h2>Planning an Ottawa investment build? Let’s look at the numbers first.</h2>
+      <a class="btn" href="{MAILTO}">Email me about your project</a>
+      {signoff()}{footer_art("plan", depth)}
+    </div>
+  </section>
+</main>"""
+    return head(
+        depth=depth,
+        title=title,
+        description=description,
+        canonical_path="/investment-builds/",
+        og_image=images["beechwood-exterior"],
+        jsonld=jsonld,
+    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+
+
 def render_services(images: dict) -> str:
     depth = 1
     title = "Services | Ottawa Project Management | Blueprint"
@@ -1706,13 +1839,19 @@ def render_services(images: dict) -> str:
         "Construction project management in Ottawa for any kind of build, from planning, "
         "feasibility and permits to running the site and stalled projects."
     )
+    def service_links(item: tuple) -> str:
+        links = [(item[3], item[4])] + ([tuple(item[5])] if len(item) > 5 else [])
+        return " ".join(
+            f'<a href="{url_for(depth, "home")}{href}">{esc(label)}</a>' for href, label in links
+        )
+
     blocks = "\n".join(
-        f"""        <article class="service" id="{key}">
-          <h2>{esc(name)}</h2>
-          <p>{esc(text)}</p>
-          <p class="service-link"><a href="{url_for(depth, "home")}{href}">{esc(label)}</a></p>
+        f"""        <article class="service" id="{item[0]}">
+          <h2>{esc(item[1])}</h2>
+          <p>{esc(item[2])}</p>
+          <p class="service-link">{service_links(item)}</p>
         </article>"""
-        for key, name, text, href, label in SERVICES
+        for item in SERVICES
     )
     faq_items = "\n".join(
         f"""        <div class="faq-item">
@@ -1794,6 +1933,7 @@ Key facts
 - [Home](https://blueprintottawa.com/): who I am and how I work
 - [Services](https://blueprintottawa.com/services/): how I help plan, manage and finish projects, with answers to common questions
 - [Gallery](https://blueprintottawa.com/gallery/): photos of Ottawa projects, with locations and years
+- [Investment Builds](https://blueprintottawa.com/investment-builds/): all in one management of infill and multi unit investment builds, open book pricing, and help with short term private construction financing
 - [Project Recovery](https://blueprintottawa.com/project-recovery/): help for stalled builds and builders who have left
 - [Contact](https://blueprintottawa.com/contact/): phone and email
 """
@@ -1886,6 +2026,7 @@ def sitemap(images: dict) -> str:
     pages = [
         ("/", ["beechwood-living", "heritage-ncc", "beacon", "yves"]),
         ("/services/", []),
+        ("/investment-builds/", []),
         ("/gallery/", [mosaic_image_id(key) for key, *_rest in MOSAIC]),
     ]
     for project in PROJECTS:
@@ -2007,7 +2148,7 @@ def check_output() -> None:
             raise SystemExit(f"sitemap lists redirect /{name}")
     if f"{ORIGIN}/404" in sitemap_text:
         raise SystemExit("sitemap lists 404")
-    for path in ("/", "/services/", "/gallery/", "/project-recovery/", "/contact/"):
+    for path in ("/", "/services/", "/investment-builds/", "/gallery/", "/project-recovery/", "/contact/"):
         if f"<loc>{ORIGIN}{path}</loc>" not in sitemap_text:
             raise SystemExit(f"sitemap missing {path}")
     for project in PROJECTS:
@@ -2055,7 +2196,7 @@ def check_output() -> None:
             raise SystemExit(f"missing og:title: {path}")
         if "UA-26098310" in text or "googletagmanager" in text or "gtag(" in text:
             raise SystemExit(f"dead analytics tag in {path}")
-        title = text.split("<title>", 1)[1].split("</title>", 1)[0]
+        title = html.unescape(text.split("<title>", 1)[1].split("</title>", 1)[0])
         desc = text.split('name="description" content="', 1)[1].split('"', 1)[0]
         if len(title) > 60:
             raise SystemExit(f"title over 60 chars ({len(title)}): {title}")
@@ -2217,6 +2358,9 @@ def main() -> None:
     services_dir.mkdir(exist_ok=True)
     (services_dir / "index.html").write_text(render_services(encoded))
     (OUT / "services.html").write_text(render_redirect("services/", "/services/", 0))
+    investment = OUT / "investment-builds"
+    investment.mkdir(exist_ok=True)
+    (investment / "index.html").write_text(render_investment(encoded))
     (OUT / "llms.txt").write_text(LLMS_TXT)
     track = OUT / "project-recovery"
     track.mkdir(exist_ok=True)

@@ -1369,3 +1369,10 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .takeover-steps p { font-size: 16px; }
   .recovery-faq { margin-top: var(--space-5); }
 }
+
+/* Investment builds page and its links, Dec 20, 2026 */
+.who-not p + p { margin-top: var(--space-2); }
+.process .step-link { margin-top: var(--space-1); }
+.process .step-link a,
+.service-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.service-link a + a { margin-left: var(--space-3); }

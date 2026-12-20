@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://blueprintottawa.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://blueprintottawa.com/assets/img/beechwood-semi-living-room-1500.jpg</image:loc>
       <image:title>Beechwood semi living room</image:title>
@@ -26,7 +26,11 @@
   </url>
   <url>
     <loc>https://blueprintottawa.com/services/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://blueprintottawa.com/investment-builds/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://blueprintottawa.com/gallery/</loc>
