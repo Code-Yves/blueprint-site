@@ -30,6 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
+LASTMOD_BY_PATH = {"/project-recovery/": "2026-12-20"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -1437,12 +1438,32 @@ def render_contact(images: dict) -> str:
     ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
+RECOVERY_FAQ = [
+    (
+        "Can you step in after a bad contractor situation and get my build back on track?",
+        "Yes. Whether you need mediation to resolve incomplete work with an existing trade or a clean takeover after a contractor has left, I assess the work on site, document what needs to be fixed or finished, gather fresh trade quotes, and manage the job through to completion.",
+    ),
+    (
+        "How do you charge when taking over a stalled project?",
+        "The first look is free, and I agree the scope in writing before any paid work starts. During construction, I work on an open book, cost plus basis. Trade quotes, receipts and discounts are shared directly with you, and project costs are billed at cost with no hidden markups.",
+    ),
+    (
+        "Can you help with both construction management and short term private financing?",
+        "Yes. Alongside managing the feasibility, permits and remaining build, I can help facilitate short term private construction financing and help you navigate lender terms using a real cost to complete budget backed by trade quotes.",
+    ),
+    (
+        "Do you work with banks, private lenders, and lawyers on stalled construction loans?",
+        "Yes. If you hold a stalled construction loan or are navigating a buyout, takeover or power of sale in Ottawa, I review the work in place and prepare a practical cost to complete so you and your advisers can decide the next step. This review is a construction assessment, not a regulated appraisal or legal opinion.",
+    ),
+]
+
+
 def render_project_recovery(images: dict) -> str:
     depth = 1
-    title = "Project recovery in Ottawa | Blueprint"
+    title = "Stalled Construction Project Recovery in Ottawa | Blueprint"
     description = (
-        "I help banks, investors, realtors, lawyers and owners in Ottawa pick up "
-        "a stalled build and work through what it takes to finish it."
+        "Stalled build or contractor walked away in Ottawa? Cost to complete, permits, trades at cost, "
+        "private financing. Yves Eggleston, Blueprint, since 2005."
     )
     cards = [
         ("A mediator when things break down", "I sit down with you and the trade, look at the agreement and the work, and find a fix that gets the job moving again. Where there is a warranty, I help with that work too."),
@@ -1491,31 +1512,65 @@ def render_project_recovery(images: dict) -> str:
 
     portrait = picture(images["yves"], depth, "(max-width: 699px) 120px, 160px")
     mailto_project = f"{MAILTO}?subject=My%20project"
+    faq_items = "\n".join(
+        f"""        <div class="faq-item">
+          <h3>{esc(q)}</h3>
+          <p>{esc(a)}</p>
+        </div>"""
+        for q, a in RECOVERY_FAQ
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in RECOVERY_FAQ
+        ],
+    }
+    jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
     body = f"""{chrome(depth, "track")}
 <main id="content">
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Project Recovery</p>
-      <h1>Your project, back on track.</h1>
-      <p class="hero-lead measure">When a build stalls or a builder walks away, I pick up the pieces. I work through the problems with you and help see the job through to the finish.</p>
+      <h1 class="recovery-h1">Stalled construction project in Ottawa? I step in, take over, and finish the build.</h1>
+      <p class="hero-lead recovery-lead">If your contractor walked away, your City of Ottawa permits are stuck, or your build has stalled mid project, I step in as your construction project manager to assess what is left, price the remaining work honestly, and see the job through to occupancy. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+      <p class="hero-lead recovery-lead">Because I run a small company and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a rotating project manager and disconnected trades. Everything is open book. I share quotes, receipts and trade discounts with you directly, and costs are billed at cost with no hidden markups.</p>
     </div>
   </section>
 
   <section class="section flush-top">
     <div class="wrap">
-      <p class="eyebrow">Who it is for</p>
-      <h2 class="section-title">Sound familiar?</h2>
-      <p class="section-intro">I work with banks, investors, realtors, lawyers, and owners managing their own builds in Ottawa. A project may have stalled, or it may have become more than you can manage. That is not a verdict on you. I look at what is in front of me and help you find a way forward.</p>
-      <ul class="plain-list two-col">
-        <li>Disputes over incomplete or poor trade work</li>
-        <li>Permits that have stalled</li>
-        <li>Trades that are missing</li>
-        <li>Money running out</li>
-        <li>A lender stepping back</li>
-        <li>A builder who has left</li>
-        <li>Warranty repairs still outstanding</li>
-        <li>A schedule that keeps slipping</li>
-      </ul>
+      <h2 class="section-title">Who can take over a stalled or unfinished build in Ottawa?</h2>
+      <p class="section-intro wide">Blueprint Construction Services takes over stalled residential builds, custom homes, infill and small multi unit projects, and commercial fit outs across Ottawa, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans and Navan. I work directly with homeowners, real estate investors, entrepreneurs, banks, private lenders, realtors and lawyers when a project needs an experienced set of hands on site.</p>
+      <div class="who-cols">
+        <div>
+          <h3 class="who-label">Who this is for</h3>
+          <ul class="plain-list">
+            <li>Owners or investors whose builder or general contractor left mid job, went silent, or stopped showing up</li>
+            <li>Projects stuck on City of Ottawa building permits, zoning issues, or failed inspections</li>
+            <li>Builds where the budget ran off track and you need a real written cost to complete before spending another dollar</li>
+            <li>Owners who need both someone to manage the remaining construction and help facilitating short term private construction financing to finish</li>
+          </ul>
+        </div>
+        <div class="limits who-not">
+          <h3>Who this is not for</h3>
+          <p>Legal representation, formal appraisals, or insurance adjusting. I am not a lawyer, an appraiser or a licensed adjuster, and I do not give legal advice. When liens, adjudication or power of sale are involved, I organize the site records and cost details and work alongside your lawyer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">How does taking over a stalled construction project work?</h2>
+      <ol class="takeover-steps">
+        <li><h3>First look on site, no charge</h3><p>I walk the site, review what has been built, look at the drawings and permit status, and give you a plain assessment of where things stand. The first look is on me.</p></li>
+        <li><h3>Written scope and cost to complete</h3><p>Before any paid work begins, I gather real quotes from Ottawa trades and put together an honest written cost to finish the remaining work, plus a clear scope agreed in writing.</p></li>
+        <li><h3>Permits, zoning and City approvals</h3><p>I review the permit file with the City of Ottawa, coordinate engineers or designers where drawings need fixing, and map out the exact inspections and signoffs needed for occupancy.</p></li>
+        <li><h3>Short term private financing, if needed</h3><p>If money ran short or a lender stepped back, I give you real numbers to bring to a lender and can help facilitate short term private construction financing so you have the funds to cross the finish line.</p></li>
+        <li><h3>Day to day site management to handover</h3><p>I replace missing trades, run the site in person, manage inspections and timelines, and stay a phone call away for after care once you move in.</p></li>
+      </ol>
       <div class="trust">
         <figure class="trust-photo">{portrait}</figure>
         <div class="trust-text">
@@ -1539,17 +1594,23 @@ def render_project_recovery(images: dict) -> str:
       </div>
       <div class="help-main">
 {blocks_html}
-      <div class="limits">
-        <h3>What I do not do</h3>
-        <p>I am not a lawyer, an appraiser or a licensed adjuster, and I do not give legal advice or legal opinions. I cannot promise funding, approvals, dates, warranty repairs, claim payments, a fair outcome or that everyone will agree. I will always tell you plainly what I can and cannot do.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section faq recovery-faq" aria-labelledby="recovery-faq-title">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="recovery-faq-title" class="section-title">Common questions about fixing a stalled build in Ottawa</h2>
+      <div class="faq-list">
+{faq_items}
       </div>
     </div>
   </section>
 
   <section class="cta-band cta-fold">
     <div class="wrap">
-      <h2>Stalled build? Talk to me before the next move.</h2>
+      <h2>Stalled build? Talk to me before your next move.</h2>
       <a class="btn" href="{mailto_project}">Email me about your project</a>
       {signoff()}{footer_art("framing", depth)}
     </div>
@@ -1561,6 +1622,7 @@ def render_project_recovery(images: dict) -> str:
         description=description,
         canonical_path="/project-recovery/",
         og_image=images["beechwood-exterior"],
+        jsonld=jsonld,
     ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
@@ -1838,7 +1900,8 @@ def sitemap(images: dict) -> str:
     )
     urls = []
     for path, ids in pages:
-        block = [f"  <url>\n    <loc>{ORIGIN}{path}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n"]
+        lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
+        block = [f"  <url>\n    <loc>{ORIGIN}{path}</loc>\n    <lastmod>{lastmod}</lastmod>\n"]
         for image_id in ids:
             block.append(image_xml(image_id))
         block.append("  </url>")
@@ -1917,10 +1980,12 @@ def check_output() -> None:
             if "bit off more than you can chew" in visible.lower():
                 raise SystemExit("judgmental phrasing in project recovery copy")
             for phrase in (
-                "Your project, back on track.",
-                "I work with banks, investors, realtors, lawyers, and owners managing their own builds in Ottawa.",
-                "When a build stalls or a builder walks away, I pick up the pieces. I work through the problems with you and help see the job through to the finish.",
-                "What I do not do",
+                "Stalled construction project in Ottawa? I step in, take over, and finish the build.",
+                "Who can take over a stalled or unfinished build in Ottawa?",
+                "Who this is not for",
+                "How does taking over a stalled construction project work?",
+                "Common questions about fixing a stalled build in Ottawa",
+                "How I can help",
             ):
                 if phrase not in visible:
                     raise SystemExit(f"project recovery missing: {phrase}")
@@ -1951,8 +2016,11 @@ def check_output() -> None:
         loc = f'{ORIGIN}/gallery/{project["slug"]}/'
         if f"<loc>{loc}</loc>" not in sitemap_text:
             raise SystemExit(f"sitemap missing {loc}")
-    if sitemap_text.count("<lastmod>") != sitemap_text.count(f"<lastmod>{LASTMOD}</lastmod>"):
-        raise SystemExit("sitemap lastmod is not the content date")
+    for block in sitemap_text.split("<url>")[1:]:
+        path = block.split("<loc>", 1)[1].split("</loc>", 1)[0][len(ORIGIN):]
+        want = LASTMOD_BY_PATH.get(path, LASTMOD)
+        if f"<lastmod>{want}</lastmod>" not in block:
+            raise SystemExit(f"sitemap lastmod is not the content date for {path}")
     for name, folder_target, file_target, canonical_path in REDIRECTS:
         for rel, target in ((f"{name}/index.html", folder_target), (f"{name}.html", file_target)):
             text = (OUT / rel).read_text()
@@ -2072,6 +2140,10 @@ def check_output() -> None:
     recovery = (OUT / "project-recovery" / "index.html").read_text()
     if "How it works" in recovery:
         raise SystemExit("project recovery still has How it works")
+    if "What I do not do" in recovery:
+        raise SystemExit("project recovery still has the old What I do not do box")
+    if '"@type":"FAQPage"' not in recovery:
+        raise SystemExit("project recovery is missing FAQ structured data")
     gallery = (OUT / "gallery" / "index.html").read_text()
     if "View project" in gallery:
         raise SystemExit("gallery still links out with View project")
