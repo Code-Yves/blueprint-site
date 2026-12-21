@@ -30,7 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
-LASTMOD_BY_PATH = {"/": "2026-12-20", "/services/": "2026-12-20", "/project-recovery/": "2026-12-20", "/investment-builds/": "2026-12-20"}
+LASTMOD_BY_PATH = {"/services/": "2026-12-21", "/gallery/": "2026-12-21", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-21"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -666,8 +666,8 @@ PROJECTS = [
         "meta": "Condo · Ottawa",
         "note": "A white kitchen and an open living room from one of the suites.",
         "cover": "interior-kitchen",
-        "kicker": "Condo · Ottawa",
-        "lede": "A luxury condo building in Ottawa: a white kitchen with a stone island, and an open living room with a fireplace and doors to a balcony.",
+        "kicker": "Condo",
+        "lede": "A luxury condo suite: a white kitchen with a stone island, and an open living room with a fireplace and doors to a balcony.",
         "description": "Luxury condo building by Blueprint Construction: a white kitchen with a stone island and an open living room with a fireplace.",
         "images": [("interior-kitchen", "wide"), ("interior-living", "wide")],
     },
@@ -1152,38 +1152,38 @@ def project_photo_ids(project: dict) -> list[str]:
 # without a project page, an image id. Captions are shown exactly as written.
 # (key, shape, caption, image focus)
 MOSAIC = [
-    ("beechwood", "hero", "Beechwood semis · Ottawa, ON", "50% 50%"),
-    ("navan", "hero", "Navan custom home · Ottawa, ON", "50% 50%"),
-    ("vanier", "wide", "Vanier North semi-detached · Ottawa, ON", "50% 50%"),
-    ("orleans", "hero", "Orléans commercial · Ottawa, ON", "50% 50%"),
-    ("brick-stone-snow", "one", "Multi-Unit Building · Ottawa, 2016", "50% 55%"),
-    ("sunroom", "one", "Rooftop Access, Triplex · Ottawa", "45% 50%"),
+    ("beechwood", "hero", "Beechwood semis", "50% 50%"),
+    ("navan", "hero", "Navan custom home", "50% 50%"),
+    ("vanier", "wide", "Vanier North semi-detached", "50% 50%"),
+    ("orleans", "hero", "Orléans commercial", "50% 50%"),
+    ("brick-stone-snow", "one", "Multi-Unit Building · 2016", "50% 55%"),
+    ("sunroom", "one", "Rooftop Access, Triplex", "45% 50%"),
     ("gold-bath", "one", "Primary Ensuite, Custom Home · Navan", "50% 50%"),
     ("basement-lounge", "one", "Basement Cigar Lounge · Orleans", "50% 50%"),
-    ("vessel-sink-bath", "one", "Bathroom, Centretown Addition · Ottawa, 2012", "50% 50%"),
-    ("dalhousie", "wide", "Dalhousie heritage restoration · Ottawa, ON", "50% 50%"),
-    ("rideau", "wide", "Rideau Gardens addition · Ottawa, ON", "50% 50%"),
-    ("hintonburg", "tall", "Hintonburg 10-unit low-rise · Ottawa, ON", "42% 50%"),
-    ("living-room", "wide", "Residential living room · Ottawa, ON", "50% 50%"),
-    ("castle-multi", "wide", "Castle Heights multi-unit · Ottawa, ON", "60% 50%"),
-    ("green-wrap", "one", "Commercial Building · Ottawa Industrial Park", "45% 50%"),
-    ("cedar-cladding", "one", "Triplex · Ottawa, 2014", "50% 50%"),
-    ("castle-semi", "tall", "Castle Heights semi-detached · Ottawa, ON", "50% 50%"),
-    ("westboro", "tall", "Westboro semi-detached · Ottawa, ON", "50% 50%"),
-    ("beacon", "hero", "Beacon Lite commercial · Ottawa, ON", "50% 50%"),
-    ("modern-dusk", "one", "Small Condo Building · Beechwood, Ottawa", "50% 50%"),
-    ("footing-pour", "one", "Foundation Pour, Custom Home · Ottawa East", "40% 50%"),
-    ("residential-interior", "wide", "Luxury condo building · Ottawa, ON", "50% 50%"),
-    ("maple-stairs", "one", "Open Staircase, Semi-Detached with Basement Apartments · Ottawa", "50% 50%"),
-    ("new-edinburgh-roof", "tall", "New Edinburgh rooftop terrace · Ottawa, ON", "50% 50%"),
-    ("new-ed-multi", "wide", "New Edinburgh multi-unit · Ottawa, ON", "50% 50%"),
-    ("wrapped-building-sunset", "one", "Triplex Under Construction · Ottawa, 2014", "50% 50%"),
-    ("heritage-ncc", "hero", "NCC heritage restoration · Ottawa, ON", "50% 50%"),
-    ("old-house-stripped", "one", "Restoration and Addition in Century Home · Glebe, Ottawa", "60% 45%"),
+    ("vessel-sink-bath", "one", "Bathroom, Centretown Addition · 2012", "50% 50%"),
+    ("dalhousie", "wide", "Dalhousie heritage restoration", "50% 50%"),
+    ("rideau", "wide", "Rideau Gardens addition", "50% 50%"),
+    ("hintonburg", "tall", "Hintonburg 10-unit low-rise", "42% 50%"),
+    ("living-room", "wide", "Residential living room", "50% 50%"),
+    ("castle-multi", "wide", "Castle Heights multi-unit", "60% 50%"),
+    ("green-wrap", "one", "Commercial Building · Industrial Park", "45% 50%"),
+    ("cedar-cladding", "one", "Triplex · 2014", "50% 50%"),
+    ("castle-semi", "tall", "Castle Heights semi-detached", "50% 50%"),
+    ("westboro", "tall", "Westboro semi-detached", "50% 50%"),
+    ("beacon", "hero", "Beacon Lite commercial", "50% 50%"),
+    ("modern-dusk", "one", "Small Condo Building · Beechwood", "50% 50%"),
+    ("footing-pour", "one", "Foundation Pour, Custom Home", "40% 50%"),
+    ("residential-interior", "wide", "Luxury condo building", "50% 50%"),
+    ("maple-stairs", "one", "Open Staircase, Semi-Detached with Basement Apartments", "50% 50%"),
+    ("new-edinburgh-roof", "tall", "New Edinburgh rooftop terrace", "50% 50%"),
+    ("new-ed-multi", "wide", "New Edinburgh multi-unit", "50% 50%"),
+    ("wrapped-building-sunset", "one", "Triplex Under Construction · 2014", "50% 50%"),
+    ("heritage-ncc", "hero", "NCC heritage restoration", "50% 50%"),
+    ("old-house-stripped", "one", "Restoration and Addition in Century Home · Glebe", "60% 45%"),
     ("framed-floor", "one", "10,000 sq ft Commercial Fit-Out · St-Joseph Blvd, Orleans", "50% 50%"),
-    ("basement-waterproofing", "one", "Basement Underpinning and Lowering · Century Home, Ottawa", "50% 50%"),
-    ("twin-brick", "one", "Multi-Family Building · Tremblay Rd, Ottawa", "50% 55%"),
-    ("brick-commercial", "one", "Building Restoration · Rideau St, Ottawa", "50% 55%"),
+    ("basement-waterproofing", "one", "Basement Underpinning and Lowering · Century Home", "50% 50%"),
+    ("twin-brick", "one", "Multi-Family Building · Tremblay Rd", "50% 55%"),
+    ("brick-commercial", "one", "Building Restoration · Rideau St", "50% 55%"),
 ]
 
 GALLERY_ALT = {
@@ -1247,13 +1247,17 @@ def render_gallery(images: dict) -> str:
         image["alt"] = GALLERY_ALT[project_id]
         feature = index == 0
         photo = picture(image, depth, feature_sizes if feature else column_sizes, eager=feature)
-        name, loc = caption_text.split(" · ", 1)
+        name, _, loc = caption_text.partition(" · ")
         caption = (
             '<span class="tile-cap">'
             f'<span class="tile-name">{esc(name).replace("10-unit", "<span class=nb>10-unit</span>")}</span>'
-            '<span class="tile-sep"> · </span>'
-            f'<span class="tile-loc">{esc(loc)}</span>'
-            "</span>"
+            + (
+                '<span class="tile-sep"> · </span>'
+                f'<span class="tile-loc">{esc(loc)}</span>'
+                if loc
+                else ""
+            )
+            + "</span>"
         )
         if project and project["slug"]:
             href = f'{url_for(depth, "gallery")}{project["slug"]}/'
@@ -1329,7 +1333,7 @@ PROJECT_PAGES = {
         "title": "Ottawa luxury condo building | Blueprint",
         "description": "A luxury condo building in Ottawa, with a white kitchen, a stone island, and a living room with a fireplace.",
         "story": [
-            "These photos are from a luxury condo building in Ottawa.",
+            "These photos are from one of the suites in a luxury condo building in Ottawa.",
             "The kitchen is white, with a stone island, double wall ovens, and slim pendant lights.",
             "The living room has pale wood floors, a stone fireplace wall, and sliding doors to a balcony.",
         ],
@@ -1453,7 +1457,7 @@ RECOVERY_FAQ = [
     ),
     (
         "Do you work with banks, private lenders, and lawyers on stalled construction loans?",
-        "Yes. If you hold a stalled construction loan or are navigating a buyout, takeover or power of sale in Ottawa, I review the work in place and prepare a practical cost to complete so you and your advisers can decide the next step. This review is a construction assessment, not a regulated appraisal or legal opinion.",
+        "Yes. If you hold a stalled construction loan or are navigating a buyout, takeover or power of sale, I review the work in place and prepare a practical cost to complete so you and your advisers can decide the next step. This review is a construction assessment, not a regulated appraisal or legal opinion.",
     ),
 ]
 
@@ -1474,7 +1478,7 @@ def render_project_recovery(images: dict) -> str:
     more = [
         ("A written cost to complete", "An honest written cost for the work that is still left."),
         ("Replacing a builder or trade", "If someone has left, I scope what remains, gather quotes and help you choose who finishes."),
-        ("Permit status", "I review the permit file with the City of Ottawa and list the steps still needed."),
+        ("Permit status", "I review the permit file with the City and list the steps still needed."),
         ("New home warranty", "I help you document concerns and prepare the warranty claims that fit your home."),
         ("Liens and holdbacks", "I organize the paperwork and bring in a construction lawyer when you need one."),
         ("Adjudication", "I organize the records, the payments and the proof of work done."),
@@ -1533,22 +1537,22 @@ def render_project_recovery(images: dict) -> str:
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Project Recovery</p>
-      <h1 class="recovery-h1">Stalled construction project in Ottawa? I step in, take over, and finish the build.</h1>
-      <p class="hero-lead recovery-lead">If your contractor walked away, your City of Ottawa permits are stuck, or your build has stalled mid project, I step in as your construction project manager to assess what is left, price the remaining work honestly, and see the job through to occupancy. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+      <h1 class="recovery-h1">Stalled construction project? I step in, take over, and finish the build.</h1>
+      <p class="hero-lead recovery-lead">If your contractor walked away, your City permits are stuck, or your build has stalled mid project, I step in as your construction project manager to assess what is left, price the remaining work honestly, and see the job through to occupancy. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
       <p class="hero-lead recovery-lead">Because I run a small company and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a rotating project manager and disconnected trades. Everything is open book. I share quotes, receipts and trade discounts with you directly, and costs are billed at cost with no hidden markups.</p>
     </div>
   </section>
 
   <section class="section flush-top">
     <div class="wrap">
-      <h2 class="section-title">Who can take over a stalled or unfinished build in Ottawa?</h2>
-      <p class="section-intro wide">Blueprint Construction Services takes over stalled residential builds, custom homes, infill and small multi unit projects, and commercial fit outs across Ottawa, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans and Navan. I work directly with homeowners, real estate investors, entrepreneurs, banks, private lenders, realtors and lawyers when a project needs an experienced set of hands on site.</p>
+      <h2 class="section-title">Who can take over a stalled or unfinished build?</h2>
+      <p class="section-intro wide">Blueprint Construction Services takes over stalled residential builds, custom homes, infill and small multi unit projects, and commercial fit outs across the city, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans and Navan. I work directly with homeowners, real estate investors, entrepreneurs, banks, private lenders, realtors and lawyers when a project needs an experienced set of hands on site.</p>
       <div class="who-cols">
         <div>
           <h3 class="who-label">Who this is for</h3>
           <ul class="plain-list">
             <li>Owners or investors whose builder or general contractor left mid job, went silent, or stopped showing up</li>
-            <li>Projects stuck on City of Ottawa building permits, zoning issues, or failed inspections</li>
+            <li>Projects stuck on City building permits, zoning issues, or failed inspections</li>
             <li>Builds where the budget ran off track and you need a real written cost to complete before spending another dollar</li>
             <li>Owners who need both someone to manage the remaining construction and help facilitating short term private construction financing to finish</li>
           </ul>
@@ -1566,15 +1570,15 @@ def render_project_recovery(images: dict) -> str:
       <h2 class="section-title">How does taking over a stalled construction project work?</h2>
       <ol class="takeover-steps">
         <li><h3>First look on site, no charge</h3><p>I walk the site, review what has been built, look at the drawings and permit status, and give you a plain assessment of where things stand. The first look is on me.</p></li>
-        <li><h3>Written scope and cost to complete</h3><p>Before any paid work begins, I gather real quotes from Ottawa trades and put together an honest written cost to finish the remaining work, plus a clear scope agreed in writing.</p></li>
-        <li><h3>Permits, zoning and City approvals</h3><p>I review the permit file with the City of Ottawa, coordinate engineers or designers where drawings need fixing, and map out the exact inspections and signoffs needed for occupancy.</p></li>
+        <li><h3>Written scope and cost to complete</h3><p>Before any paid work begins, I gather real quotes from local trades and put together an honest written cost to finish the remaining work, plus a clear scope agreed in writing.</p></li>
+        <li><h3>Permits, zoning and City approvals</h3><p>I review the permit file with the City, coordinate engineers or designers where drawings need fixing, and map out the exact inspections and signoffs needed for occupancy.</p></li>
         <li><h3>Short term private financing, if needed</h3><p>If money ran short or a lender stepped back, I give you real numbers to bring to a lender and can help facilitate short term private construction financing so you have the funds to cross the finish line.</p></li>
         <li><h3>Day to day site management to handover</h3><p>I replace missing trades, run the site in person, manage inspections and timelines, and stay a phone call away for after care once you move in.</p></li>
       </ol>
       <div class="trust">
         <figure class="trust-photo">{portrait}</figure>
         <div class="trust-text">
-          <p class="trust-me">I have been building in Ottawa since 2005. I finish what I start, and when something goes wrong I deal with it directly with the owner.</p>
+          <p class="trust-me">I have been building since 2005. I finish what I start, and when something goes wrong I deal with it directly with the owner.</p>
           <blockquote class="trust-quote"><p>… he is 100% trustworthy, always professional, and delivers top quality product.</p></blockquote>
           <p class="trust-who"><span class="review-name">Michelle V.</span> Google review, multiple projects</p>
           <p class="trust-link"><a href="https://www.google.com/maps?cid=9445139106874514141" target="_blank" rel="noopener">Read my Google reviews</a></p>
@@ -1601,7 +1605,7 @@ def render_project_recovery(images: dict) -> str:
   <section class="section faq recovery-faq" aria-labelledby="recovery-faq-title">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
-      <h2 id="recovery-faq-title" class="section-title">Common questions about fixing a stalled build in Ottawa</h2>
+      <h2 id="recovery-faq-title" class="section-title">Common questions about fixing a stalled build</h2>
       <div class="faq-list">
 {faq_items}
       </div>
@@ -1675,11 +1679,11 @@ SERVICES = [
 FAQ = [
     (
         "Who is Blueprint Construction Services?",
-        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been doing construction work in Ottawa since 2005. I help clients plan, coordinate and manage residential, multi-unit and commercial projects, and I keep my workload small so I can stay hands-on.",
+        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been doing construction work since 2005. I help clients plan, coordinate and manage residential, multi-unit and commercial projects, and I keep my workload small so I can stay hands-on.",
     ),
     (
-        "Where in Ottawa do you work?",
-        "Across Ottawa and the surrounding area. I have worked on projects in the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, as well as out in Orléans and Navan.",
+        "Where do you work?",
+        "Across the city and the surrounding area. I have worked on projects in the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, as well as out in Orléans and Navan.",
     ),
     (
         "What services do you offer?",
@@ -1687,7 +1691,7 @@ FAQ = [
     ),
     (
         "How long have you been in construction?",
-        "I have been doing construction work in Ottawa since 2005. Most of my work has come by word of mouth, and I have had the same email address for over 20 years.",
+        "I have been doing construction work since 2005. Most of my work has come by word of mouth, and I have had the same email address for over 20 years.",
     ),
     (
         "How do you handle pricing and budgets?",
@@ -1702,15 +1706,15 @@ FAQ = [
 
 INVESTMENT_STEPS = [
     ("Feasibility and site review", "Before you commit to a lot or a set of drawings, I take an honest look at the property, your budget, and your goals so you know whether the numbers make sense."),
-    ("Design, zoning, and City of Ottawa permits", "I coordinate the designer and engineers so the plans fit your budget and can actually be built, then handle the City of Ottawa building permits and approvals while problems are still cheap to fix on paper."),
-    ("Real trade quotes and a working budget", "As the drawings wrap up, I gather real quotes from Ottawa trades and build a working budget you can rely on before a shovel goes in the ground."),
+    ("Design, zoning, and City permits", "I coordinate the designer and engineers so the plans fit your budget and can actually be built, then handle the City building permits and approvals while problems are still cheap to fix on paper."),
+    ("Real trade quotes and a working budget", "As the drawings wrap up, I gather real quotes from local trades and build a working budget you can rely on before a shovel goes in the ground."),
     ("Short term private construction financing", "Private construction lending can be a tough world to navigate. Using your real trade backed budget, I help facilitate short term private construction financing and help you review terms so there are no surprises at draw time."),
     ("Open book build and day to day site management", "I run the site in person, coordinate trades, suppliers, schedules, and City inspections, and share receipts and discounts directly with you at cost."),
     ("Handover and after care", "Small things come up after completion. That is normal, and I am still a phone call away to sort them out."),
 ]
 
 INVESTMENT_FOR = [
-    "Successful entrepreneurs and investors putting capital into an Ottawa infill, semi detached, triplex, or small multi unit property who do not have time to chase designers, City permits, and trades",
+    "Successful entrepreneurs and investors putting capital into an infill, semi detached, triplex, or small multi unit property who do not have time to chase designers, City permits, and trades",
     "Owners who want true open book, cost plus construction management with receipts and trade quotes shared directly and zero hidden markups",
     "Builders and investors who need help facilitating short term private construction financing alongside hands on site management",
     "Homeowners building a custom home or major addition who want direct, owner led oversight from start to finish",
@@ -1718,8 +1722,8 @@ INVESTMENT_FOR = [
 
 INVESTMENT_FAQ = [
     (
-        "Who in Ottawa manages the whole process from feasibility and permits to construction?",
-        "Blueprint Construction Services handles feasibility, designer and engineer coordination, zoning and City of Ottawa permits, trade pricing, and day to day construction management under one roof. You deal directly with Yves Eggleston as your single point of contact from start to finish.",
+        "Who manages the whole process from feasibility and permits to construction?",
+        "Blueprint Construction Services handles feasibility, designer and engineer coordination, zoning and City permits, trade pricing, and day to day construction management under one roof. You deal directly with Yves Eggleston as your single point of contact from start to finish.",
     ),
     (
         "How does open book, cost plus construction management work?",
@@ -1730,8 +1734,8 @@ INVESTMENT_FAQ = [
         "Yes. I prepare the trade backed construction budget lenders want to see, help facilitate short term private construction financing, and stay on as your construction project manager through draws, inspections, and completion.",
     ),
     (
-        "What types of investment properties do you build in Ottawa?",
-        "I manage infill builds, semi detached homes, triplexes, small multi unit residential buildings, custom homes, and commercial fit outs across Ottawa, including tight urban infill lots.",
+        "What types of investment properties do you build?",
+        "I manage infill builds, semi detached homes, triplexes, small multi unit residential buildings, custom homes, and commercial fit outs across the city, including tight urban infill lots.",
     ),
 ]
 
@@ -1768,8 +1772,8 @@ def render_investment(images: dict) -> str:
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Investment Builds</p>
-      <h1 class="recovery-h1">All in one construction management and short term financing for Ottawa investment builds.</h1>
-      <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property in Ottawa, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+      <h1 class="recovery-h1">All in one construction management and short term financing for investment builds.</h1>
+      <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
       <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups.</p>
     </div>
   </section>
@@ -1777,7 +1781,7 @@ def render_investment(images: dict) -> str:
   <section class="section flush-top">
     <div class="wrap">
       <h2 class="section-title">Who is this service built for?</h2>
-      <p class="section-intro wide">I work with entrepreneurs, real estate investors, and homeowners across Ottawa, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans, and Navan, who want one trustworthy person overseeing the whole build.</p>
+      <p class="section-intro wide">I work with entrepreneurs, real estate investors, and homeowners across the city, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier, Centretown, Orléans, and Navan, who want one trustworthy person overseeing the whole build.</p>
       <div class="who-cols">
         <div>
           <h3 class="who-label">Who this is for</h3>
@@ -1807,7 +1811,7 @@ def render_investment(images: dict) -> str:
   <section class="section faq" aria-labelledby="investment-faq-title">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
-      <h2 id="investment-faq-title" class="section-title">Common questions about Ottawa investment builds, open book pricing, and private financing</h2>
+      <h2 id="investment-faq-title" class="section-title">Common questions about investment builds, open book pricing, and private financing</h2>
       <div class="faq-list">
 {faq_items}
       </div>
@@ -1816,7 +1820,7 @@ def render_investment(images: dict) -> str:
 
   <section class="cta-band cta-fold">
     <div class="wrap">
-      <h2>Planning an Ottawa investment build? Let’s look at the numbers first.</h2>
+      <h2>Planning an investment build? Let’s look at the numbers first.</h2>
       <a class="btn" href="{MAILTO}">Email me about your project</a>
       {signoff()}{footer_art("plan", depth)}
     </div>
@@ -1877,8 +1881,8 @@ def render_services(images: dict) -> str:
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Services</p>
-      <h1>How I help in Ottawa.</h1>
-      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds across Ottawa, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been doing construction work in Ottawa since 2005 and take on a small number of projects at a time.</p>
+      <h1>How I help.</h1>
+      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been doing construction work in Ottawa since 2005 and take on a small number of projects at a time.</p>
     </div>
   </section>
   <section class="section flush-top">
@@ -2121,11 +2125,11 @@ def check_output() -> None:
             if "bit off more than you can chew" in visible.lower():
                 raise SystemExit("judgmental phrasing in project recovery copy")
             for phrase in (
-                "Stalled construction project in Ottawa? I step in, take over, and finish the build.",
-                "Who can take over a stalled or unfinished build in Ottawa?",
+                "Stalled construction project? I step in, take over, and finish the build.",
+                "Who can take over a stalled or unfinished build?",
                 "Who this is not for",
                 "How does taking over a stalled construction project work?",
-                "Common questions about fixing a stalled build in Ottawa",
+                "Common questions about fixing a stalled build",
                 "How I can help",
             ):
                 if phrase not in visible:
