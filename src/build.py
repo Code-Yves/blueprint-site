@@ -30,7 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
-LASTMOD_BY_PATH = {"/services/": "2026-12-21", "/gallery/": "2026-12-21", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-21"}
+LASTMOD_BY_PATH = {"/services/": "2026-12-21", "/gallery/": "2026-12-23", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-21"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -273,6 +273,16 @@ IMAGES = {
         "title": "hintonburg",
         "alt": "",
     },
+    "g-hintonburg-lobby": {
+        "file": "06-finished-lobby.jpg",
+        "title": "Finished lobby and stair at 183 Forward Avenue",
+        "alt": "Finished lobby and stair at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
+    },
+    "g-hintonburg-kitchen": {
+        "file": "07-finished-kitchen.jpg",
+        "title": "Finished suite kitchen at 183 Forward Avenue",
+        "alt": "Finished kitchen and living area in a suite at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
+    },
     "g-westboro": {
         "file": "gallery-tone-westboro.jpg",
         "title": "westboro",
@@ -481,6 +491,8 @@ STEMS = {
     "basement-waterproofing": "basement-waterproofing",
     "brick-commercial": "brick-commercial",
     "g-hintonburg": "gallery-hintonburg",
+    "g-hintonburg-lobby": "gallery-hintonburg-lobby",
+    "g-hintonburg-kitchen": "gallery-hintonburg-kitchen",
     "g-westboro": "gallery-westboro",
     "g-new-edinburgh-roof": "gallery-new-edinburgh-roof",
     "g-heritage-ncc": "gallery-heritage-ncc",
@@ -707,7 +719,7 @@ def encode_one(task: tuple) -> dict:
             continue
         height = round(oh * (width / ow))
         frame = im if width == ow else im.resize((width, height), Image.Resampling.LANCZOS)
-        stem = IMG_OUT / f"{image_id}-{width}"
+        stem = IMG_OUT / f"{STEMS.get(image_id, image_id)}-{width}"
         png = stem.with_suffix(".tmp.png")
         frame.save(png, format="PNG", optimize=True)
         jpg = stem.with_suffix(".jpg")
@@ -1164,6 +1176,8 @@ MOSAIC = [
     ("dalhousie", "wide", "Dalhousie heritage restoration", "50% 50%"),
     ("rideau", "wide", "Rideau Gardens addition", "50% 50%"),
     ("hintonburg", "tall", "Hintonburg 10-unit low-rise", "42% 50%"),
+    ("hintonburg-lobby", "one", "Lobby and Stair · Hintonburg", "50% 50%"),
+    ("hintonburg-kitchen", "one", "Suite Kitchen and Living · Hintonburg", "50% 50%"),
     ("living-room", "wide", "Residential living room", "50% 50%"),
     ("castle-multi", "wide", "Castle Heights multi-unit", "60% 50%"),
     ("green-wrap", "one", "Commercial Building · Industrial Park", "45% 50%"),
@@ -1189,6 +1203,8 @@ MOSAIC = [
 GALLERY_ALT = {
     "beechwood": "Semi-detached homes on Beechwood in Ottawa at twilight by Blueprint Construction",
     "hintonburg": "Rendering of a 10-unit low-rise in Hintonburg, Ottawa by Blueprint Construction",
+    "hintonburg-lobby": "Finished lobby and stair at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
+    "hintonburg-kitchen": "Finished kitchen and living area in a suite at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
     "westboro": "Rendering of a semi-detached home in Westboro, Ottawa by Blueprint Construction",
     "new-edinburgh-roof": "Rooftop terrace lounge in New Edinburgh, Ottawa by Blueprint Construction",
     "heritage-ncc": "Heritage stone house restored for the NCC in Ottawa by Blueprint Construction",
@@ -1265,7 +1281,8 @@ def render_gallery(images: dict) -> str:
         else:
             full = esc(asset(depth, image["variants"]["jpg"][-1][1]))
             inner = f'<button type="button" class="zoom tile-link" data-full="{full}">{photo}{caption}</button>'
-        cls = "tile" + (" tile-feature" if feature else "") + (" tile-orig" if orig else "")
+        marked = project_id in {"hintonburg-lobby", "hintonburg-kitchen"}
+        cls = "tile" + (" tile-feature" if feature else "") + (" tile-orig" if orig else "") + (" tile-marked" if marked else "")
         tiles.append(f'<li class="{cls}" id="{project["id"] if project else project_id}">{inner}</li>')
     body = f"""{chrome(depth, "projects")}
 <main id="content">
