@@ -273,6 +273,11 @@ IMAGES = {
         "title": "hintonburg",
         "alt": "",
     },
+    "g-hintonburg-exterior": {
+        "file": "forward-exterior-yves.png",
+        "title": "Finished exterior at 183 Forward Avenue",
+        "alt": "Finished exterior of 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
+    },
     "g-hintonburg-lobby": {
         "file": "06-finished-lobby.jpg",
         "title": "Finished lobby and stair at 183 Forward Avenue",
@@ -491,6 +496,7 @@ STEMS = {
     "basement-waterproofing": "basement-waterproofing",
     "brick-commercial": "brick-commercial",
     "g-hintonburg": "gallery-hintonburg",
+    "g-hintonburg-exterior": "gallery-hintonburg-exterior",
     "g-hintonburg-lobby": "gallery-hintonburg-lobby",
     "g-hintonburg-kitchen": "gallery-hintonburg-kitchen",
     "g-westboro": "gallery-westboro",
@@ -1176,6 +1182,7 @@ MOSAIC = [
     ("dalhousie", "wide", "Dalhousie heritage restoration", "50% 50%"),
     ("rideau", "wide", "Rideau Gardens addition", "50% 50%"),
     ("hintonburg", "tall", "Hintonburg 10-unit low-rise", "42% 50%"),
+    ("hintonburg-exterior", "one", "Finished Exterior · Hintonburg", "50% 50%"),
     ("hintonburg-lobby", "one", "Lobby and Stair · Hintonburg", "50% 50%"),
     ("hintonburg-kitchen", "one", "Suite Kitchen and Living · Hintonburg", "50% 50%"),
     ("living-room", "wide", "Residential living room", "50% 50%"),
@@ -1203,6 +1210,7 @@ MOSAIC = [
 GALLERY_ALT = {
     "beechwood": "Semi-detached homes on Beechwood in Ottawa at twilight by Blueprint Construction",
     "hintonburg": "Rendering of a 10-unit low-rise in Hintonburg, Ottawa by Blueprint Construction",
+    "hintonburg-exterior": "Finished exterior of 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
     "hintonburg-lobby": "Finished lobby and stair at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
     "hintonburg-kitchen": "Finished kitchen and living area in a suite at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction",
     "westboro": "Rendering of a semi-detached home in Westboro, Ottawa by Blueprint Construction",
