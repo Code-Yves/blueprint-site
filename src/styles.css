@@ -1388,7 +1388,7 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 }
 .takeover-steps h3 { margin: 0; font-family: "Libre Baskerville", Georgia, serif; font-size: 20px; line-height: 1.4; }
 .takeover-steps p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 62ch; }
-.recovery-faq { border-top: 1px solid var(--rule); margin-top: var(--space-6); }
+.recovery-faq { border-top: 1px solid var(--rule); }
 @media (max-width: 899px) {
   .who-cols { grid-template-columns: 1fr; gap: var(--space-4); }
   .takeover-steps li { grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-1) var(--space-2); }
@@ -1399,7 +1399,6 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .takeover-steps li::before { font-size: 22px; }
   .takeover-steps h3 { font-size: 18px; }
   .takeover-steps p { font-size: 16px; }
-  .recovery-faq { margin-top: var(--space-5); }
 }
 
 /* Investment builds page and its links, Dec 20, 2026 */
@@ -1466,4 +1465,42 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .mosaic-band { padding-bottom: var(--space-5); }
   .project-hero,
   article.project-hero { padding-bottom: var(--space-5); }
+}
+
+/* Dec 26, 2026: collapse doubled section padding and tighten the homepage hero-to-carousel gap.
+   Tokens only: --space-3 24px, --space-4 32px, --space-5 48px, --space-6 64px. */
+.hero h1:last-child { margin-bottom: 0; }
+.hero:has(+ [data-slideshow]) { padding-bottom: var(--space-4); }
+[data-slideshow].section { padding-top: 0; }
+
+/* Trailing margins on the last heading, paragraph, or list inside a section add a silent extra 16px. */
+.hero p:last-child,
+.section p:last-child,
+.section ul:last-child,
+.section ol:last-child,
+.prose > p:last-child,
+.project-hero p:last-child,
+.project-hero .prose > p:last-child,
+.case-study .prose > p:last-child { margin-bottom: 0; }
+
+/* Consecutive unbordered sections share one padding step instead of stacking both.
+   The homepage carousel is followed by a script tag, so the next section is not a + sibling. */
+.section:not(.faq):not(.process) + .section:not(.faq):not(.process):not([data-slideshow]),
+[data-slideshow] + script + .section {
+  padding-top: 0;
+}
+
+/* Hairline FAQ under a hero: match the hero's 48px bottom padding so the divider stays centered. */
+.hero + .section.faq { padding-top: var(--space-5); }
+
+@media (max-width: 860px) {
+  .section { padding: var(--space-5) 0; }
+  .flush-top,
+  .section:not(.faq):not(.process) + .section:not(.faq):not(.process):not([data-slideshow]),
+  [data-slideshow] + script + .section,
+  [data-slideshow].section { padding-top: 0; }
+  .hero + .section.faq,
+  .section.process,
+  .section.faq { padding-top: var(--space-5); }
+  .hero:has(+ [data-slideshow]) { padding-bottom: var(--space-4); }
 }
