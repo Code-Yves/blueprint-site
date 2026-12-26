@@ -1007,15 +1007,16 @@ def render_slideshow(images: dict, depth: int) -> str:
     for image_id, href in specs:
         image = images[image_id]
         src = asset(depth, image["variants"]["jpg"][-1][1])
-        payload.append({"src": src, "alt": image["alt"], "href": href})
+        avif = asset(depth, image["variants"]["avif"][-1][1])
+        payload.append({"src": src, "avif": avif, "alt": image["alt"], "href": href})
     first = payload[0]
     data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<section class="section" data-slideshow tabindex="0" aria-roledescription="carousel" aria-label="Selected work">
   <div class="wrap">
     <div class="slide-frame">
       <a class="slide-link" href="{esc(first["href"])}">
-        <img class="slide-photo is-active" src="{esc(first["src"])}" alt="{esc(first["alt"])}" width="1500" height="1000" decoding="async">
-        <img class="slide-photo" src="{esc(first["src"])}" alt="{esc(first["alt"])}" aria-hidden="true" width="1500" height="1000" decoding="async">
+        <picture><source type="image/avif" srcset="{esc(first["avif"])}"><img class="slide-photo is-active" src="{esc(first["src"])}" alt="{esc(first["alt"])}" width="1500" height="1000" decoding="async"></picture>
+        <picture><source type="image/avif" srcset="{esc(first["avif"])}"><img class="slide-photo" src="{esc(first["src"])}" alt="{esc(first["alt"])}" aria-hidden="true" width="1500" height="1000" decoding="async"></picture>
       </a>
       <button type="button" class="slide-btn slide-prev" aria-label="Previous photo"><span aria-hidden="true">&#8249;</span></button>
       <button type="button" class="slide-btn slide-next" aria-label="Next photo"><span aria-hidden="true">&#8250;</span></button>

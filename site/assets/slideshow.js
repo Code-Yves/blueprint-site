@@ -72,6 +72,9 @@
       incoming.onload = null;
       reveal();
     };
+    var picture = incoming.parentElement;
+    var source = picture && picture.querySelector('source[type="image/avif"]');
+    if (source && slide.avif) source.setAttribute("srcset", slide.avif);
     incoming.src = slide.src;
     if (reduce || (incoming.complete && incoming.naturalWidth)) reveal();
   }
