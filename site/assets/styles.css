@@ -762,7 +762,17 @@ a.mail,
   position: relative;
   aspect-ratio: 3 / 2;
   background: #e4ddd0;
-  overflow: hidden;
+}
+.slide-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+}
+.slide-link picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .slide-frame img {
   position: absolute;
@@ -774,6 +784,12 @@ a.mail,
   transition: opacity 600ms ease;
 }
 .slide-frame img.is-active { opacity: 1; z-index: 1; }
+[data-slideshow]:focus { outline: none; }
+[data-slideshow]:focus-visible .slide-frame,
+.slide-link:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
 .slide-btn {
   position: absolute;
   top: 50%;
@@ -1232,7 +1248,7 @@ a.mail,
 }
 
 /* Dec 16, 2026: line breaks. Headings balance their lines and running text avoids a lone last word, sitewide. */
-h1, h2, h3, .section-title, .hero h1 { text-wrap: balance; }
+h1, h2, h3, h4, .section-title, .hero h1 { text-wrap: balance; }
 p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 /* "How I work" intro fits on one line on desktop instead of leaving "whole job." alone. */
 .process .section-intro.measure { max-width: 62ch; text-wrap: balance; }
@@ -1256,6 +1272,12 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 }
 .service p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 60ch; }
 .service .service-link { margin-top: var(--space-1); }
+.service-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
 .service-link a,
 .service-more a { font-weight: 600; }
 .service-link a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1375,4 +1397,3 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .process .step-link { margin-top: var(--space-1); }
 .process .step-link a,
 .service-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.service-link a + a { margin-left: var(--space-3); }
