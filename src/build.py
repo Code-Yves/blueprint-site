@@ -428,6 +428,31 @@ IMAGES = {
         "title": "brick-commercial",
         "alt": "",
     },
+    "forward-rendering": {
+        "file": "forward-01-rendering-front.jpg",
+        "title": "Rendering of the 10-unit low-rise on Forward Avenue in Hintonburg",
+        "alt": "Architectural rendering of the front of the three-storey, 10-unit apartment building on Forward Avenue in Hintonburg, Ottawa, with light panels, dark vertical siding and large windows.",
+    },
+    "forward-framing": {
+        "file": "forward-02-framing.jpg",
+        "title": "Framing of the 10-unit low-rise in Hintonburg",
+        "alt": "The 10-unit low-rise in Hintonburg during framing, with wood frame walls and a plywood sheathed upper floor above the concrete foundation.",
+    },
+    "forward-exterior": {
+        "file": "forward-04-finished-exterior.jpg",
+        "title": "Finished front exterior of 183 Forward Avenue in Hintonburg",
+        "alt": "Finished front exterior of the 10-unit low-rise at 183 Forward Avenue in Hintonburg, with light and grey panels, dark vertical siding, a glazed entrance and cedar shrubs along the front.",
+    },
+    "forward-lobby": {
+        "file": "forward-05-finished-lobby.jpg",
+        "title": "Finished lobby and stair at 183 Forward Avenue",
+        "alt": "Finished lobby and stair at 183 Forward Avenue in Hintonburg, with a glass and wood rail, a wall of vertical wood slats and a stone accent wall.",
+    },
+    "forward-kitchen": {
+        "file": "forward-06-finished-kitchen.jpg",
+        "title": "Finished kitchen and living area at 183 Forward Avenue",
+        "alt": "Finished open-concept kitchen and living area in a suite at 183 Forward Avenue in Hintonburg, with a white island, grey lower cabinets and large windows.",
+    },
     "yves": {
         "file": "26_Yves_Eggleston.jpg",
         "title": "Yves Eggleston",
@@ -513,13 +538,18 @@ STEMS = {
     "g-basement-waterproofing": "gallery-basement-waterproofing",
     "g-brick-commercial": "gallery-brick-commercial",
     "yves": "yves-eggleston-portrait",
+    "forward-rendering": "hintonburg-forward-rendering-front",
+    "forward-framing": "hintonburg-forward-framing",
+    "forward-exterior": "hintonburg-forward-finished-exterior",
+    "forward-lobby": "hintonburg-forward-finished-lobby",
+    "forward-kitchen": "hintonburg-forward-finished-kitchen",
 }
 
 # Gallery order. slug set means a project page.
 PROJECTS = [
     {
         "id": "hintonburg",
-        "slug": None,
+        "slug": "hintonburg-10-unit-low-rise",
         "heading": "10-unit low-rise · Hintonburg",
         "meta": "In progress · Ottawa",
         "note": "Architectural rendering of a low-rise still in progress.",
@@ -707,7 +737,7 @@ def encode_one(task: tuple) -> dict:
             continue
         height = round(oh * (width / ow))
         frame = im if width == ow else im.resize((width, height), Image.Resampling.LANCZOS)
-        stem = IMG_OUT / f"{image_id}-{width}"
+        stem = IMG_OUT / f"{STEMS.get(image_id, image_id)}-{width}"
         png = stem.with_suffix(".tmp.png")
         frame.save(png, format="PNG", optimize=True)
         jpg = stem.with_suffix(".jpg")
@@ -1393,6 +1423,83 @@ def render_project(project: dict, images: dict) -> str:
     ) + f"\n<body>\n{body}\n{lightbox_tag(depth)}</body>\n</html>\n"
 
 
+CASE_STUDY_SLUG = "hintonburg-10-unit-low-rise"
+CASE_STUDY_TITLE = "10-Unit Low-Rise in Hintonburg | Blueprint Construction"
+CASE_STUDY_DESCRIPTION = (
+    "How I managed a 10-unit, three-storey apartment building on Forward Avenue in Hintonburg, "
+    "from planning and approvals through to a finished building."
+)
+CASE_STUDY_PHOTOS = [
+    ("forward-rendering", "case-wide"),
+    ("forward-framing", "case-half"),
+    ("forward-exterior", "case-half"),
+    ("forward-lobby", "case-half"),
+    ("forward-kitchen", "case-half"),
+]
+
+
+def render_case_study(images: dict) -> str:
+    depth = 2
+    sizes = {
+        "case-wide": "(max-width: 700px) calc(100vw - 32px), (max-width: 1168px) calc(100vw - 48px), 1120px",
+        "case-half": "(max-width: 700px) calc(100vw - 32px), (max-width: 1168px) calc(50vw - 32px), 552px",
+    }
+    figures = []
+    for index, (image_id, role) in enumerate(CASE_STUDY_PHOTOS):
+        figures.append(
+            zoomable(images[image_id], depth, sizes[role], eager=index == 0, figure_class=role)
+        )
+    steps = [
+        ("Approvals.", "I worked with the planner, architect and arborist on the minor variance application, which the Committee of Adjustment granted in 2023."),
+        ("Permits and engineering.", "I coordinated the architectural drawings and the structural, civil, mechanical, electrical and fire alarm engineering, and answered the City’s permit review comments. The demolition permit for the existing four-unit building and the building permit for the new 10-unit building followed."),
+        ("Construction.", "After demolition, construction began on the new building. Through the foundations, framing, insulation, fire separations and the mechanical and electrical rough-ins, I met the City inspector on site and followed up on outstanding items with photos before the walls were closed."),
+        ("Trades.", "I scheduled and coordinated the trades, from excavation, foundations and framing to stucco and metal siding, fire-rated doors, drywall, plumbing, electrical, HVAC, kitchens and finishes."),
+    ]
+    steps_html = "".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>" for label, text in steps)
+    body = f"""{chrome(depth, "projects")}
+<main id="content">
+  <article class="project-hero case-study">
+    <div class="wrap">
+      <a class="back-link" href="../">All projects</a>
+      <p class="project-meta">Multi-unit infill · Hintonburg, Ottawa</p>
+      <h1>A 10-unit apartment building on Forward Avenue</h1>
+      <p class="project-lede">In Hintonburg, an older two-storey building with four units made way for a new three-storey, 10-unit apartment building at 183 Forward Avenue. I first got involved in 2022, when I started preliminary discussions with the owner about what could be built on the site. From there, I managed the project through planning and approvals and on through construction, coordinating the designers, engineers, City permits, trades and inspections along the way.</p>
+      <section class="prose case-section">
+        <h2>The project</h2>
+        <p>The building has three storeys above a full basement, with one- and two-bedroom units. The design is contemporary: large windows, light stucco panels, dark vertical metal siding and a glazed main entrance. The lot is a tight urban infill site with about 50 feet of frontage on Forward Avenue and a rear lane behind it.</p>
+      </section>
+      <section class="prose case-section">
+        <h2>The challenge</h2>
+        <p>The zoning allowed the use, but the design needed minor variances for a reduced rear yard setback and rear yard area. The application also had to deal with tree planting in the rear yard and keeping enough green space on the lot. Earlier planning work on the site, including a City pre-consultation, dated back to before I came on board.</p>
+        <p>The ground conditions added another layer. Limestone bedrock sits close to the surface across the site, so the foundations were set on bedrock, and the building permit review asked for an engineered shoring detail for the excavation.</p>
+        <p>The building permit review also brought comments on energy efficiency, structural details and accessibility, including a barrier-free entrance.</p>
+      </section>
+      <section class="prose case-section">
+        <h2>What I did</h2>
+        <ul class="case-list">{steps_html}</ul>
+      </section>
+      <section class="prose case-section">
+        <h2>The result</h2>
+        <p>The finished building closely follows the original design, with the light stucco panels and dark vertical metal siding from the renderings carried through to the street. Inside, the suites have open-concept living areas, contemporary kitchens with islands, large windows and high ceilings. The project turned a small older building on a tight infill lot into 10 new rental homes in Hintonburg.</p>
+      </section>
+      <div class="case-photos">
+        {''.join(figures)}
+      </div>
+      <div class="prose follow"><p>Planning a multi-unit or infill project? Start a conversation: <a href="{MAILTO}">{EMAIL}</a></p></div>
+    </div>
+  </article>
+</main>
+{close_band("elevation", depth)}"""
+    return head(
+        depth=depth,
+        title=CASE_STUDY_TITLE,
+        description=CASE_STUDY_DESCRIPTION,
+        canonical_path=f"/gallery/{CASE_STUDY_SLUG}/",
+        og_image=images["forward-rendering"],
+        og_type="article",
+    ) + f"\n<body>\n{body}\n{lightbox_tag(depth)}</body>\n</html>\n"
+
+
 def render_contact(images: dict) -> str:
     depth = 1
     steel_pic = picture(images["steel"], depth, "(max-width: 860px) 100vw, 520px")
@@ -1636,44 +1743,35 @@ SERVICES = [
         "planning",
         "Planning, feasibility and permits",
         "Before anything is built, I take an honest first look at the site or property, your budget and your goals. I coordinate the designers and engineers, take care of the City permits and gather real quotes from the trades, so you know what the project involves before you commit.",
-        "gallery/rideau-gardens/",
-        "See the Rideau Gardens addition",
     ),
     (
         "management",
         "Project management, start to finish",
         "I run the build day to day, whatever kind of project it is. I coordinate the trades, suppliers, inspections and schedule, and keep the budget in view. I share receipts, discounts and quotes with you, and costs are billed at cost with no hidden markups.",
-        "gallery/semi-detach-beechwood/",
-        "See the Beechwood semis",
     ),
     (
         "residential",
         "Residential builds and additions",
         "I build and manage homes, additions and renovations, including heritage restorations of older buildings. An addition has to tie into a house that is already there, so I plan that connection with the engineer and try to keep the rest of your home livable while the work goes on.",
-        "gallery/#heritage-ncc",
-        "See the NCC heritage restoration",
     ),
     (
         "multi-unit",
         "Multi-unit and infill builds",
         "I build semi-detached homes, triplexes and small multi-unit buildings, mostly infill on tight city lots. These jobs take careful planning with the City, the engineers and the trades, and I manage all of it.",
-        "gallery/#new-ed-multi",
-        "See the New Edinburgh multi-unit",
-        ("investment-builds/", "Investment builds and private financing"),
+        [
+            ("gallery/hintonburg-10-unit-low-rise/", "See the 10-unit low-rise in Hintonburg"),
+            ("investment-builds/", "Investment builds and private financing"),
+        ],
     ),
     (
         "commercial",
         "Commercial and fit-outs",
         "I build and fit out commercial spaces, from a plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd. I keep owners and tenants in the loop and plan the work around what the business needs.",
-        "gallery/commercial-orleans/",
-        "See the Orléans commercial plaza",
     ),
     (
         "structural",
         "Structural, basements and problem jobs",
         "I underpin and lower basements in older homes to gain ceiling height, and take on major repairs and structural work. If a build has stalled mid-project or needs a fresh set of hands, I can step in, work out what went wrong and help get it finished.",
-        "gallery/#basement-waterproofing",
-        "See a basement lowering",
     ),
 ]
 
@@ -1845,16 +1943,18 @@ def render_services(images: dict) -> str:
         "feasibility and permits to running the site and stalled projects."
     )
     def service_links(item: tuple) -> str:
-        links = [(item[3], item[4])] + ([tuple(item[5])] if len(item) > 5 else [])
-        return " ".join(
+        links = item[3] if len(item) > 3 else []
+        if not links:
+            return ""
+        anchors = " ".join(
             f'<a href="{url_for(depth, "home")}{href}">{esc(label)}</a>' for href, label in links
         )
+        return f'\n          <p class="service-link">{anchors}</p>'
 
     blocks = "\n".join(
         f"""        <article class="service" id="{item[0]}">
           <h2>{esc(item[1])}</h2>
-          <p>{esc(item[2])}</p>
-          <p class="service-link">{service_links(item)}</p>
+          <p>{esc(item[2])}</p>{service_links(item)}
         </article>"""
         for item in SERVICES
     )
@@ -2036,6 +2136,9 @@ def sitemap(images: dict) -> str:
     ]
     for project in PROJECTS:
         if not project["slug"]:
+            continue
+        if project["slug"] == CASE_STUDY_SLUG:
+            pages.append((f"/gallery/{CASE_STUDY_SLUG}/", [i for i, _r in CASE_STUDY_PHOTOS]))
             continue
         pages.append((f'/gallery/{project["slug"]}/', project_photo_ids(project)))
     pages.extend(
@@ -2355,6 +2458,9 @@ def main() -> None:
             continue
         dest = gallery / project["slug"]
         dest.mkdir(exist_ok=True)
+        if project["slug"] == CASE_STUDY_SLUG:
+            (dest / "index.html").write_text(render_case_study(encoded))
+            continue
         (dest / "index.html").write_text(render_project(project, encoded))
     contact = OUT / "contact"
     contact.mkdir(exist_ok=True)
