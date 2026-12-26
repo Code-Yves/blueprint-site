@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://blueprintottawa.com/gallery/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://blueprintottawa.com/assets/img/gallery-beechwood-1500.jpg</image:loc>
       <image:title>Beechwood semis</image:title>
@@ -94,6 +94,21 @@
       <image:loc>https://blueprintottawa.com/assets/img/gallery-hintonburg-1500.jpg</image:loc>
       <image:title>Hintonburg 10-unit low-rise</image:title>
       <image:caption>Rendering of a 10-unit low-rise in Hintonburg, Ottawa by Blueprint Construction</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/gallery-hintonburg-exterior-1266.jpg</image:loc>
+      <image:title>Finished Exterior, Hintonburg</image:title>
+      <image:caption>Finished exterior of 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/gallery-hintonburg-lobby-1600.jpg</image:loc>
+      <image:title>Lobby and Stair, Hintonburg</image:title>
+      <image:caption>Finished lobby and stair at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/gallery-hintonburg-kitchen-1600.jpg</image:loc>
+      <image:title>Suite Kitchen and Living, Hintonburg</image:title>
+      <image:caption>Finished kitchen and living area in a suite at 183 Forward Avenue in Hintonburg, Ottawa by Blueprint Construction</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://blueprintottawa.com/assets/img/gallery-living-room-1500.jpg</image:loc>

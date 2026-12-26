@@ -1231,6 +1231,25 @@ a.mail,
   .tile-link:hover img { transform: none; }
 }
 
+/* These listing photos keep the realtor logo and brokerage watermark visible.
+   The caption sits under the photo so it does not cover the marks. */
+.tile-marked .tile-link::before { display: none; }
+.tile-marked .tile-cap {
+  position: static;
+  display: block;
+  padding: 8px 10px 10px;
+  background: #0d0e10;
+  color: #fff;
+  font-size: 13px;
+}
+.tile-marked .tile-cap .tile-sep,
+.tile-marked .tile-cap .tile-loc {
+  display: inline;
+  padding: 0;
+  color: #fff;
+}
+.tile-marked .tile-link:hover img { transform: none; }
+
 /* Dec 16, 2026: line breaks. Headings balance their lines and running text avoids a lone last word, sitewide. */
 h1, h2, h3, .section-title, .hero h1 { text-wrap: balance; }
 p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
