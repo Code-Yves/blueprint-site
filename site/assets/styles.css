@@ -1304,6 +1304,14 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .faq-item h3 { font-size: 18px; }
 }
 
+/* Condensed Services page, Dec 26, 2026 */
+.services-copy { margin-top: var(--space-3); }
+.services-copy p { margin: 0 0 var(--space-2); color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 62ch; }
+.services-copy p:last-child { margin-bottom: 0; }
+.services-links { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.services-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 699px) { .services-copy p { font-size: 16px; } }
+
 /* Five menu items on phones (Services added Dec 16, 2026). Labels stay 16px and 44px tall, with tighter side padding. */
 @media (max-width: 660px) {
   .nav { padding: 0 4px; }

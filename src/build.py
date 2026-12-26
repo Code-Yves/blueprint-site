@@ -1738,67 +1738,30 @@ def render_project_recovery(images: dict) -> str:
     ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
-SERVICES = [
-    (
-        "planning",
-        "Planning, feasibility and permits",
-        "Before anything is built, I take an honest first look at the site or property, your budget and your goals. I coordinate the designers and engineers, take care of the City permits and gather real quotes from the trades, so you know what the project involves before you commit.",
-    ),
-    (
-        "management",
-        "Project management, start to finish",
-        "I run the build day to day, whatever kind of project it is. I coordinate the trades, suppliers, inspections and schedule, and keep the budget in view. I share receipts, discounts and quotes with you, and costs are billed at cost with no hidden markups.",
-    ),
-    (
-        "residential",
-        "Residential builds and additions",
-        "I build and manage homes, additions and renovations, including heritage restorations of older buildings. An addition has to tie into a house that is already there, so I plan that connection with the engineer and try to keep the rest of your home livable while the work goes on.",
-    ),
-    (
-        "multi-unit",
-        "Multi-unit and infill builds",
-        "I build semi-detached homes, triplexes and small multi-unit buildings, mostly infill on tight city lots. These jobs take careful planning with the City, the engineers and the trades, and I manage all of it.",
-        [
-            ("gallery/hintonburg-10-unit-low-rise/", "See the 10-unit low-rise in Hintonburg"),
-            ("investment-builds/", "Investment builds and private financing"),
-        ],
-    ),
-    (
-        "commercial",
-        "Commercial and fit-outs",
-        "I build and fit out commercial spaces, from a plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd. I keep owners and tenants in the loop and plan the work around what the business needs.",
-    ),
-    (
-        "structural",
-        "Structural, basements and problem jobs",
-        "I underpin and lower basements in older homes to gain ceiling height, and take on major repairs and structural work. If a build has stalled mid-project or needs a fresh set of hands, I can step in, work out what went wrong and help get it finished.",
-    ),
-]
-
 FAQ = [
     (
         "Who is Blueprint Construction Services?",
-        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been doing construction work since 2005. I help clients plan, coordinate and manage residential, multi-unit and commercial projects, and I keep my workload small so I can stay hands-on.",
+        "Blueprint Construction Services is my company. I’m Yves Eggleston, and I have been doing construction work in Ottawa since 2005. I plan, coordinate and manage residential, multi-unit and commercial projects, and I keep my workload small so I can stay hands-on.",
     ),
     (
         "Where do you work?",
-        "Across the city and the surrounding area. I have worked on projects in the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, as well as out in Orléans and Navan.",
+        "Across Ottawa and the surrounding area, including the Glebe, Westboro, Hintonburg, New Edinburgh, Vanier and Centretown, as well as Orléans and Navan.",
     ),
     (
         "What services do you offer?",
-        "More than just running a build. I can step in early for feasibility, site reviews, designer and engineer coordination, City permits and real trade pricing before construction starts. Once a project is underway, I manage trades, schedules, inspections and budgets for residential builds, additions, renovations, heritage restorations, multi-unit infill, commercial fit-outs and structural or basement work. I also take on stalled or troubled jobs through Project Recovery, and help owners navigate private construction financing.",
+        "Construction management from start to finish. That covers early feasibility, site reviews, designer and engineer coordination, City of Ottawa permits and real trade pricing before construction starts, then trades, schedules, inspections and budgets once the build is underway. Projects include residential builds, additions, renovations, heritage restorations, multi-unit infill, commercial fit-outs and structural or basement work. Stalled or troubled jobs are taken on through Project Recovery, and there is help for owners navigating private construction financing.",
     ),
     (
         "How long have you been in construction?",
-        "I have been doing construction work since 2005. Most of my work has come by word of mouth, and I have had the same email address for over 20 years.",
+        "Blueprint has been doing construction work in Ottawa since 2005. Most projects come by word of mouth, and the same email address has been in use for over 20 years.",
     ),
     (
         "How do you handle pricing and budgets?",
-        "As the design wraps up, I gather real quotes from the trades and put together a budget you can rely on before anything gets built. I share receipts, discounts and quotes with you, and costs are billed at cost with no hidden markups.",
+        "As the design wraps up, real quotes come in from the trades and go into a budget you can rely on before anything gets built. Quotes, receipts and trade discounts are shared openly, and construction costs are billed at cost with no hidden markups.",
     ),
     (
         "Do you take over stalled projects?",
-        "Yes. If a build has stalled or a builder has left, I pick up the pieces, sort out what is left and help you get it finished. My Project Recovery page has the details.",
+        "Yes. If a build has stalled or a builder has left, Blueprint assesses what is done, sorts out what is left and carries the project to completion. The Project Recovery page has the details.",
     ),
 ]
 
@@ -1942,22 +1905,6 @@ def render_services(images: dict) -> str:
         "Construction project management in Ottawa for any kind of build, from planning, "
         "feasibility and permits to running the site and stalled projects."
     )
-    def service_links(item: tuple) -> str:
-        links = item[3] if len(item) > 3 else []
-        if not links:
-            return ""
-        anchors = " ".join(
-            f'<a href="{url_for(depth, "home")}{href}">{esc(label)}</a>' for href, label in links
-        )
-        return f'\n          <p class="service-link">{anchors}</p>'
-
-    blocks = "\n".join(
-        f"""        <article class="service" id="{item[0]}">
-          <h2>{esc(item[1])}</h2>
-          <p>{esc(item[2])}</p>{service_links(item)}
-        </article>"""
-        for item in SERVICES
-    )
     faq_items = "\n".join(
         f"""        <div class="faq-item">
           <h3>{esc(q)}</h3>
@@ -1974,24 +1921,30 @@ def render_services(images: dict) -> str:
         ],
     }
     jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
-    gallery = url_for(depth, "gallery")
-    track = url_for(depth, "project-recovery")
-    contact = url_for(depth, "contact")
+    links = [
+        (f'{url_for(depth, "home")}gallery/hintonburg-10-unit-low-rise/', "See the 10-unit low-rise in Hintonburg"),
+        (url_for(depth, "investment-builds"), "Investment builds and private financing"),
+        (url_for(depth, "project-recovery"), "Project Recovery"),
+        (url_for(depth, "gallery"), "Gallery"),
+        (url_for(depth, "contact"), "Get in touch"),
+    ]
+    links_html = "\n".join(
+        f'      <li><a href="{href}">{esc(label)}</a></li>' for href, label in links
+    )
     body = f"""{chrome(depth, "services")}
 <main id="content">
   <section class="hero">
     <div class="wrap">
       <p class="hero-kicker">Services</p>
-      <h1>How I help.</h1>
-      <p class="hero-lead measure">I help plan, manage and finish construction projects of all kinds, from early feasibility and permits to running the site or stepping in when a job needs direction. I have been doing construction work in Ottawa since 2005 and take on a small number of projects at a time.</p>
-    </div>
-  </section>
-  <section class="section flush-top">
-    <div class="wrap">
-      <div class="service-grid">
-{blocks}
+      <h1 class="recovery-h1">What Blueprint does.</h1>
+      <div class="services-copy">
+        <p>Blueprint handles construction management across Ottawa from early feasibility through to occupancy, taking on a limited number of projects at a time so every job stays hands-on. Before work starts, that means a practical review of the site, budget and goals, coordinating designers and engineers, clearing City of Ottawa permits and gathering real trade quotes upfront. Once underway, day-to-day site execution covers trades, suppliers, inspections and schedules, with quotes, receipts and trade discounts shared openly and construction costs billed at cost with no hidden markups.</p>
+        <p>Projects span residential, multi-unit and commercial work. On the residential side, that includes custom homes, additions, renovations, heritage restorations, semi-detached homes, triplexes and small multi-unit infill buildings on tight Ottawa lots. Commercial work covers ground-up builds and tenant fit-outs, from a retail plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd.</p>
+        <p>Blueprint also takes on structural work, major repairs and basement underpinning and lowering in older homes. When a project has stalled mid-build or a builder has left, I step in to assess what is done, sort out what is left and carry it to completion.</p>
       </div>
-      <p class="service-more">Has your build stalled, or has your builder left? See <a href="{track}">Project Recovery</a>. You can also browse the full <a href="{gallery}">Gallery</a> or <a href="{contact}">get in touch</a>.</p>
+      <ul class="services-links">
+{links_html}
+      </ul>
     </div>
   </section>
   <section class="section faq" aria-labelledby="faq-title">
