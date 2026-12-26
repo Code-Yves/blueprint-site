@@ -1444,3 +1444,26 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .case-study .case-section h2 { font-size: 22px; }
   .case-photos { grid-template-columns: 1fr; }
 }
+
+/* Full site spacing pass (Dec 26, 2026). */
+/* Inline links inside running prose keep the paragraph's natural line height (WCAG 2.5.8 inline exception).
+   Standalone stacked links (.services-links, .service-link, .review-more, .trust-link) keep their 44px targets. */
+.service-more a,
+.prose p a[href^="mailto:"],
+.prose p a[href^="tel:"] {
+  display: inline;
+  min-height: 0;
+}
+/* Project Recovery FAQ: the section above already ends with 64px padding and the FAQ starts with 64px,
+   so the extra top margin made this the largest gap on the site. */
+.recovery-faq { margin-top: 0; }
+/* Phones and small tablets: section padding steps down from 64px (--space-6) to 48px (--space-5),
+   so stacked sections are 96px apart instead of 128px. Desktop keeps 64px. */
+@media (max-width: 860px) {
+  .section { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+  .section.flush-top { padding-top: 0; }
+  .cta-band:not(.cta-close) { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+  .mosaic-band { padding-bottom: var(--space-5); }
+  .project-hero,
+  article.project-hero { padding-bottom: var(--space-5); }
+}
