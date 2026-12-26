@@ -1274,13 +1274,15 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .service .service-link { margin-top: var(--space-1); }
 .service-link {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   column-gap: var(--space-3);
 }
 .service-link a,
 .service-more a { font-weight: 600; }
-.service-link a { display: inline-flex; align-items: center; min-height: 44px; }
+.service-link a,
+.service-more a { display: inline-flex; align-items: center; min-height: 44px; }
 .service-more { margin: var(--space-5) 0 0; font-size: 18px; color: var(--muted); max-width: 62ch; }
 @media (min-width: 700px) {
   .service-grid { grid-template-columns: 1fr 1fr; }
@@ -1301,6 +1303,14 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .service p, .faq-item p, .service-more { font-size: 16px; }
   .faq-item h3 { font-size: 18px; }
 }
+
+/* Condensed Services page, Dec 26, 2026 */
+.services-copy { margin-top: var(--space-3); }
+.services-copy p { margin: 0 0 var(--space-2); color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 62ch; }
+.services-copy p:last-child { margin-bottom: 0; }
+.services-links { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.services-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 699px) { .services-copy p { font-size: 16px; } }
 
 /* Five menu items on phones (Services added Dec 16, 2026). Labels stay 16px and 44px tall, with tighter side padding. */
 @media (max-width: 660px) {
@@ -1397,3 +1407,40 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .process .step-link { margin-top: var(--space-1); }
 .process .step-link a,
 .service-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Hintonburg 10-unit low-rise case study (preview, Dec 26, 2026). Gallery project page type only. */
+.case-study .project-lede { max-width: 62ch; }
+.case-study .case-section { margin-top: var(--space-5); }
+.case-study .case-section h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 var(--space-2);
+}
+.case-study .case-list {
+  margin: 0;
+  padding: 0 0 0 var(--space-3);
+  max-width: 62ch;
+  color: var(--muted);
+}
+.case-study .case-list li { margin: 0 0 var(--space-2); padding-left: var(--space-1); }
+.case-study .case-list li:last-child { margin-bottom: 0; }
+.case-study .case-list li::marker { color: var(--teal); }
+.case-study .case-list strong { color: var(--ink); }
+.case-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+.case-photos figure { margin: 0; background: #e4ddd0; }
+.case-photos .zoom,
+.case-photos picture { display: block; width: 100%; }
+.case-photos img { display: block; width: 100%; height: auto; }
+.case-photos .case-wide { grid-column: 1 / -1; }
+.case-photos .case-half { min-width: 0; }
+@media (max-width: 699px) {
+  .case-study .case-section h2 { font-size: 22px; }
+  .case-photos { grid-template-columns: 1fr; }
+}
