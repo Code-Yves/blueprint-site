@@ -1407,6 +1407,17 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .process .step-link a,
 .service-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
+/* Open book, cost plus page. Inline links keep the paragraph line height. */
+.open-copy p { margin: 0 0 var(--space-2); color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 62ch; text-wrap: pretty; }
+.open-copy p:last-child { margin-bottom: 0; }
+.open-copy strong { color: var(--ink); }
+.hero-lead a,
+.faq-item p a,
+.open-copy a { font-weight: 600; }
+@media (max-width: 699px) {
+  .open-copy p { font-size: 16px; }
+}
+
 /* Hintonburg 10-unit low-rise case study (preview, Dec 26, 2026). Gallery project page type only. */
 .case-study .project-lede { max-width: 62ch; }
 .case-study .case-section { margin-top: var(--space-5); }

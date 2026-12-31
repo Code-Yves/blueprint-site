@@ -30,7 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
-LASTMOD_BY_PATH = {"/services/": "2026-12-21", "/gallery/": "2026-12-21", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-21"}
+LASTMOD_BY_PATH = {"/": "2026-12-31", "/services/": "2026-12-31", "/gallery/": "2026-12-21", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-31", "/open-book-cost-plus/": "2026-12-31"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -1152,7 +1152,7 @@ def render_home(images: dict) -> str:
       <ol>
         <li><h3>Feasibility</h3><p>An honest first look at your site, budget and goals. It could be a new build, a large repair or a project that needs to get back on track.</p></li>
         <li><h3>Design &amp; permits</h3><p>I coordinate the designer and engineers so the drawings fit your budget and can actually be built. I take care of permits with the City and catch problems on paper, while they’re still easy to fix.</p></li>
-        <li><h3>A working budget</h3><p>As the design wraps up, I gather real quotes from the trades. Then I put together a final budget you can rely on before anything gets built.</p></li>
+        <li><h3>A working budget</h3><p>As the design wraps up, I gather real quotes from the trades. Then I put together a final budget you can rely on before anything gets built.</p><p class="step-link"><a href="open-book-cost-plus/">Open book, cost plus construction</a></p></li>
         <li><h3>Build &amp; timeline</h3><p>I run the site day to day, from trades and inspections to suppliers, and keep a timeline you can plan around.</p></li>
         <li><h3>After-care</h3><p>Small things come up after handover. That’s normal, and I’m still a phone call away to sort them out.</p></li>
         <li><h3>Financing</h3><p>Private lending can be a tough world to navigate. I know how it works, and I’m on your side to help you negotiate fair terms and avoid surprises.</p><p class="step-link"><a href="investment-builds/">Investment builds and private financing</a></p></li>
@@ -1836,7 +1836,7 @@ def render_investment(images: dict) -> str:
       <p class="hero-kicker">Investment Builds</p>
       <h1 class="recovery-h1">All in one construction management and short term financing for investment builds.</h1>
       <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
-      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups.</p>
+      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups. See <a href="{url_for(depth, "open-book-cost-plus")}">open book, cost plus construction</a>.</p>
     </div>
   </section>
 
@@ -1898,6 +1898,167 @@ def render_investment(images: dict) -> str:
     ) + f"\n<body>\n{body}\n</body>\n</html>\n"
 
 
+OPEN_BOOK_STEPS = [
+    ("Real trade quotes first", "As the design wraps up, I gather real quotes from the trades and put together a budget you can rely on before anything gets built."),
+    ("Scope agreed in writing", "You know what is included before paid work begins."),
+    ("Invoices in your name, receipts shared", "Trade invoices go directly in your name, and I share every quote, receipt and trade discount with you."),
+    ("Flexible contracts, billed at cost", "Trade contracts can be under your name or Blueprint depending on the project, and project costs are billed at cost with no hidden markups."),
+]
+
+OPEN_BOOK_FOR = [
+    "Homeowners building a custom home, addition or major renovation who want to see every cost",
+    "Entrepreneurs and investors building an infill, semi detached, triplex or small multi unit property in Ottawa",
+    "Owners who want one person, the owner of the company, managing feasibility, permits, trades and budget",
+    "Owners who need a real, trade backed budget to bring to a lender, including for short term private construction financing",
+]
+
+OPEN_BOOK_FAQ = [
+    (
+        "What does open book construction mean?",
+        "It means the costs are not hidden inside one price. Trade invoices go in your name, I share the trade quotes, receipts and discounts with you directly, and project costs are billed at cost with no hidden markups, so you can see where every dollar goes.",
+    ),
+    (
+        "Whose name are the invoices and trade contracts in?",
+        "Trade invoices are in your name so you see every real cost directly. Trade contracts can be set up under your name or under Blueprint depending on what makes the most sense for the project.",
+    ),
+    (
+        "What does cost plus mean?",
+        "Cost plus means you pay the actual cost of the work, plus the agreed amount for managing it. With Blueprint, project costs are billed at cost, invoices are in your name, and the quotes, receipts and discounts are shared with you directly.",
+    ),
+    (
+        "Is an open book builder the same as a cost plus builder?",
+        "People use both terms for the same idea: the real costs are shown to the owner instead of being bundled into a lump sum. I work on an open book, cost plus basis.",
+    ),
+    (
+        "Who offers open book or cost plus construction management in Ottawa?",
+        "Blueprint Construction Services manages residential, infill, multi unit and commercial projects in Ottawa on an open book, cost plus basis, from feasibility and permits through construction. You deal directly with Yves Eggleston from start to finish.",
+    ),
+    (
+        "Can you manage the whole project, including permits and financing?",
+        "Yes. I can take a project from feasibility, design coordination and City permits through construction and handover, and I can help facilitate short term private construction financing. See Investment builds and private financing.",
+    ),
+]
+
+
+def open_book_faq_answer(answer: str, depth: int) -> str:
+    needle = "Investment builds and private financing"
+    if needle not in answer:
+        return esc(answer)
+    before, after = answer.split(needle, 1)
+    href = url_for(depth, "investment-builds")
+    return f'{esc(before)}<a href="{href}">{esc(needle)}</a>{esc(after)}'
+
+
+def render_open_book(images: dict) -> str:
+    depth = 1
+    title = "Open Book, Cost Plus Construction in Ottawa | Blueprint"
+    description = (
+        "Hire a construction manager in Ottawa who bills at cost, no hidden markups. "
+        "Invoices in your name, quotes and discounts shared. Yves Eggleston, since 2005."
+    )
+    steps = "\n".join(
+        f"        <li><h3>{esc(h)}</h3><p>{esc(t)}</p></li>" for h, t in OPEN_BOOK_STEPS
+    )
+    who = "\n".join(f"            <li>{esc(t)}</li>" for t in OPEN_BOOK_FOR)
+    faq_items = "\n".join(
+        f"""        <div class="faq-item">
+          <h3>{esc(q)}</h3>
+          <p>{open_book_faq_answer(a, depth)}</p>
+        </div>"""
+        for q, a in OPEN_BOOK_FAQ
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in OPEN_BOOK_FAQ
+        ],
+    }
+    jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
+    body = f"""{chrome(depth, "")}
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Open Book, Cost Plus</p>
+      <h1 class="recovery-h1">Open book, cost plus construction management in Ottawa.</h1>
+      <p class="hero-lead recovery-lead">If you want a contractor in Ottawa who bills at cost with no hidden markups, that is how I work. I gather real quotes from the trades, put trade invoices directly in your name, share every quote, receipt and trade discount with you, and bill project costs at cost. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a project manager and the trades.</p>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">How do I hire a contractor in Ottawa who bills at cost with no hidden markups?</h2>
+      <div class="open-copy">
+        <p>Look for someone who will show you the trade quotes before the work starts, put invoices in your name, share receipts and supplier discounts as the job goes on, and agree in writing how they are paid before anything is built.</p>
+        <p>With Blueprint, that works like this:</p>
+      </div>
+      <ol class="takeover-steps">
+{steps}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">Cost plus construction project manager or traditional general contractor?</h2>
+      <div class="open-copy">
+        <p>A traditional general contractor usually gives you one price for the whole job, with their margin inside that price. You get a single number, but you do not always see what each trade actually costs.</p>
+        <p>With open book, cost plus construction management, you see the real cost of each trade, invoices go in your name, contracts can sit under your name or Blueprint depending on the job, and costs are billed at cost. Changes are easier to judge because you can see what they actually cost.</p>
+        <p><strong>A fixed price general contractor can suit you if</strong> the design is finished, the scope is unlikely to change, and one number matters more to you than seeing the costs behind it.</p>
+        <p><strong>Open book suits you if</strong> you want to see where the money goes, expect the design to evolve, or are building an infill, multi unit or investment property where the budget has to hold up to a lender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="wrap">
+      <h2 class="section-title">Who is open book construction right for?</h2>
+      <div class="who-cols">
+        <div>
+          <h3 class="who-label">Who this is for</h3>
+          <ul class="plain-list">
+{who}
+          </ul>
+        </div>
+        <div class="limits who-not">
+          <h3>Who this is not for</h3>
+          <p>Projects that only want a single fixed price with the costs kept behind it.</p>
+          <p>Large high volume tract developments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="open-book-faq-title">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="open-book-faq-title" class="section-title">Common questions about open book and cost plus construction in Ottawa</h2>
+      <div class="faq-list">
+{faq_items}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band cta-fold">
+    <div class="wrap">
+      <h2>Want to see the numbers before you commit?</h2>
+      <a class="btn" href="{MAILTO}">Email me about your project</a>
+      {signoff()}{footer_art("plan", depth)}
+    </div>
+  </section>
+</main>"""
+    return head(
+        depth=depth,
+        title=title,
+        description=description,
+        canonical_path="/open-book-cost-plus/",
+        og_image=images["beechwood-exterior"],
+        jsonld=jsonld,
+    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+
+
 def render_services(images: dict) -> str:
     depth = 1
     title = "Services | Ottawa Project Management | Blueprint"
@@ -1924,6 +2085,7 @@ def render_services(images: dict) -> str:
     links = [
         (f'{url_for(depth, "home")}gallery/hintonburg-10-unit-low-rise/', "See the 10-unit low-rise in Hintonburg"),
         (url_for(depth, "investment-builds"), "Investment builds and private financing"),
+        (url_for(depth, "open-book-cost-plus"), "Open book, cost plus construction"),
         (url_for(depth, "project-recovery"), "Project Recovery"),
         (url_for(depth, "gallery"), "Gallery"),
         (url_for(depth, "contact"), "Get in touch"),
@@ -1992,6 +2154,7 @@ Key facts
 - [Services](https://blueprintottawa.com/services/): how I help plan, manage and finish projects, with answers to common questions
 - [Gallery](https://blueprintottawa.com/gallery/): photos of Ottawa projects, with locations and years
 - [Investment Builds](https://blueprintottawa.com/investment-builds/): all in one management of infill and multi unit investment builds, open book pricing, and help with short term private construction financing
+- [Open Book, Cost Plus](https://blueprintottawa.com/open-book-cost-plus/): construction management billed at cost, with trade invoices in your name and quotes, receipts and discounts shared
 - [Project Recovery](https://blueprintottawa.com/project-recovery/): help for stalled builds and builders who have left
 - [Contact](https://blueprintottawa.com/contact/): phone and email
 """
@@ -2085,6 +2248,7 @@ def sitemap(images: dict) -> str:
         ("/", ["beechwood-living", "heritage-ncc", "beacon", "yves"]),
         ("/services/", []),
         ("/investment-builds/", []),
+        ("/open-book-cost-plus/", []),
         ("/gallery/", [mosaic_image_id(key) for key, *_rest in MOSAIC]),
     ]
     for project in PROJECTS:
@@ -2209,7 +2373,7 @@ def check_output() -> None:
             raise SystemExit(f"sitemap lists redirect /{name}")
     if f"{ORIGIN}/404" in sitemap_text:
         raise SystemExit("sitemap lists 404")
-    for path in ("/", "/services/", "/investment-builds/", "/gallery/", "/project-recovery/", "/contact/"):
+    for path in ("/", "/services/", "/investment-builds/", "/open-book-cost-plus/", "/gallery/", "/project-recovery/", "/contact/"):
         if f"<loc>{ORIGIN}{path}</loc>" not in sitemap_text:
             raise SystemExit(f"sitemap missing {path}")
     for project in PROJECTS:
@@ -2425,6 +2589,9 @@ def main() -> None:
     investment = OUT / "investment-builds"
     investment.mkdir(exist_ok=True)
     (investment / "index.html").write_text(render_investment(encoded))
+    open_book = OUT / "open-book-cost-plus"
+    open_book.mkdir(exist_ok=True)
+    (open_book / "index.html").write_text(render_open_book(encoded))
     (OUT / "llms.txt").write_text(LLMS_TXT)
     track = OUT / "project-recovery"
     track.mkdir(exist_ok=True)
