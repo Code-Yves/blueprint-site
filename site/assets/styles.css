@@ -1623,19 +1623,28 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
     margin: 0;
     aspect-ratio: 4 / 5;
   }
-  .hero-split:has(.hero-split-art) .hero-split-grid { align-items: start; }
+  .hero-split:has(.hero-split-art) .hero-split-grid {
+    align-items: start;
+    grid-template-columns: minmax(0, 62ch) minmax(0, 1fr);
+  }
   .hero-split-art {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: flex-start;
     pointer-events: none;
     min-width: 0;
     padding-top: calc(13px * 1.2 + var(--space-2));
+    margin-right: calc(-1 * var(--space-2));
   }
   .hero-split-art svg {
-    width: 100%;
+    width: min(420px, 100%);
+    max-width: none;
     height: auto;
+    flex: 0 0 auto;
   }
+}
+@media (min-width: 1280px) {
+  .hero-split-art svg { width: 520px; }
 }
 @media (max-width: 699px) {
   .related-heading { font-size: 22px; }
