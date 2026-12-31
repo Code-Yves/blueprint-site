@@ -950,6 +950,12 @@ a.mail,
 @media (max-width: 899px) {
   .cta-band .cta-art { width: 100%; max-width: 320px; margin: var(--space-4) 0 0 auto; }
 }
+/* Phone: drop the footer drawing and its lattice so the band ends on the sign-off. */
+@media (max-width: 699px) {
+  .cta-band .cta-art { display: none; }
+  .cta-band::before,
+  .cta-fold::after { content: none; }
+}
 
 /* Contact page: the closing ask sits at the bottom, under the story. */
 /* The hero now ends on the h1, so drop its trailing margin to keep the space above and below even. */
@@ -1314,6 +1320,7 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 @media (max-width: 660px) {
   .nav { padding: 0 4px; }
   .nav a { padding: 0 4px; }
+  .nav .nav-project { display: none; }
 }
 @media (max-width: 374px) {
   .nav { padding: 0 2px; }

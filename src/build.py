@@ -904,6 +904,12 @@ def chrome(depth: int, current: str) -> str:
         return f'<a href="{href}"{current_attr}>{label}</a>'
 
     track = url_for(depth, "project-recovery")
+    track_current = ' aria-current="page"' if current == "track" else ""
+    # Full name stays the accessible name. On the phone nav the visible label is Recovery.
+    track_item = (
+        f'<a href="{track}"{track_current} aria-label="Project Recovery">'
+        f'<span class="nav-project">Project </span>Recovery</a>'
+    )
     logo = asset(depth, "assets/logo.png")
     return f"""<a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
@@ -913,7 +919,7 @@ def chrome(depth: int, current: str) -> str:
       {item(home, "Home", "home")}
       {item(url_for(depth, "services"), "Services", "services")}
       {item(gallery, "Gallery", "projects")}
-      {item(track, "Project Recovery", "track")}
+      {track_item}
       {item(contact, "Contact", "contact")}
     </nav>
   </div>
