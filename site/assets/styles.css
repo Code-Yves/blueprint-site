@@ -1542,6 +1542,8 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .hero-split-photo img { object-fit: cover; object-position: 50% 40%; }
 .hero-split .hero-lead.recovery-lead:last-child,
 .hero-split .services-copy p:last-child { margin-bottom: 0; }
+.hero-split-art { display: none; }
+.hero-split-art svg { display: block; width: 100%; height: auto; }
 
 .related { margin-top: var(--space-5); }
 .related-heading {
@@ -1620,6 +1622,14 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   .hero-split-photo {
     margin: 0;
     aspect-ratio: 4 / 5;
+  }
+  .hero-split:has(.hero-split-art) .hero-split-grid { align-items: stretch; }
+  .hero-split-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    min-width: 0;
   }
 }
 @media (max-width: 699px) {

@@ -781,6 +781,12 @@ def hero_photo(images: dict, image_id: str, depth: int) -> str:
     return f'<figure class="hero-split-photo">{picture(images[image_id], depth, HERO_PHOTO_SIZES, eager=True)}</figure>'
 
 
+def hero_wireframe() -> str:
+    # Same floating shard drawing as the Services CTA, recolored for cream.
+    svg = (FOOTER_ART_DIR / "plan-cream.svg").read_text().strip()
+    return f'<div class="hero-split-art" aria-hidden="true">{svg}</div>'
+
+
 def related_block(items: list[tuple[str, str, str]]) -> str:
     rows = "\n".join(
         "        <li>"
@@ -2144,7 +2150,7 @@ def render_services(images: dict) -> str:
             ),
         ]
     )
-    photo = hero_photo(images, "forward-exterior", depth)
+    art = hero_wireframe()
     body = f"""{chrome(depth, "services")}
 <main id="content">
   <section class="hero hero-split">
@@ -2159,7 +2165,7 @@ def render_services(images: dict) -> str:
             <p>Blueprint also takes on structural work and extensive repairs of every kind, from flood and damage rebuilds to major work on older homes. When a project has stalled mid-build or a builder has left, I step in to assess what is done, sort out what is left and carry it to completion.</p>
           </div>
         </div>
-        {photo}
+        {art}
       </div>
 {related}
     </div>
@@ -2181,7 +2187,7 @@ def render_services(images: dict) -> str:
         title=title,
         description=description,
         canonical_path="/services/",
-        og_image=images["forward-exterior"],
+        og_image=images["beechwood-exterior"],
         jsonld=jsonld,
     ) + f'\n<body class="page-split">\n{body}\n</body>\n</html>\n'
 
@@ -2301,7 +2307,7 @@ def sitemap(images: dict) -> str:
 
     pages = [
         ("/", ["beechwood-living", "heritage-ncc", "beacon", "yves"]),
-        ("/services/", ["forward-exterior"]),
+        ("/services/", []),
         ("/investment-builds/", ["footing-pour"]),
         ("/open-book-cost-plus/", ["framed-floor"]),
         ("/gallery/", [mosaic_image_id(key) for key, *_rest in MOSAIC]),
