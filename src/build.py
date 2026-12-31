@@ -30,7 +30,7 @@ EMAIL = "Yves@BlueprintBuilds.com"
 MAILTO = f"mailto:{EMAIL}"
 WIDTHS = (640, 960, 1500)
 LASTMOD = "2026-12-16"
-LASTMOD_BY_PATH = {"/": "2026-12-31", "/services/": "2026-12-31", "/gallery/": "2026-12-21", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-21", "/investment-builds/": "2026-12-31", "/open-book-cost-plus/": "2026-12-31"}
+LASTMOD_BY_PATH = {"/": "2026-12-31", "/services/": "2026-12-31", "/gallery/": "2026-12-31", "/gallery/residential-interior/": "2026-12-21", "/project-recovery/": "2026-12-31", "/investment-builds/": "2026-12-31", "/open-book-cost-plus/": "2026-12-31", "/contact/": "2026-12-31"}
 # Old Squarespace paths. Folder target is relative to /name/index.html.
 # File target is relative to /name.html. Canonical is the live page.
 REDIRECTS = [
@@ -774,6 +774,38 @@ def encode_one(task: tuple) -> dict:
     return {"id": image_id, "width": ow, "height": oh, "variants": made}
 
 
+HERO_PHOTO_SIZES = "(max-width: 700px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1168px) 38vw, 420px"
+
+
+def hero_photo(images: dict, image_id: str, depth: int) -> str:
+    return f'<figure class="hero-split-photo">{picture(images[image_id], depth, HERO_PHOTO_SIZES, eager=True)}</figure>'
+
+
+def hero_wireframe() -> str:
+    # Geometric construction drawing for the Services hero. Decorative only.
+    svg = (FOOTER_ART_DIR / "services-sketch.svg").read_text().strip()
+    return f'<div class="hero-split-art" aria-hidden="true">{svg}</div>'
+
+
+def related_block(items: list[tuple[str, str, str]]) -> str:
+    rows = "\n".join(
+        "        <li>"
+        f'<a href="{href}">'
+        f'<span class="related-title">{esc(title)}</span>'
+        f'<span class="related-desc">{esc(desc)}</span>'
+        "</a></li>"
+        for href, title, desc in items
+    )
+    return (
+        '      <nav class="related" aria-label="Related">\n'
+        '        <h2 class="related-heading">Related</h2>\n'
+        '        <ul class="related-list">\n'
+        f"{rows}\n"
+        "        </ul>\n"
+        "      </nav>"
+    )
+
+
 def picture(image: dict, depth: int, sizes: str, eager: bool = False) -> str:
     prefix = "../" * depth
 
@@ -1012,9 +1044,10 @@ def cta(art: str, depth: int) -> str:
 </section>"""
 
 
-def close_band(art: str | None, depth: int) -> str:
+def close_band(art: str | None, depth: int, extra_class: str = "") -> str:
     drawing = footer_art(art, depth) if art else ""
-    return f"""<section class="cta-band cta-close cta-fold" aria-label="About Blueprint">
+    classes = "cta-band cta-close cta-fold" + (f" {extra_class}" if extra_class else "")
+    return f"""<section class="{classes}" aria-label="About Blueprint">
   <div class="wrap">
     {signoff()}{drawing}
   </div>
@@ -1268,7 +1301,6 @@ def render_gallery(images: dict) -> str:
     keys = [item[0] for item in MOSAIC]
     if len(set(keys)) != len(keys) or not set(by_id) <= set(keys):
         raise SystemExit("MOSAIC must list every project once and no key twice")
-    feature_sizes = "100vw"
     column_sizes = "(max-width: 419px) 100vw, (max-width: 699px) 50vw, (max-width: 1099px) 34vw, 25vw"
     tiles = []
     for index, (project_id, shape, caption_text, focus) in enumerate(MOSAIC):
@@ -1276,8 +1308,7 @@ def render_gallery(images: dict) -> str:
         orig = project is not None
         image = dict(images[mosaic_image_id(project_id)])
         image["alt"] = GALLERY_ALT[project_id]
-        feature = index == 0
-        photo = picture(image, depth, feature_sizes if feature else column_sizes, eager=feature)
+        photo = picture(image, depth, column_sizes, eager=index == 0)
         name, _, loc = caption_text.partition(" · ")
         caption = (
             '<span class="tile-cap">'
@@ -1296,7 +1327,7 @@ def render_gallery(images: dict) -> str:
         else:
             full = esc(asset(depth, image["variants"]["jpg"][-1][1]))
             inner = f'<button type="button" class="zoom tile-link" data-full="{full}">{photo}{caption}</button>'
-        cls = "tile" + (" tile-feature" if feature else "") + (" tile-orig" if orig else "")
+        cls = "tile" + (" tile-orig" if orig else "")
         tiles.append(f'<li class="{cls}" id="{project["id"] if project else project_id}">{inner}</li>')
     body = f"""{chrome(depth, "projects")}
 <main id="content">
@@ -1540,14 +1571,14 @@ def render_contact(images: dict) -> str:
     </div>
   </section>
 </main>
-{close_band(None, depth)}"""
+{close_band(None, depth, "cta-close-tall")}"""
     return head(
         depth=depth,
         title=title,
         description=description,
         canonical_path="/contact/",
         og_image=images["steel"],
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f'\n<body class="page-contact">\n{body}\n</body>\n</html>\n'
 
 
 RECOVERY_FAQ = [
@@ -1640,14 +1671,20 @@ def render_project_recovery(images: dict) -> str:
         ],
     }
     jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
+    photo = hero_photo(images, "forward-framing", depth)
     body = f"""{chrome(depth, "track")}
 <main id="content">
-  <section class="hero">
+  <section class="hero hero-split">
     <div class="wrap">
-      <p class="hero-kicker">Project Recovery</p>
-      <h1 class="recovery-h1">Stalled construction project? I step in, take over, and finish the build.</h1>
-      <p class="hero-lead recovery-lead">If your contractor walked away, your City permits are stuck, or your build has stalled mid project, I step in as your construction project manager to assess what is left, price the remaining work honestly, and see the job through to occupancy. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
-      <p class="hero-lead recovery-lead">Because I run a small company and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a rotating project manager and disconnected trades. Everything is open book. I share quotes, receipts and trade discounts with you directly, and costs are billed at cost with no hidden markups.</p>
+      <div class="hero-split-grid">
+        <div class="hero-split-copy">
+          <p class="hero-kicker">Project Recovery</p>
+          <h1 class="recovery-h1">Stalled construction project? I step in, take over, and finish the build.</h1>
+          <p class="hero-lead recovery-lead">If your contractor walked away, your City permits are stuck, or your build has stalled mid project, I step in as your construction project manager to assess what is left, price the remaining work honestly, and see the job through to occupancy. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+          <p class="hero-lead recovery-lead">Because I run a small company and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a rotating project manager and disconnected trades. Everything is open book. I share quotes, receipts and trade discounts with you directly, and costs are billed at cost with no hidden markups.</p>
+        </div>
+        {photo}
+      </div>
     </div>
   </section>
 
@@ -1666,7 +1703,7 @@ def render_project_recovery(images: dict) -> str:
           </ul>
         </div>
         <div class="limits who-not">
-          <h3>Who this is not for</h3>
+          <h3 class="who-label">Who this is not for</h3>
           <p>Legal representation, formal appraisals, or insurance adjusting. I am not a lawyer, an appraiser or a licensed adjuster, and I do not give legal advice. When liens, adjudication or power of sale are involved, I organize the site records and cost details and work alongside your lawyer.</p>
         </div>
       </div>
@@ -1733,9 +1770,9 @@ def render_project_recovery(images: dict) -> str:
         title=title,
         description=description,
         canonical_path="/project-recovery/",
-        og_image=images["beechwood-exterior"],
+        og_image=images["forward-framing"],
         jsonld=jsonld,
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f'\n<body class="page-split">\n{body}\n</body>\n</html>\n'
 
 
 FAQ = [
@@ -1749,7 +1786,7 @@ FAQ = [
     ),
     (
         "What services do you offer?",
-        "Construction management from start to finish. That covers early feasibility, site reviews, designer and engineer coordination, City of Ottawa permits and real trade pricing before construction starts, then trades, schedules, inspections and budgets once the build is underway. Projects include residential builds, additions, renovations, heritage restorations, multi-unit infill, commercial fit-outs and structural or basement work. Stalled or troubled jobs are taken on through Project Recovery, and there is help for owners navigating private construction financing.",
+        "Construction management from start to finish. That covers early feasibility, site reviews, designer and engineer coordination, City of Ottawa permits and real trade pricing before construction starts, then trades, schedules, inspections and budgets once the build is underway. Projects include residential builds, additions, renovations, heritage restorations, multi-unit infill, commercial fit-outs, structural work and extensive repairs. Stalled or troubled jobs are taken on through Project Recovery, and there is help for owners navigating private construction financing.",
     ),
     (
         "How long have you been in construction?",
@@ -1829,14 +1866,20 @@ def render_investment(images: dict) -> str:
         ],
     }
     jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
+    photo = hero_photo(images, "footing-pour", depth)
     body = f"""{chrome(depth, "")}
 <main id="content">
-  <section class="hero">
+  <section class="hero hero-split">
     <div class="wrap">
-      <p class="hero-kicker">Investment Builds</p>
-      <h1 class="recovery-h1">All in one construction management and short term financing for investment builds.</h1>
-      <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
-      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups. See <a href="{url_for(depth, "open-book-cost-plus")}">open book, cost plus construction</a>.</p>
+      <div class="hero-split-grid">
+        <div class="hero-split-copy">
+          <p class="hero-kicker">Investment Builds</p>
+          <h1 class="recovery-h1">All in one construction management and short term financing for investment builds.</h1>
+          <p class="hero-lead recovery-lead">If you are looking to invest in an infill lot, semi detached home, triplex, or small multi unit property, I manage the entire project from early feasibility, zoning, and City permits through construction and handover, and I can help facilitate short term private construction financing along the way. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+          <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you work directly with me at every stage instead of getting shuffled between a salesperson, a project manager, and the trades. Everything runs open book. I share every quote, receipt, and trade discount with you directly, and costs are billed at cost with no hidden markups. See <a href="{url_for(depth, "open-book-cost-plus")}">open book, cost plus construction</a>.</p>
+        </div>
+        {photo}
+      </div>
     </div>
   </section>
 
@@ -1852,7 +1895,7 @@ def render_investment(images: dict) -> str:
           </ul>
         </div>
         <div class="limits who-not">
-          <h3>Who this is not for</h3>
+          <h3 class="who-label">Who this is not for</h3>
           <p>Large high volume tract developments or projects looking for a fixed price lump sum general contractor who bundles hidden markups into one number.</p>
           <p>Mortgage brokerage services or guaranteed loan approvals. I am not a licensed mortgage broker, and I cannot promise funding or terms. I help prepare real, trade backed construction budgets and facilitate introductions to short term private financing options so you can negotiate fair terms with clear numbers.</p>
         </div>
@@ -1893,9 +1936,9 @@ def render_investment(images: dict) -> str:
         title=title,
         description=description,
         canonical_path="/investment-builds/",
-        og_image=images["beechwood-exterior"],
+        og_image=images["footing-pour"],
         jsonld=jsonld,
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f'\n<body class="page-split">\n{body}\n</body>\n</html>\n'
 
 
 OPEN_BOOK_STEPS = [
@@ -1976,14 +2019,20 @@ def render_open_book(images: dict) -> str:
         ],
     }
     jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
+    photo = hero_photo(images, "framed-floor", depth)
     body = f"""{chrome(depth, "")}
 <main id="content">
-  <section class="hero">
+  <section class="hero hero-split">
     <div class="wrap">
-      <p class="hero-kicker">Open Book, Cost Plus</p>
-      <h1 class="recovery-h1">Open book, cost plus construction management in Ottawa.</h1>
-      <p class="hero-lead recovery-lead">If you want a contractor in Ottawa who bills at cost with no hidden markups, that is how I work. I gather real quotes from the trades, put trade invoices directly in your name, share every quote, receipt and trade discount with you, and bill project costs at cost. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
-      <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a project manager and the trades.</p>
+      <div class="hero-split-grid">
+        <div class="hero-split-copy">
+          <p class="hero-kicker">Open Book, Cost Plus</p>
+          <h1 class="recovery-h1">Open book, cost plus construction management in Ottawa.</h1>
+          <p class="hero-lead recovery-lead">If you want a contractor in Ottawa who bills at cost with no hidden markups, that is how I work. I gather real quotes from the trades, put trade invoices directly in your name, share every quote, receipt and trade discount with you, and bill project costs at cost. I am Yves Eggleston, owner of Blueprint Construction Services, and I have been doing construction work in Ottawa since 2005 (5.0 stars from 19 Google reviews).</p>
+          <p class="hero-lead recovery-lead">Because I keep my company small and take on a limited number of projects at a time, you deal directly with me from start to finish, not a salesperson, a project manager and the trades.</p>
+        </div>
+        {photo}
+      </div>
     </div>
   </section>
 
@@ -2023,7 +2072,7 @@ def render_open_book(images: dict) -> str:
           </ul>
         </div>
         <div class="limits who-not">
-          <h3>Who this is not for</h3>
+          <h3 class="who-label">Who this is not for</h3>
           <p>Projects that only want a single fixed price with the costs kept behind it.</p>
           <p>Large high volume tract developments.</p>
         </div>
@@ -2054,9 +2103,9 @@ def render_open_book(images: dict) -> str:
         title=title,
         description=description,
         canonical_path="/open-book-cost-plus/",
-        og_image=images["beechwood-exterior"],
+        og_image=images["framed-floor"],
         jsonld=jsonld,
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f'\n<body class="page-split">\n{body}\n</body>\n</html>\n'
 
 
 def render_services(images: dict) -> str:
@@ -2082,31 +2131,43 @@ def render_services(images: dict) -> str:
         ],
     }
     jsonld = json.dumps([org_payload(), faq_ld], ensure_ascii=False, separators=(",", ":"))
-    links = [
-        (f'{url_for(depth, "home")}gallery/hintonburg-10-unit-low-rise/', "See the 10-unit low-rise in Hintonburg"),
-        (url_for(depth, "investment-builds"), "Investment builds and private financing"),
-        (url_for(depth, "open-book-cost-plus"), "Open book, cost plus construction"),
-        (url_for(depth, "project-recovery"), "Project Recovery"),
-        (url_for(depth, "gallery"), "Gallery"),
-        (url_for(depth, "contact"), "Get in touch"),
-    ]
-    links_html = "\n".join(
-        f'      <li><a href="{href}">{esc(label)}</a></li>' for href, label in links
+    related = related_block(
+        [
+            (
+                f'{url_for(depth, "home")}gallery/hintonburg-10-unit-low-rise/',
+                "See the 10-unit low-rise in Hintonburg",
+                "A 10 unit low rise, from permits to occupancy.",
+            ),
+            (
+                url_for(depth, "investment-builds"),
+                "Investment builds and private financing",
+                "Infill and multi unit builds with short term private financing.",
+            ),
+            (
+                url_for(depth, "open-book-cost-plus"),
+                "Open book, cost plus construction",
+                "Billed at cost, invoices in your name.",
+            ),
+        ]
     )
+    art = hero_wireframe()
     body = f"""{chrome(depth, "services")}
 <main id="content">
-  <section class="hero">
+  <section class="hero hero-split">
     <div class="wrap">
-      <p class="hero-kicker">Services</p>
-      <h1 class="recovery-h1">What Blueprint does.</h1>
-      <div class="services-copy">
-        <p>Blueprint handles construction management across Ottawa from early feasibility through to occupancy, taking on a limited number of projects at a time so every job stays hands-on. Before work starts, that means a practical review of the site, budget and goals, coordinating designers and engineers, clearing City of Ottawa permits and gathering real trade quotes upfront. Once underway, day-to-day site execution covers trades, suppliers, inspections and schedules, with quotes, receipts and trade discounts shared openly and construction costs billed at cost with no hidden markups.</p>
-        <p>Projects span residential, multi-unit and commercial work. On the residential side, that includes custom homes, additions, renovations, heritage restorations, semi-detached homes, triplexes and small multi-unit infill buildings on tight Ottawa lots. Commercial work covers ground-up builds and tenant fit-outs, from a retail plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd.</p>
-        <p>Blueprint also takes on structural work, major repairs and basement underpinning and lowering in older homes. When a project has stalled mid-build or a builder has left, I step in to assess what is done, sort out what is left and carry it to completion.</p>
+      <div class="hero-split-grid">
+        <div class="hero-split-copy">
+          <p class="hero-kicker">Services</p>
+          <h1 class="recovery-h1">What Blueprint does.</h1>
+          <div class="services-copy">
+            <p>Blueprint handles construction management across Ottawa from early feasibility through to occupancy, taking on a limited number of projects at a time so every job stays hands-on. Before work starts, that means a practical review of the site, budget and goals, coordinating designers and engineers, clearing City of Ottawa permits and gathering real trade quotes upfront. Once underway, day-to-day site execution covers trades, suppliers, inspections and schedules, with quotes, receipts and trade discounts shared openly and construction costs billed at cost with no hidden markups.</p>
+            <p>Projects span residential, multi-unit and commercial work. On the residential side, that includes custom homes, additions, renovations, heritage restorations, semi-detached homes, triplexes and small multi-unit infill buildings on tight Ottawa lots. Commercial work covers ground-up builds and tenant fit-outs, from a retail plaza in Orléans to a 10,000 sq ft fit-out on St-Joseph Blvd.</p>
+            <p>Blueprint also takes on structural work and extensive repairs of every kind, from flood and damage rebuilds to major work on older homes. When a project has stalled mid-build or a builder has left, I step in to assess what is done, sort out what is left and carry it to completion.</p>
+          </div>
+        </div>
+        {art}
       </div>
-      <ul class="services-links">
-{links_html}
-      </ul>
+{related}
     </div>
   </section>
   <section class="section faq" aria-labelledby="faq-title">
@@ -2128,7 +2189,7 @@ def render_services(images: dict) -> str:
         canonical_path="/services/",
         og_image=images["beechwood-exterior"],
         jsonld=jsonld,
-    ) + f"\n<body>\n{body}\n</body>\n</html>\n"
+    ) + f'\n<body class="page-split">\n{body}\n</body>\n</html>\n'
 
 
 LLMS_TXT = """# Blueprint Construction Services
@@ -2145,7 +2206,7 @@ Key facts
 - Email: Yves@BlueprintBuilds.com
 - Website: https://blueprintottawa.com
 - Google reviews: 5.0 stars from 19 reviews, https://share.google/w80ayDMNAZxsPVIyC
-- Services: construction project management, planning, feasibility and permits, residential builds, additions and renovations, semi-detached and multi-unit buildings, commercial construction and fit-outs, basement underpinning and lowering, heritage restoration, project recovery for stalled builds
+- Services: construction project management, planning, feasibility and permits, residential builds, additions and renovations, semi-detached and multi-unit buildings, commercial construction and fit-outs, structural work and extensive repairs, heritage restoration, project recovery for stalled builds
 - How I work: I take on a small number of projects at a time and stay on site. I gather real quotes from the trades before anything gets built, and costs are billed at cost with no hidden markups.
 
 ## Pages
@@ -2247,8 +2308,8 @@ def sitemap(images: dict) -> str:
     pages = [
         ("/", ["beechwood-living", "heritage-ncc", "beacon", "yves"]),
         ("/services/", []),
-        ("/investment-builds/", []),
-        ("/open-book-cost-plus/", []),
+        ("/investment-builds/", ["footing-pour"]),
+        ("/open-book-cost-plus/", ["framed-floor"]),
         ("/gallery/", [mosaic_image_id(key) for key, *_rest in MOSAIC]),
     ]
     for project in PROJECTS:
@@ -2260,7 +2321,7 @@ def sitemap(images: dict) -> str:
         pages.append((f'/gallery/{project["slug"]}/', project_photo_ids(project)))
     pages.extend(
         [
-            ("/project-recovery/", []),
+            ("/project-recovery/", ["forward-framing"]),
             ("/contact/", ["steel"]),
         ]
     )

@@ -31,14 +31,24 @@
   <url>
     <loc>https://blueprintottawa.com/investment-builds/</loc>
     <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/footing-pour-2000.jpg</image:loc>
+      <image:title>Footing pour with a pump truck</image:title>
+      <image:caption>Concrete footing pour on a wooded site, with a pump truck and boom reaching over the formed footings on bare ground under a clear blue sky.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://blueprintottawa.com/open-book-cost-plus/</loc>
     <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/framed-floor-2000.jpg</image:loc>
+      <image:title>Open framed floor with I-joists</image:title>
+      <image:caption>Open framed floor under construction, with I-joist ceiling framing, steel posts, and a row of window openings along the far wall.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://blueprintottawa.com/gallery/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://blueprintottawa.com/assets/img/gallery-beechwood-1500.jpg</image:loc>
       <image:title>Beechwood semis</image:title>
@@ -326,11 +336,16 @@
   </url>
   <url>
     <loc>https://blueprintottawa.com/project-recovery/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://blueprintottawa.com/assets/img/hintonburg-forward-framing-1600.jpg</image:loc>
+      <image:title>Framing of the 10-unit low-rise in Hintonburg</image:title>
+      <image:caption>The 10-unit low-rise in Hintonburg during framing, with wood frame walls and a plywood sheathed upper floor above the concrete foundation.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://blueprintottawa.com/contact/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://blueprintottawa.com/assets/img/building-under-construction-1500.jpg</image:loc>
       <image:title>Building under construction in green sheathing</image:title>
