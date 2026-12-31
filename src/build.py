@@ -782,7 +782,7 @@ def hero_photo(images: dict, image_id: str, depth: int) -> str:
 
 
 def hero_wireframe() -> str:
-    # Hand-drafted two-point sketch of a flat-roof low-rise. Decorative only.
+    # Geometric construction drawing for the Services hero. Decorative only.
     svg = (FOOTER_ART_DIR / "services-sketch.svg").read_text().strip()
     return f'<div class="hero-split-art" aria-hidden="true">{svg}</div>'
 
