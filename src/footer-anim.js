@@ -1,6 +1,8 @@
 (function () {
   var art = document.querySelector(".cta-art .fold-anim");
   if (!art) return;
+  // Phone layout hides the drawing. Skip the assemble animation when it is not shown.
+  if (getComputedStyle(art.closest(".cta-art")).display === "none") return;
   var band = art.closest(".cta-band");
 
   // Aim the fade of the footer grid at the art.
