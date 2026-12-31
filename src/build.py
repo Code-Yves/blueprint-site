@@ -782,8 +782,8 @@ def hero_photo(images: dict, image_id: str, depth: int) -> str:
 
 
 def hero_wireframe() -> str:
-    # Same floating shard drawing as the Services CTA, recolored for cream.
-    svg = (FOOTER_ART_DIR / "plan-cream.svg").read_text().strip()
+    # Hand-drafted two-point sketch of a flat-roof low-rise. Decorative only.
+    svg = (FOOTER_ART_DIR / "services-sketch.svg").read_text().strip()
     return f'<div class="hero-split-art" aria-hidden="true">{svg}</div>'
 
 

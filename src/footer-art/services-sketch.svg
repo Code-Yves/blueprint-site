@@ -1,0 +1,101 @@
+<svg class="hero-art-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 860" width="640" height="860" aria-hidden="true" focusable="false" fill="none" stroke="#1E3A8A" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- faint drafting grid fragment -->
+  <g stroke-opacity="0.25" stroke-width="0.5">
+    <path d="M40 64h188M40 96h188M40 128h188M40 160h188M40 192h188"/>
+    <path d="M40 64v128M72 64v128M104 64v128M136 64v128M168 64v128M200 64v128"/>
+  </g>
+  <!-- vanishing and guide lines -->
+  <g stroke-opacity="0.25" stroke-width="0.5">
+    <path d="M304 132L-80 168"/>
+    <path d="M304 132L760 168"/>
+    <path d="M304 648L-80 168"/>
+    <path d="M304 648L760 168"/>
+    <path d="M96 168H304"/>
+    <path d="M96 648H304"/>
+    <path d="M536 156H304"/>
+    <path d="M536 612H304"/>
+  </g>
+  <!-- construction lines past corners -->
+  <g stroke-opacity="0.28" stroke-width="0.55">
+    <path d="M304 108v28"/>
+    <path d="M304 648v36"/>
+    <path d="M78 148v28"/>
+    <path d="M78 632v28"/>
+    <path d="M556 136v28"/>
+    <path d="M556 596v28"/>
+    <path d="M284 132h40"/>
+    <path d="M78 168h28"/>
+    <path d="M536 156h28"/>
+    <path d="M284 648h40"/>
+    <path d="M78 648h28"/>
+    <path d="M536 612h28"/>
+  </g>
+  <!-- barely there wash on the right plane only -->
+  <path d="M304 156L536 176V612L304 648Z" fill="#1E3A8A" fill-opacity="0.03" stroke="none"/>
+  <!-- flat roof slab and boxy massing -->
+  <g stroke-opacity="0.42" stroke-width="0.95">
+    <path d="M304 132L96 168L304 156L536 140Z"/>
+    <path d="M304 156L96 188V648L304 648Z"/>
+    <path d="M304 156L536 176V612L304 648Z"/>
+    <path d="M96 168V188"/>
+    <path d="M536 140V176"/>
+    <path d="M96 188L58 200V660L96 648"/>
+    <path d="M58 200L96 188"/>
+    <path d="M58 660L96 648"/>
+  </g>
+  <!-- floor lines -->
+  <g stroke-opacity="0.34" stroke-width="0.7">
+    <path d="M304 300L96 324"/>
+    <path d="M304 456L96 472"/>
+    <path d="M304 300L536 312"/>
+    <path d="M304 456L536 464"/>
+  </g>
+  <!-- left bay: stacked openings and balcony slabs -->
+  <g stroke-opacity="0.36" stroke-width="0.65">
+    <path d="M124 214L276 188V292L124 316Z"/>
+    <path d="M124 360L276 336V440L124 462Z"/>
+    <path d="M124 508L276 484V588L124 610Z"/>
+    <path d="M116 320L284 294"/>
+    <path d="M116 466L284 442"/>
+    <path d="M116 320V332L284 306V294"/>
+    <path d="M116 466V478L284 454V442"/>
+  </g>
+  <!-- centre strip windows -->
+  <g stroke-opacity="0.34" stroke-width="0.6">
+    <path d="M328 188L392 194V268L328 264Z"/>
+    <path d="M328 324L392 328V404L328 400Z"/>
+    <path d="M328 476L392 480V548L328 544Z"/>
+  </g>
+  <!-- right bay windows and recessed entry -->
+  <g stroke-opacity="0.36" stroke-width="0.65">
+    <path d="M416 200L508 208V276L416 270Z"/>
+    <path d="M416 332L508 338V406L416 400Z"/>
+    <path d="M416 480L508 484V552L416 548Z"/>
+    <path d="M440 488L484 492V548L440 544Z"/>
+    <path d="M462 492V546"/>
+  </g>
+  <!-- side elevation windows -->
+  <g stroke-opacity="0.3" stroke-width="0.55">
+    <path d="M66 228L86 224V268L66 272Z"/>
+    <path d="M66 316L86 312V356L66 360Z"/>
+    <path d="M66 404L86 400V444L66 448Z"/>
+  </g>
+  <!-- ground line -->
+  <path d="M36 668H572" stroke-opacity="0.3" stroke-width="0.6"/>
+  <!-- dimension lines with ticks, no labels -->
+  <g stroke-opacity="0.32" stroke-width="0.55">
+    <path d="M96 700H536"/>
+    <path d="M96 692V708"/>
+    <path d="M304 692V708"/>
+    <path d="M536 692V708"/>
+    <path d="M96 696L104 700L96 704"/>
+    <path d="M536 696L528 700L536 704"/>
+    <path d="M580 156V612"/>
+    <path d="M572 156H588"/>
+    <path d="M572 312H588"/>
+    <path d="M572 464H588"/>
+    <path d="M572 612H588"/>
+    <path d="M576 156L580 164L584 156"/>
+    <path d="M576 612L580 604L584 612"/>
+  </g>
+</svg>

@@ -1625,11 +1625,22 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
   }
   .hero-split:has(.hero-split-art) .hero-split-grid { align-items: stretch; }
   .hero-split-art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     pointer-events: none;
     min-width: 0;
+    margin-right: calc(-1 * var(--edge) - var(--space-3));
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 10%, #000 78%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 10%, #000 78%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hero-split-art svg {
+    width: calc(100% + var(--space-4));
+    max-width: none;
   }
 }
 @media (max-width: 699px) {
