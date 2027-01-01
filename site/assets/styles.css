@@ -677,32 +677,47 @@ body.lightbox-open { overflow: hidden; }
     font-size: 0;
   }
 }
-/* Below 660px the four labels no longer fit beside the logo, so the nav takes its own row. */
+/* Below 660px the five labels no longer fit beside the logo, so the nav takes its own row. */
 @media (max-width: 660px) {
   .header-inner {
     flex-wrap: wrap;
     align-items: flex-start;
-    row-gap: 8px;
+    row-gap: var(--space-1);
+    min-height: 0;
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
   }
-  /* One row on phones: the nav spans the full screen width, labels stay 16px, targets stay 44px tall. */
+  /* One row on phones: same gutter as the logo, left aligned, 44px tall targets. */
   .nav {
-    flex: 0 0 calc(100% + (var(--edge) * 2));
+    flex: 1 1 100%;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    width: auto;
-    margin: 0 calc(var(--edge) * -1);
-    padding: 0 8px;
-    gap: 0;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: var(--space-2);
   }
   .nav a {
-    padding: 0 6px;
+    padding: 0;
     min-height: 44px;
-    min-width: 44px;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav a:hover {
+    color: var(--teal-dark);
+  }
+  .nav a[aria-current="page"] {
+    color: var(--teal);
+    text-decoration-color: var(--teal);
   }
 }
-@media (max-width: 374px) {
-  .nav { padding: 0 4px; }
-  .nav a { padding: 0 3px; }
+@media (max-width: 389px) {
+  .nav { gap: var(--space-1); }
 }
 
 @media (max-width: 360px) {
@@ -1316,19 +1331,9 @@ p, li, blockquote, figcaption, .footer-id { text-wrap: pretty; }
 .services-copy p:last-child { margin-bottom: 0; }
 @media (max-width: 699px) { .services-copy p { font-size: 16px; } }
 
-/* Five menu items on phones (Services added Dec 16, 2026). Labels stay 16px and 44px tall, with tighter side padding. */
+/* Five menu items on phones. Short Recovery label keeps the row on one line. */
 @media (max-width: 660px) {
-  .nav { padding: 0 4px; }
-  .nav a { padding: 0 4px; }
   .nav .nav-project { display: none; }
-}
-@media (max-width: 374px) {
-  .nav { padding: 0 2px; }
-  .nav a { padding: 0 2px; }
-}
-@media (max-width: 349px) {
-  .nav { padding: 0; }
-  .nav a { padding: 0 1px; font-size: 15px; }
 }
 
 /* Project Recovery: "How I can help" as a two column index (Option B, Dec 16, 2026). */

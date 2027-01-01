@@ -72,7 +72,7 @@ The brand color is royal blue `#1E3A8A`. Do not rename `--teal` without a planne
 | Step numbers | 28px; 22px on takeover steps at ≤699px | | serif, blue |
 | Body, prose, reviews | 18px | 1.55 | sans |
 | Takeover steps body (`.takeover-steps p`) | 17px; 16px at ≤699px | | sans |
-| Nav, buttons, footer, card meta | 16px | | nav and buttons 600 |
+| Nav, buttons, footer, card meta | 16px; phone nav 13px uppercase, letter spacing 0.06em | | nav and buttons 600 |
 | Eyebrow, kicker, project meta | 13px, uppercase, letter spacing 0.12em | | 700, blue |
 | Gallery captions | 13px; feature tile 14px; 12px at ≤699px; 13px at ≤419px | 1.3 | 400 |
 
@@ -103,7 +103,7 @@ Page edge: `--edge: 24px`, and 16px at `max-width: 700px`.
 Existing values outside the token list, already on the site. Keep them; do not spread them to new places:
 
 - Gallery mosaic gutter `--gutter: 4px`.
-- Nav gap 8px, and the small phone nav paddings (8, 6, 4, 3, 2, 1px) that keep five labels on one row.
+- Nav gap 8px. On the phone nav row, gap is 16px from 390px and 8px below 390px so five uppercase labels stay on one line.
 - Contact photo grid gap 80px from 861px.
 - Homepage CTA sign-off `margin-top: 40px` below 700px.
 - Scroll margins 96px and 112px, which clear the sticky header.
@@ -115,7 +115,7 @@ Section padding is `--space-6` (64px) top and bottom. The hero is `--space-6` to
 - Content column: `--max: 1120px`, centered, with `--edge` gutters. One shared left edge.
 - Header: sticky, cream, 1px bottom rule. Inner row min height 72px, padding 16px top and bottom. Logo image height 60px, 56px at ≤860px, max width `min(280px, 72vw)`.
 - Nav: text links, 16px, weight 600, min height 44px, horizontal padding 16px. Hover and current page show a blue underline. No pills.
-- Below 660px the nav moves to its own full-width row and the five labels stay on one line.
+- Below 660px the nav moves to its own row, aligned to the same `--edge` gutter as the logo. Labels are left aligned with a fixed gap, 13px, weight 600, uppercase, letter spacing 0.06em, ink color. The current page stays blue with the underline. Header padding above the logo, between logo and nav, and below the nav is 8px.
 - Footer: the homepage closes with the blue CTA band (`.cta-band.cta-fold`) rather than a separate footer bar. Where `.site-footer` is used, it is 16px muted text with a top rule, and the bar stacks below 599px.
 - Corners: square. Every `border-radius` on the site is 0. Do not add rounded corners.
 
@@ -138,7 +138,8 @@ Section padding is `--space-6` (64px) top and bottom. The hero is `--space-6` to
 | `max-width: 540px` | Optional line break in project hero titles |
 | `max-width: 419px` | Gallery mosaic 1 column |
 | `max-width: 400px` | Hero h1 28px, CTA h2 24px |
-| `max-width: 374px`, `360px`, `349px` | Nav padding tightens; buttons stack at 360px; nav labels 15px at 349px |
+| `max-width: 389px` | Phone nav gap tightens to 8px so five labels fit at 360px and 375px |
+| `max-width: 360px` | Buttons stack |
 | Contact container | `@container (min-width: 448px)` puts contact details in two columns |
 | Reduced motion | `@media (prefers-reduced-motion: reduce)` disables or reduces transitions and animations |
 
